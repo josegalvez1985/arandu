@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://arandupy.shop/sitemap.xml
+Sitemap: https://www.arandupy.shop/sitemap.xml

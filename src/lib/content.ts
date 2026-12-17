@@ -259,7 +259,7 @@ export const projectTypes = [
 
 // Add only verified official ARANDU profiles here, for example:
 // { label: "LinkedIn", href: "https://www.linkedin.com/company/..." }
-export const siteUrl = "https://arandupy.shop";
+export const siteUrl = "https://www.arandupy.shop";
 
 export const socialLinks: Array<{ label: string; href: string }> = [];
 
