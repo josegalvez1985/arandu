@@ -1,6 +1,6 @@
-// Never set ssr.external or resolve.external: the Worker has no runtime module resolution, so
-// the build fails. Never add compression (compressPublicAssets, vite-plugin-compression):
-// hosting already compresses at the edge.
+// Never set ssr.external or resolve.external: the Node server output is bundled by Nitro and
+// externalized modules would not be resolved at runtime.
+// Never add compression (compressPublicAssets, vite-plugin-compression): hosting already compresses.
 import { defineConfig } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 import tsConfigPaths from "vite-tsconfig-paths";
@@ -21,8 +21,8 @@ export default defineConfig(({ command }) => ({
       // nitro/vite builds from this
       server: { entry: "server" },
     }),
-    // Nitro only runs on build; Cloudflare Workers is the default deploy target.
-    command === "build" && nitro({ defaultPreset: "cloudflare-module" }),
+    // Nitro only runs on build; the target is a Node server (Hostinger Node.js Web App).
+    command === "build" && nitro({ defaultPreset: "node-server" }),
     viteReact(),
   ],
   resolve: {

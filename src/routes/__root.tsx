@@ -12,6 +12,7 @@ import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { LanguageProvider } from "@/components/language-provider";
+import { seo } from "@/lib/content";
 
 function NotFoundComponent() {
   return (
@@ -75,19 +76,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "ARANDU — Tecnología creada en Paraguay para el mundo" },
-      {
-        name: "description",
-        content: "Aplicaciones, productos digitales y soluciones de software desde Paraguay para el mundo.",
-      },
       { name: "author", content: "ARANDU" },
-      { property: "og:title", content: "ARANDU — Tecnología creada en Paraguay para el mundo" },
-      {
-        property: "og:description",
-        content: "Aplicaciones, productos digitales y soluciones de software desde Paraguay para el mundo.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "theme-color", content: seo.themeColor },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -97,7 +87,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap",
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
+      { rel: "icon", href: "/favicon-32.png", type: "image/png", sizes: "32x32" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
+      { rel: "manifest", href: "/site.webmanifest" },
     ],
   }),
   shellComponent: RootShell,

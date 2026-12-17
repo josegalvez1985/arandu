@@ -263,6 +263,24 @@ export const siteUrl = "https://arandupy.shop";
 
 export const socialLinks: Array<{ label: string; href: string }> = [];
 
+// Metadatos para Google y para al compartir el enlace (idioma por defecto del SSR: español).
+export const seo = {
+  siteName: "ARANDU",
+  title: "ARANDU | Páginas web, apps y sistemas en Paraguay",
+  description:
+    "Desarrollamos páginas web, apps móviles y sistemas de gestión a medida para negocios de todos los rubros. Tecnología de calidad mundial hecha en Paraguay.",
+  shareTitle: "ARANDU — Tecnología de calidad mundial, con alma paraguaya",
+  shareDescription:
+    "Páginas web, apps móviles y sistemas de gestión para todos los rubros. Hecho en Paraguay.",
+  image: "/og-image.png",
+  imageWidth: "1200",
+  imageHeight: "630",
+  imageAlt:
+    "ARANDU: tecnología de calidad mundial, con alma paraguaya. Páginas web, apps móviles y sistemas de gestión. Hecho en Paraguay.",
+  themeColor: "#0B1F4A",
+  knowsAbout: ["Desarrollo de páginas web", "Desarrollo de apps móviles", "Sistemas de gestión a medida"],
+} as const;
+
 // WhatsApp de ARANDU en formato internacional sin "+" (ej. "5959XXXXXXXX").
 // Reemplazar por el número real: mientras sea null no se muestra ningún botón de WhatsApp.
 export const whatsappNumber: string | null = null;
