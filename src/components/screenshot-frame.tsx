@@ -18,8 +18,8 @@ export function ScreenshotFrame({ shot, alt, shape, className, style, eager }: S
     <img
       src={shot.src}
       alt={alt}
-      width={720}
-      height={1351}
+      width={shape === "landscape" ? 1600 : 720}
+      height={shape === "landscape" ? 762 : 1351}
       loading={eager ? "eager" : "lazy"}
       decoding="async"
       className="h-full w-full object-cover object-top"
@@ -30,17 +30,13 @@ export function ScreenshotFrame({ shot, alt, shape, className, style, eager }: S
     return (
       <div
         className={cn(
-          "overflow-hidden rounded-2xl border border-on-dark/20 bg-black shadow-2xl shadow-black/50",
+          // Capturas de escritorio típicas (~2.1:1); 2.1 conserva más contexto útil que 16:9/16:10.
+          "aspect-[210/100] overflow-hidden rounded-2xl border border-on-dark/20 bg-black shadow-2xl shadow-black/50",
           className,
         )}
         style={style}
       >
-        <div className="flex h-5 items-center gap-1.5 bg-on-dark/10 px-3" aria-hidden="true">
-          <span className="h-1.5 w-1.5 rounded-full bg-on-dark/30" />
-          <span className="h-1.5 w-1.5 rounded-full bg-on-dark/30" />
-          <span className="h-1.5 w-1.5 rounded-full bg-on-dark/30" />
-        </div>
-        <div className="aspect-[16/10]">{img}</div>
+        {img}
       </div>
     );
   }

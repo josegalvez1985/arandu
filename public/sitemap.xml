@@ -1,7 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<!-- Respaldo para builds sin prerender (npm run build). `npm run build:pages` lo regenera con todos los idiomas. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.arandupy.shop/</loc>
     <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.arandupy.shop/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.arandupy.shop/en/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.arandupy.shop/pt/" />
+    <xhtml:link rel="alternate" hreflang="gn" href="https://www.arandupy.shop/gn/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.arandupy.shop/" />
+  </url>
+  <url>
+    <loc>https://www.arandupy.shop/en/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.arandupy.shop/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.arandupy.shop/en/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.arandupy.shop/pt/" />
+    <xhtml:link rel="alternate" hreflang="gn" href="https://www.arandupy.shop/gn/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.arandupy.shop/" />
+  </url>
+  <url>
+    <loc>https://www.arandupy.shop/pt/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.arandupy.shop/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.arandupy.shop/en/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.arandupy.shop/pt/" />
+    <xhtml:link rel="alternate" hreflang="gn" href="https://www.arandupy.shop/gn/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.arandupy.shop/" />
+  </url>
+  <url>
+    <loc>https://www.arandupy.shop/gn/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.arandupy.shop/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.arandupy.shop/en/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.arandupy.shop/pt/" />
+    <xhtml:link rel="alternate" hreflang="gn" href="https://www.arandupy.shop/gn/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.arandupy.shop/" />
   </url>
 </urlset>

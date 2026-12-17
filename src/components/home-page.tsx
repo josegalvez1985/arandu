@@ -9,6 +9,7 @@ import {
   MapPin,
   Network,
   PanelTop,
+  Phone,
   Smartphone,
   Sparkles,
   type LucideIcon,
@@ -22,8 +23,10 @@ import { Nanduti, NandutiDivider, NandutiMedallion, NandutiTile } from "@/compon
 import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { StackSection } from "@/components/stack-section";
 import { useLanguage } from "@/hooks/use-language";
-import { brandValues, buildWhatsappUrl, copy, services, whatsappNumber } from "@/lib/content";
+import { t as localize } from "@/lib/i18n";
+import { brandValues, buildWhatsappUrl, copy, phone, services, whatsappNumber } from "@/lib/content";
 
 const whatsappUrl = buildWhatsappUrl(whatsappNumber);
 
@@ -115,7 +118,7 @@ export function HomePage() {
         <section id="inicio" className="on-dark-scope relative bg-hero pt-[142px] text-on-dark sm:pt-[158px]">
           <NandutiTile
             fadeLeft
-            className="absolute inset-y-0 right-0 w-[60%] text-on-dark opacity-10"
+            className="absolute inset-y-0 end-0 w-[60%] text-on-dark opacity-10"
           />
           <div className="absolute left-[-10%] top-[10%] h-[420px] w-[420px] rounded-full bg-secondary/25 blur-[110px]" aria-hidden="true" />
           <div className="absolute bottom-[5%] right-[-8%] h-[380px] w-[380px] rounded-full bg-spark/10 blur-[110px]" aria-hidden="true" />
@@ -125,7 +128,7 @@ export function HomePage() {
               <div className="relative z-10 pb-4 lg:pb-16">
                 <p className="mb-5 text-sm font-semibold text-spark">
                   <span lang="gn">{t.hero.greeting}</span>
-                  <span className="text-on-dark-muted"> · {t.hero.greetingGloss}</span>
+                  {t.hero.greetingGloss && <span className="text-on-dark-muted"> · {t.hero.greetingGloss}</span>}
                 </p>
                 <div className="inline-flex items-center gap-2.5 rounded-full border border-on-dark/15 bg-on-dark/5 px-4 py-2 text-[10px] font-semibold tracking-[0.15em] text-on-dark-muted backdrop-blur-md">
                   <span className="relative flex h-2 w-2" aria-hidden="true">
@@ -156,14 +159,14 @@ export function HomePage() {
                         className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-lg shadow-black/20 transition-all hover:-translate-y-0.5 hover:bg-[#b82217]"
                       >
                         {t.hero.whatsappCta}
-                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                        <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
                       </a>
                       <a
                         href="#contacto"
                         className="inline-flex h-13 items-center justify-center gap-2 rounded-full border border-on-dark/40 bg-on-dark/5 px-6 text-sm font-semibold text-on-dark transition-all hover:-translate-y-0.5 hover:bg-on-dark/10"
                       >
                         {t.hero.primaryCta}
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        <ArrowRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
                       </a>
                     </>
                   ) : (
@@ -173,7 +176,7 @@ export function HomePage() {
                         className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-lg shadow-black/20 transition-all hover:-translate-y-0.5 hover:bg-[#b82217]"
                       >
                         {t.hero.primaryCta}
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        <ArrowRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
                       </a>
                       <a
                         href="#aplicaciones"
@@ -214,7 +217,7 @@ export function HomePage() {
                 <div className="flex flex-wrap gap-x-7 gap-y-3">
                   {t.hero.disciplines.map((discipline, index) => (
                     <span key={discipline} className="text-[10px] font-semibold uppercase tracking-[0.16em] text-on-dark-muted">
-                      <span className="mr-2 text-spark">0{index + 1}</span>{discipline}
+                      <span className="me-2 text-spark">0{index + 1}</span>{discipline}
                     </span>
                   ))}
                 </div>
@@ -258,19 +261,19 @@ export function HomePage() {
                         </NandutiMedallion>
                         <span className="text-xs font-semibold tracking-[0.16em] text-on-dark-muted">{service.number}</span>
                       </div>
-                      <h3 className="mt-7 max-w-[390px] text-2xl font-semibold leading-tight tracking-[-0.025em]">{service.title[language]}</h3>
-                      <p className="mt-4 text-sm leading-6 text-on-dark-muted">{service.description[language]}</p>
+                      <h3 className="mt-7 max-w-[390px] text-2xl font-semibold leading-tight tracking-[-0.025em]">{localize(service.title, language)}</h3>
+                      <p className="mt-4 text-sm leading-6 text-on-dark-muted">{localize(service.description, language)}</p>
                       <ul className="mt-7 grid flex-1 gap-3 sm:grid-cols-2">
                         {service.features.map((feature) => (
                           <li key={feature.es} className="flex items-start gap-2 text-xs leading-5 text-on-dark-muted">
                             <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-spark" aria-hidden="true" />
-                            {feature[language]}
+                            {localize(feature, language)}
                           </li>
                         ))}
                       </ul>
                       <a href="#contacto" className="mt-8 inline-flex items-center gap-2 border-t border-on-dark/10 pt-6 text-sm font-semibold text-on-dark transition-colors hover:text-spark">
                         {t.solutions.request}
-                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1" aria-hidden="true" />
                       </a>
                     </article>
                   </Reveal>
@@ -279,6 +282,8 @@ export function HomePage() {
             </div>
           </div>
         </section>
+
+        <StackSection />
 
         <section className="bg-card py-24 sm:py-28 lg:py-32">
           <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
@@ -299,8 +304,8 @@ export function HomePage() {
                         <span className="text-xs font-semibold tracking-[0.16em] text-secondary">{value.number}</span>
                         <Nanduti petals={[6, 8, 10, 12][index % 4] ?? 8} rings={2} size={28} strokeWidth={2} className="text-secondary opacity-60" />
                       </div>
-                      <h3 className="mt-8 text-2xl font-semibold tracking-[-0.025em] text-foreground">{value.title[language]}</h3>
-                      <p className="mt-4 text-sm leading-6 text-muted-foreground">{value.description[language]}</p>
+                      <h3 className="mt-8 text-2xl font-semibold tracking-[-0.025em] text-foreground">{localize(value.title, language)}</h3>
+                      <p className="mt-4 text-sm leading-6 text-muted-foreground">{localize(value.description, language)}</p>
                     </article>
                   </Reveal>
                 ))}
@@ -345,7 +350,7 @@ export function HomePage() {
                   </div>
                   <a href="#contacto" className="inline-flex h-13 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-lg shadow-black/20 transition-transform hover:-translate-y-0.5 hover:bg-[#b82217]">
                     {t.cta.button}
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -379,20 +384,30 @@ export function HomePage() {
                     </div>
                   </div>
 
-                  {whatsappUrl && (
-                    <div className="mt-10">
+                  <div className="mt-10">
+                    <div className="flex flex-col gap-3 sm:flex-row">
+                      {whatsappUrl && (
+                        <a
+                          href={whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-secondary px-6 text-sm font-semibold text-secondary transition-colors hover:bg-secondary hover:text-secondary-foreground"
+                        >
+                          {t.contact.whatsappCta}
+                          <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
+                        </a>
+                      )}
                       <a
-                        href={whatsappUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href={`tel:${phone.tel}`}
+                        aria-label={`${t.contact.callLabel}: ${phone.display}`}
                         className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-secondary px-6 text-sm font-semibold text-secondary transition-colors hover:bg-secondary hover:text-secondary-foreground"
                       >
-                        {t.contact.whatsappCta}
-                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                        <Phone className="h-4 w-4" aria-hidden="true" />
+                        {t.contact.callCta} · {phone.display}
                       </a>
-                      <p className="mt-3 text-xs text-muted-foreground">{t.contact.whatsappNote}</p>
                     </div>
-                  )}
+                    {whatsappUrl && <p className="mt-3 text-xs text-muted-foreground">{t.contact.whatsappNote}</p>}
+                  </div>
                 </div>
               </Reveal>
 

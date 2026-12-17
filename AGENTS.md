@@ -4,9 +4,21 @@
 - Keep contact delivery behind the optional `VITE_CONTACT_API_URL` integration until ARANDU's NestJS REST API is available; never simulate a successful submission when no endpoint is configured.
 - WhatsApp: `whatsappNumber` in `src/lib/content.ts` (international format, no "+"). While it is `null`, no WhatsApp button renders. With a number, `buildWhatsappUrl()` builds the `wa.me` link, which becomes the hero's primary CTA and also appears in the contact section.
 - Section order in `src/components/home-page.tsx`: `#inicio` (hero with `hero-visual.tsx`), `FeaturedApp` (`featured-app.tsx`, `#destacada`), `AppCatalog` (`app-catalog.tsx`, `#aplicaciones`), `#soluciones`, a section without `id` (`brandValues`), `#nosotros`, a CTA section without `id`, `#contacto` (`contact-form.tsx`). Header and footer are in `site-header.tsx` and `site-footer.tsx`.
-- Catalog model (`demoApps` in `src/lib/content.ts`, type `DemoApp`): `isDemo: true` is a demo card with a DEMO badge and no screenshots. Real apps use `isDemo: false` and may have `screenshots` (exactly 4 in a tuple; index 0 is the cover; files in `public/proyectos/<id>/1..4.webp`), `screenshotShape` (`portrait` for apps, `landscape` for web/systems), `showcase` (presentation copy, es/en) and `image` (icon at `public/proyectos/<id>.png`, replaces the lucide icon on the card). `featured` marks at most one app. Tests: `src/test/arandu-rules.test.ts`.
+- Catalog model (`demoApps` in `src/lib/content.ts`, type `DemoApp`): `isDemo: true` is a demo card with a DEMO badge and no screenshots. Real apps use `isDemo: false` and may have `screenshots` (exactly 4 in a tuple; index 0 is the cover; files in `public/proyectos/<id>/1..4.webp`), `screenshotShape` (`portrait` for apps, `landscape` for web/systems), `showcase` (localized presentation copy) and `image` (icon at `public/proyectos/<id>.png`, replaces the lucide icon on the card). `featured` marks at most one app. Tests: `src/test/arandu-rules.test.ts`. GESNOVA, Pulso and Lubrimec are real web projects with landscape captures.
 - Showcase `#destacada` (`FeaturedApp`): carousel of `getShowcaseSlides()`, that is real apps with screenshots, `featured` first. It advances every 7 s and pauses on mouse hover, focus inside, hidden tab, section out of view, or the user's pause button. Controls: arrows, progress dots, pause, horizontal swipe and ← →. With `prefers-reduced-motion` there is no autoplay. With 1 app there are no controls; with 0 the section does not render. Screenshots mount when their slide is reached.
 - Catalog cards: "Ver capturas" opens a dialog with the 4 screenshots; "Ver presentación" opens `AppShowcase` in a modal (same component as the showcase). Both appear only when the app has `screenshots`.
+- Stack section: categories and tools are centralized in `src/lib/content.ts`, icons in `src/lib/stack-icons.ts` and concise tool descriptions in `src/lib/stack-tool-details.ts`. Tool cards open an accessible modal with concept, use and category; hover motion and brand icon colors are implemented in `src/components/stack-section.tsx`.
+- Real web projects currently include GESNOVA, Pulso and Lubrimec with confirmed public URLs. Lubrimesys is a real ERP PWA project in Automotive and is recorded without `websiteUrl` when no public link is to be exposed.
+
+## Idiomas
+
+- Idiomas activos: es (fuente, URL `/` y `x-default`), en, pt, gn, fr, it, de, nl, pl, ru, uk, tr, hi, id, vi, th, zh, ja, ko, ar y he. El idioma sale de la URL (`src/routes/{-$lang}.tsx`); `LanguageProvider` lo expone con `useLanguage()`.
+- Texto de la interfaz: un archivo por idioma en `src/locales/` (`es.ts` define el tipo `Copy`; los demás se tipan contra él). Registro y helpers en `src/locales/index.ts`; metadatos de todos los idiomas previstos (nombre nativo, `dir`, BCP-47, `og:locale`) en `src/lib/languages.ts`.
+- Textos de datos (`content.ts`): `LocalizedText` incluye los 21 idiomas y mantiene es/en como fuentes principales; `t(text, lang)` (`src/lib/i18n.ts`) cae a en y luego a es cuando falta una traducción.
+- Detección (`src/lib/language-detect.ts`): solo en la primera visita a "/" sin idioma guardado; primer idioma de `navigator.languages` soportado, si no en. La elección manual se guarda en localStorage (`arandu.language`). Nunca se redirige desde una URL con idioma.
+- SEO: `buildHead()` en `src/lib/seo.ts` (title/description/og traducidos, canonical y hreflang de todos los idiomas). `build:pages` genera `<idioma>/index.html` y `sitemap.xml` leyendo los hreflang de la home.
+- Agregar un idioma: crear `src/locales/<code>.ts` (`export const xx: Copy = {...}`), importarlo y sumarlo a `dictionaries` en `src/locales/index.ts`. Opcional: sumar `xx:` a los textos de `content.ts` (si falta, cae a en). Nada más.
+- El guaraní (`gn`) está pendiente de validación nativa.
 
 ## Visual identity
 
@@ -57,7 +69,7 @@ Reglas:
 
 No inventar testimonios, fotos, precios ni casos de clientes. Las fichas con `isDemo: true` son ejemplos; las reales llevan `isDemo: false` y solo con datos verificados. Decisiones vigentes:
 
-- No exponer el repositorio de GitHub ni el sitio web de la app (`websiteUrl: null`) salvo pedido explícito del usuario. Solo se enlaza la tienda.
+- No exponer el repositorio de GitHub salvo pedido explícito. Exponer `websiteUrl` solo cuando el usuario confirme la URL pública del sitio. Las apps Android solo enlazan la tienda si `playStoreUrl` corresponde a una publicación confirmada.
 - Sin enlace a la tienda (`playStoreUrl: null`) si la app no está publicada en producción, por ejemplo en prueba cerrada.
 - Datos personales visibles en capturas (correo, nombre): se publican solo si el usuario lo decide. Preguntar si no lo dijo.
 - Copy de la presentación: solo funciones verificadas en las capturas o en el repo de la app. No nombrar proveedores de IA.

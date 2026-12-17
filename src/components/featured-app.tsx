@@ -6,6 +6,8 @@ import { Reveal } from "@/components/reveal";
 import { ScreenshotFrame } from "@/components/screenshot-frame";
 import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { useLanguage } from "@/hooks/use-language";
+import { t as localize } from "@/lib/i18n";
+import { languageCatalog } from "@/lib/languages";
 import { copy, getShowcaseSlides, type DemoApp } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
@@ -52,14 +54,14 @@ export function AppShowcase({
   if (!shots) return null;
 
   const shape = app.screenshotShape ?? "portrait";
-  const name = app.name[language];
-  const title = app.showcase?.title[language] ?? name;
-  const description = app.showcase?.description[language] ?? app.description[language];
+  const name = localize(app.name, language);
+  const title = app.showcase ? localize(app.showcase.title, language) : name;
+  const description = localize(app.showcase?.description ?? app.description, language);
   const points = app.showcase?.points ?? [];
-  const alt = (index: number) => shots[index]?.alt[language] ?? "";
+  const alt = (index: number) => (shots[index] ? localize(shots[index].alt, language) : "");
 
   const stage = (
-    <div role="group" aria-label={`${t.screenshotsLabel} ${name}`}>
+    <div role="group" aria-label={t.screenshotsLabel.replace("{name}", name)}>
       {shape === "portrait" ? (
         <div className="relative mx-auto aspect-[10/9] w-full max-w-[720px]">
           {fan.map((phone) => {
@@ -149,8 +151,8 @@ export function AppShowcase({
                 <li key={point.title.es} className="flex items-start gap-3 text-sm leading-6">
                   <Check className="mt-1 h-4 w-4 shrink-0 text-spark" aria-hidden="true" />
                   <span className="text-on-dark-muted">
-                    <strong className="font-semibold text-on-dark">{point.title[language]}</strong>{" "}
-                    {point.text[language]}
+                    <strong className="font-semibold text-on-dark">{localize(point.title, language)}</strong>{" "}
+                    {localize(point.text, language)}
                   </span>
                 </li>
               ))}
@@ -166,7 +168,7 @@ export function AppShowcase({
                 className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-lg shadow-black/20 transition-all hover:-translate-y-0.5 hover:bg-[#b82217]"
               >
                 {t.cta}
-                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                <ExternalLink className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
                 <span className="sr-only">{t.newTab}</span>
               </a>
               <p className="text-xs text-on-dark-muted">{t.ctaNote}</p>
@@ -252,13 +254,16 @@ export function FeaturedApp() {
 
   if (total === 0) return null;
 
+  // En RTL las flechas y el gesto se invierten: derecha = anterior.
+  const direction = languageCatalog[language].dir === "rtl" ? -1 : 1;
+
   const onControlsKeyDown = (event: KeyboardEvent) => {
     if (event.key === "ArrowLeft") {
       event.preventDefault();
-      goTo(index - 1);
+      goTo(index - direction);
     } else if (event.key === "ArrowRight") {
       event.preventDefault();
-      goTo(index + 1);
+      goTo(index + direction);
     }
   };
 
@@ -271,7 +276,7 @@ export function FeaturedApp() {
     if (!start) return;
     const dx = event.clientX - start.x;
     const dy = event.clientY - start.y;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) goTo(index + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) goTo(index + (dx < 0 ? direction : -direction));
   };
 
   const format = (template: string, values: Record<string, string | number>) =>
@@ -305,7 +310,7 @@ export function FeaturedApp() {
             <div className="grid">
               {slides.map((app, slideIndex) => {
                 const active = slideIndex === index;
-                const name = app.name[language];
+                const name = localize(app.name, language);
                 return (
                   <div
                     key={app.id}
@@ -360,7 +365,7 @@ export function FeaturedApp() {
                 </button>
               )}
               <button type="button" onClick={() => goTo(index - 1)} aria-label={t.previous} className={controlButton}>
-                <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                <ChevronLeft className="h-5 w-5 rtl:-scale-x-100" aria-hidden="true" />
               </button>
               <div className="flex items-center">
                 {slides.map((app, slideIndex) => {
@@ -370,7 +375,7 @@ export function FeaturedApp() {
                       key={app.id}
                       type="button"
                       onClick={() => goTo(slideIndex)}
-                      aria-label={format(t.goTo, { name: app.name[language] })}
+                      aria-label={format(t.goTo, { name: localize(app.name, language) })}
                       aria-current={active ? "true" : undefined}
                       className="flex h-8 items-center rounded-full px-1.5"
                     >
@@ -395,9 +400,9 @@ export function FeaturedApp() {
                 })}
               </div>
               <button type="button" onClick={() => goTo(index + 1)} aria-label={t.next} className={controlButton}>
-                <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                <ChevronRight className="h-5 w-5 rtl:-scale-x-100" aria-hidden="true" />
               </button>
-              <span className="min-w-12 text-center text-xs font-semibold tabular-nums text-on-dark-muted">
+              <span dir="ltr" className="min-w-12 text-center text-xs font-semibold tabular-nums text-on-dark-muted">
                 {format(t.counter, { current: index + 1, total })}
               </span>
             </div>

@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowUpRight, CheckCircle2, Info, LoaderCircle, Send, XCircle } from "lucide-react";
 
 import { useLanguage } from "@/hooks/use-language";
+import { t as localize } from "@/lib/i18n";
 import { createContactSchema, type ContactFormValues } from "@/lib/contact";
 import { copy, projectTypes } from "@/lib/content";
 
@@ -116,7 +117,7 @@ export function ContactForm() {
             >
               <option value="">{t.projectPlaceholder}</option>
               {projectTypes.map((type) => (
-                <option key={type.id} value={type.id}>{type.label[language]}</option>
+                <option key={type.id} value={type.id}>{localize(type.label, language)}</option>
               ))}
             </select>
             {errors.projectType && <p id="contact-project-error" role="alert" className="mt-2 text-xs text-destructive">{errors.projectType.message}</p>}
@@ -151,7 +152,7 @@ export function ContactForm() {
             ) : CONTACT_ENDPOINT ? (
               <Send className="h-4 w-4" aria-hidden="true" />
             ) : (
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
             )}
           </button>
         </div>

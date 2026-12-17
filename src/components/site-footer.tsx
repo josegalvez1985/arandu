@@ -1,9 +1,9 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Phone } from "lucide-react";
 
 import { BrandLogo } from "@/components/brand";
 import { NandutiDivider } from "@/components/nanduti";
 import { useLanguage } from "@/hooks/use-language";
-import { copy, socialLinks } from "@/lib/content";
+import { copy, phone, socialLinks } from "@/lib/content";
 
 export function SiteFooter() {
   const { language } = useLanguage();
@@ -40,7 +40,7 @@ export function SiteFooter() {
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 text-xs font-medium text-on-dark transition-colors hover:text-spark"
                 >
-                  {social.label}<ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                  {social.label}<ArrowUpRight className="h-3 w-3 rtl:-scale-x-100" aria-hidden="true" />
                 </a>
               ))}
             </div>
@@ -74,6 +74,16 @@ export function SiteFooter() {
               <li><a href="#aplicaciones" className="text-sm text-on-dark-muted transition-colors hover:text-spark">{t.footer.allApps}</a></li>
               <li><a href="#contacto" className="text-sm text-on-dark-muted transition-colors hover:text-spark">{t.footer.startProject}</a></li>
               <li><a href="#contacto" className="text-sm text-on-dark-muted transition-colors hover:text-spark">{t.footer.contact}</a></li>
+              <li>
+                <a
+                  href={`tel:${phone.tel}`}
+                  aria-label={`${t.contact.callLabel}: ${phone.display}`}
+                  className="inline-flex items-center gap-2 text-sm text-on-dark-muted transition-colors hover:text-spark"
+                >
+                  <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+                  {phone.display}
+                </a>
+              </li>
             </ul>
           </div>
         </div>
@@ -84,7 +94,8 @@ export function SiteFooter() {
           <div>
             <p className="font-medium text-on-dark">{t.footer.institutional}</p>
             <p className="mt-1">
-              <span lang="gn">{t.footer.farewell}</span> · {t.footer.farewellGloss}
+              <span lang="gn">{t.footer.farewell}</span>
+              {t.footer.farewellGloss && ` · ${t.footer.farewellGloss}`}
             </p>
           </div>
           <p className="shrink-0">© {year} ARANDU. {t.footer.rights}</p>

@@ -2,8 +2,16 @@ import { useState, useSyncExternalStore } from "react";
 import { ArrowUpRight, Languages, Menu, X } from "lucide-react";
 
 import { BrandLogo } from "@/components/brand";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { useLanguage } from "@/hooks/use-language";
 import { copy } from "@/lib/content";
+import { isLanguage, languages } from "@/locales";
 
 const subscribe = () => () => undefined;
 
@@ -14,13 +22,14 @@ export function SiteHeader() {
     () => true,
     () => false,
   );
-  const { language, toggleLanguage } = useLanguage();
+  const { language, setLanguage } = useLanguage();
   const t = copy[language];
 
   const navigation = [
     { href: "#inicio", label: t.nav.home },
     { href: "#aplicaciones", label: t.nav.apps },
     { href: "#soluciones", label: t.nav.solutions },
+    { href: "#stack", label: t.nav.stack },
     { href: "#nosotros", label: t.nav.about },
     { href: "#contacto", label: t.nav.contact },
   ];
@@ -54,22 +63,42 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <button
-            type="button"
-            onClick={toggleLanguage}
-            aria-label={t.languageSwitch}
-            className="inline-flex h-11 items-center gap-2 rounded-full border border-on-dark/15 px-3 text-xs font-semibold text-on-dark transition-colors hover:bg-on-dark/10"
-          >
-            <Languages className="h-4 w-4" aria-hidden="true" />
-            <span>{language === "es" ? "EN" : "ES"}</span>
-          </button>
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              aria-label={t.languageSwitch}
+              className="inline-flex h-11 items-center gap-2 rounded-full border border-on-dark/15 px-3 text-xs font-semibold uppercase text-on-dark transition-colors hover:bg-on-dark/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spark"
+            >
+              <Languages className="h-4 w-4" aria-hidden="true" />
+              <span aria-hidden="true">{language}</span>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="max-h-[min(70vh,26rem)] min-w-48 overflow-y-auto">
+              <DropdownMenuRadioGroup
+                value={language}
+                onValueChange={(value) => {
+                  if (isLanguage(value)) setLanguage(value);
+                }}
+              >
+                {languages.map((item) => (
+                  <DropdownMenuRadioItem
+                    key={item.code}
+                    value={item.code}
+                    lang={item.htmlLang}
+                    dir={item.dir}
+                    className="min-h-11 cursor-pointer text-sm"
+                  >
+                    {item.name}
+                  </DropdownMenuRadioItem>
+                ))}
+              </DropdownMenuRadioGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
 
           <a
             href="#contacto"
             className="hidden h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 xl:inline-flex"
           >
             {t.nav.cta}
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
           </a>
 
           <button
@@ -105,7 +134,7 @@ export function SiteHeader() {
               className="mt-6 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground"
             >
               {t.nav.cta}
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
             </a>
           </nav>
         </div>

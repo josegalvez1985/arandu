@@ -77,7 +77,9 @@
 
 :root {
   --radius: 0.75rem;
-  --font-primary: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+  /* Manrope cubre latín, cirílico y vietnamita; el resto cae a fuentes del sistema con glifos de cada escritura. */
+  --font-primary: "Manrope", "Inter", ui-sans-serif, system-ui, "Segoe UI", "Noto Sans", "Noto Sans Arabic", "Noto Sans Hebrew",
+    "Noto Sans Devanagari", "Noto Sans Thai", "Leelawadee UI", "Nirmala UI", "Arial Unicode MS", sans-serif;
 
   --background: #fbf6ec;
   --foreground: #0f1b33;
@@ -176,6 +178,35 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* CJK: cada idioma pide su variante de Han y su fuente de sistema para que no salgan cuadrados ni glifos de otro idioma. */
+  body:lang(ja) {
+    font-family: "Manrope", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Meiryo", "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
+  }
+
+  body:lang(zh) {
+    font-family: "Manrope", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif;
+  }
+
+  body:lang(ko) {
+    font-family: "Manrope", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+  }
+
+  :lang(ja),
+  :lang(zh),
+  :lang(ko) {
+    line-break: strict;
+  }
+
+  /* El japonés no usa espacios: auto-phrase corta por frases (ignorado donde no se soporta). */
+  :lang(ja) {
+    word-break: auto-phrase;
+  }
+
+  /* El coreano separa por palabras (con espacios): no cortar dentro de una palabra. */
+  :lang(ko) {
+    word-break: keep-all;
+  }
+
   button,
   a,
   input,
@@ -253,8 +284,25 @@
   mask-image: linear-gradient(to right, black 88%, transparent);
 }
 
+[dir="rtl"] .filters-fade {
+  -webkit-mask-image: linear-gradient(to left, black 88%, transparent);
+  mask-image: linear-gradient(to left, black 88%, transparent);
+}
+
+/* Desvanece el ñandutí del hero hacia el borde interior (izquierda en LTR, derecha en RTL). */
+.nanduti-fade-start {
+  -webkit-mask-image: linear-gradient(to left, black, transparent);
+  mask-image: linear-gradient(to left, black, transparent);
+}
+
+[dir="rtl"] .nanduti-fade-start {
+  -webkit-mask-image: linear-gradient(to right, black, transparent);
+  mask-image: linear-gradient(to right, black, transparent);
+}
+
 @media (min-width: 640px) {
-  .filters-fade {
+  .filters-fade,
+  [dir="rtl"] .filters-fade {
     -webkit-mask-image: none;
     mask-image: none;
   }

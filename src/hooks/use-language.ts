@@ -1,11 +1,11 @@
 import { createContext, useContext } from "react";
 
-import type { Language } from "@/lib/content";
+import type { Language } from "@/locales";
 
 export interface LanguageContextValue {
   language: Language;
+  /** Guarda la elección manual y navega a la URL de ese idioma (conserva ?categoria= y #ancla). */
   setLanguage: (language: Language) => void;
-  toggleLanguage: () => void;
 }
 
 export const LanguageContext = createContext<LanguageContextValue | null>(null);

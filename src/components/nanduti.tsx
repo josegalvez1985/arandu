@@ -100,8 +100,16 @@ export function NandutiDivider({ className }: { className?: string }) {
   );
 }
 
+// Escrituras cursivas o con marcas combinantes: el espaciado entre letras corta las ligaduras.
+const joinedScript = /[\p{Script=Arabic}\p{Script=Devanagari}\p{Script=Thai}]/u;
+const sealMinChars = 26;
+
 export function NandutiSeal({ text, className }: { text: string; className?: string }) {
   const pathId = `seal-${useId().replace(/:/g, "")}`;
+  const joined = joinedScript.test(text);
+  // Los textos cortos (zh, ja, ko) se repiten para llenar el círculo sin espaciar de más cada glifo.
+  const repeats = joined ? 2 : Math.max(1, Math.ceil(sealMinChars / Math.max(text.length, 1)));
+  const ring = text.repeat(repeats);
 
   return (
     <div aria-hidden="true" className={cn("relative h-24 w-24 sm:h-[120px] sm:w-[120px]", className)}>
@@ -111,9 +119,9 @@ export function NandutiSeal({ text, className }: { text: string; className?: str
           <path id={pathId} d="M60 60m-47 0a47 47 0 1 1 94 0a47 47 0 1 1 -94 0" />
         </defs>
         <circle cx="60" cy="60" r="58" fill="#081836" fillOpacity="0.7" stroke="#f5b800" strokeOpacity="0.5" />
-        <text fill="#f5b800" fontSize="8.5" fontWeight="700" letterSpacing="1.5">
-          <textPath href={`#${pathId}`} textLength="290" lengthAdjust="spacing">
-            {text}
+        <text fill="#f5b800" fontSize="8.5" fontWeight="700" letterSpacing={joined ? 0 : 1.5} direction="ltr">
+          <textPath href={`#${pathId}`} textLength={joined ? undefined : 290} lengthAdjust="spacing">
+            {ring}
           </textPath>
         </text>
       </svg>
@@ -122,12 +130,10 @@ export function NandutiSeal({ text, className }: { text: string; className?: str
 }
 
 export function NandutiTile({ className, petals = 8, fadeLeft = false }: { className?: string; petals?: number; fadeLeft?: boolean }) {
-  const fade = "linear-gradient(to left, black, transparent)";
   return (
     <div
       aria-hidden="true"
-      className={cn("pointer-events-none", className)}
-      style={fadeLeft ? { maskImage: fade, WebkitMaskImage: fade } : undefined}
+      className={cn("pointer-events-none", fadeLeft && "nanduti-fade-start", className)}
     >
       <div
         className="nanduti-tile h-full w-full"

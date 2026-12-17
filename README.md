@@ -1,6 +1,6 @@
 # ARANDU
 
-Sitio corporativo bilingüe (español/inglés) de ARANDU: aplicaciones, productos digitales y software a medida desarrollados en Paraguay. Es una sola página (`/`) con inicio, vitrina de aplicaciones, catálogo, soluciones, nosotros y contacto.
+Sitio corporativo multilingüe de ARANDU: aplicaciones, productos digitales y software a medida desarrollados en Paraguay. Es una sola página con inicio, vitrina de aplicaciones, catálogo, soluciones, nosotros y contacto. La interfaz está disponible en 21 idiomas.
 
 ## Desarrollo
 
@@ -56,9 +56,10 @@ No es el despliegue actual. Destino: **Node.js Web App** de Hostinger (hPanel), 
 
 ## Dónde editar
 
-- **Textos, aplicaciones (reales y demo), categorías, servicios y número de WhatsApp:** `src/lib/content.ts`. El texto visible va en `copy.es` y `copy.en`, no en los componentes.
+- **Textos, aplicaciones (reales y demo), categorías, servicios y número de WhatsApp:** `src/lib/content.ts`. Los textos de interfaz están en `src/locales/`; los datos pueden estar localizados en `src/lib/content.ts`.
 - **Vitrina `#destacada`, presentación y capturas:** `src/components/featured-app.tsx` y `src/components/screenshot-frame.tsx`. Imágenes en `public/proyectos/`. Para agregar un proyecto, ver la sección siguiente.
 - **Secciones y layout:** `src/components/home-page.tsx` y los componentes de `src/components/`.
+- **Stack tecnológico:** `src/components/stack-section.tsx`, `src/lib/content.ts` (categorías y herramientas), `src/lib/stack-icons.ts` (iconos) y `src/lib/stack-tool-details.ts` (concepto y uso). Las tarjetas abren un modal y el usuario puede filtrar por categoría, incluyendo IA.
 - **Colores, tokens y animaciones:** `src/styles.css`.
 - **Ñandutí (SVG decorativos):** `src/lib/nanduti.ts` y `src/components/nanduti.tsx`.
 - **Dominio de producción:** `https://www.arandupy.shop` (constante `siteUrl` en `src/lib/content.ts`; usada en canonical y `og:url`; también en `public/robots.txt`, `public/sitemap.xml` y `public/CNAME`).
@@ -76,6 +77,16 @@ Pedir al usuario antes de tocar el código:
 - Si las capturas muestran datos personales (correo, nombre): confirmar que el usuario quiere publicarlas.
 
 Las reglas de contenido están en [`AGENTS.md`](AGENTS.md) ("Contenido honesto"). El procedimiento (recorte, WebP, rutas, registro en `content.ts` y validación) está en la skill [`modulo-nuevo`](.claude/skills/modulo-nuevo/SKILL.md), punto 1b.
+
+Proyectos reales cargados:
+
+- GESNOVA: sistema web en categoría Empresas, capturas horizontales y sitio `https://www.gesnova.online/login`.
+- Pulso: plataforma web en categoría Música, capturas horizontales y sitio `https://www.pypulso.online/`.
+- Lubrimec: catálogo/e-commerce web en categoría Automotores, capturas horizontales y sitio `https://www.lubrimec.shop/`.
+- Lubrimesys: ERP administrativo web PWA en categoría Automotores, capturas horizontales y sin enlace público configurable en la ficha.
+- SetList Tempo y TuSolo: aplicaciones Android registradas con sus datos y capturas correspondientes.
+
+Los sitios web no requieren enlace a Google Play. Los proyectos Android solo muestran enlace a la tienda cuando `playStoreUrl` es una URL publicada.
 
 ## WhatsApp
 

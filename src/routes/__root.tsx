@@ -6,6 +6,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  useParams,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { type ReactNode } from "react";
@@ -13,6 +14,8 @@ import { type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { LanguageProvider } from "@/components/language-provider";
 import { seo } from "@/lib/content";
+import { languageCatalog } from "@/lib/languages";
+import { defaultLanguage, isLanguage } from "@/locales";
 
 function NotFoundComponent() {
   return (
@@ -25,7 +28,8 @@ function NotFoundComponent() {
         </p>
         <div className="mt-6">
           <Link
-            to="/"
+            to="/{-$lang}"
+            params={{}}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
             Go home
@@ -102,8 +106,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const { lang } = useParams({ strict: false });
+  const { htmlLang, dir } = languageCatalog[isLanguage(lang) ? lang : defaultLanguage];
+
   return (
-    <html lang="es">
+    <html lang={htmlLang} dir={dir}>
       <head>
         <HeadContent />
       </head>

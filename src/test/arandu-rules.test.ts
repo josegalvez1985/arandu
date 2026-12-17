@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { createContactSchema, type ContactFormValues } from "@/lib/contact";
-import { buildWhatsappUrl, copy, demoApps, filterDemoApps, getShowcaseSlides, normalizeCategory } from "@/lib/content";
+import { buildWhatsappUrl, copy, demoApps, filterDemoApps, getShowcaseSlides, normalizeCategory, whatsappNumber } from "@/lib/content";
 
 const validContact: ContactFormValues = {
   name: "Jose Galvez",
@@ -119,5 +119,9 @@ describe("ARANDU WhatsApp link", () => {
 
   it("builds a wa.me link from an international number", () => {
     expect(buildWhatsappUrl("595981123456")).toBe("https://wa.me/595981123456");
+  });
+
+  it("uses the configured ARANDU number", () => {
+    expect(buildWhatsappUrl(whatsappNumber)).toBe("https://wa.me/595986103839");
   });
 });

@@ -24,6 +24,7 @@ import { ScreenshotFrame } from "@/components/screenshot-frame";
 import { AppShowcase } from "@/components/featured-app";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { useLanguage } from "@/hooks/use-language";
+import { plural, t as localize } from "@/lib/i18n";
 import {
   categories,
   copy,
@@ -69,7 +70,7 @@ function AppCard({ app, index }: { app: DemoApp; index: number }) {
             </div>
           )}
           <div className="absolute right-5 top-5 rounded-full border border-current/15 bg-card/45 px-3 py-1 text-[10px] font-semibold backdrop-blur-md">
-            {category?.label[language] ?? app.category}
+            {category ? localize(category.label, language) : app.category}
           </div>
           <Nanduti
             petals={12}
@@ -98,12 +99,12 @@ function AppCard({ app, index }: { app: DemoApp; index: number }) {
         </div>
 
         <div className="flex flex-1 flex-col p-6">
-          <h3 className="text-xl font-semibold tracking-[-0.02em] text-card-foreground">{app.name[language]}</h3>
-          <p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">{app.description[language]}</p>
+          <h3 className="text-xl font-semibold tracking-[-0.02em] text-card-foreground">{localize(app.name, language)}</h3>
+          <p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">{localize(app.description, language)}</p>
           <div className="mt-5 flex items-center gap-2 text-xs text-muted-foreground">
             <Smartphone className="h-4 w-4 text-secondary" aria-hidden="true" />
             <span>{t.platform}:</span>
-            <span className="font-medium text-foreground">{app.platform[language]}</span>
+            <span className="font-medium text-foreground">{localize(app.platform, language)}</span>
           </div>
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-border pt-5">
             {app.playStoreUrl ? (
@@ -114,9 +115,9 @@ function AppCard({ app, index }: { app: DemoApp; index: number }) {
                 className="inline-flex items-center gap-2 text-sm font-semibold text-secondary underline-offset-4 transition-colors hover:underline"
               >
                 {t.visitStore}
-                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                <ExternalLink className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
               </a>
-            ) : (
+            ) : app.websiteUrl ? null : app.screenshotShape !== "landscape" ? (
               <button
                 type="button"
                 disabled
@@ -124,9 +125,9 @@ function AppCard({ app, index }: { app: DemoApp; index: number }) {
                 className="inline-flex cursor-not-allowed items-center gap-2 text-sm font-semibold text-muted-foreground opacity-70"
               >
                 {t.pendingStore}
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
               </button>
-            )}
+            ) : null}
             {app.screenshots && (
               <Dialog>
                 <DialogTrigger asChild>
@@ -162,10 +163,10 @@ function AppCard({ app, index }: { app: DemoApp; index: number }) {
                   aria-describedby={undefined}
                   className="on-dark-scope max-h-[90vh] max-w-[calc(100%-1.5rem)] overflow-y-auto border-on-dark/10 bg-hero p-5 text-on-dark sm:max-w-4xl sm:p-8"
                 >
-                  <DialogTitle className="pr-8 text-on-dark">
-                    {t.screenshotsTitle.replace("{name}", app.name[language])}
+                  <DialogTitle className="pe-8 text-on-dark">
+                    {t.screenshotsTitle.replace("{name}", localize(app.name, language))}
                   </DialogTitle>
-                  <DialogDescription className="sr-only">{app.description[language]}</DialogDescription>
+                  <DialogDescription className="sr-only">{localize(app.description, language)}</DialogDescription>
                   <div
                     className={
                       app.screenshotShape === "landscape"
@@ -177,7 +178,7 @@ function AppCard({ app, index }: { app: DemoApp; index: number }) {
                       <ScreenshotFrame
                         key={shot.src}
                         shot={shot}
-                        alt={shot.alt[language]}
+                        alt={localize(shot.alt, language)}
                         shape={app.screenshotShape ?? "portrait"}
                       />
                     ))}
@@ -193,7 +194,7 @@ function AppCard({ app, index }: { app: DemoApp; index: number }) {
                 className="inline-flex items-center gap-2 text-sm font-semibold text-secondary underline-offset-4 transition-colors hover:underline"
               >
                 {t.visitWebsite}
-                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                <ExternalLink className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
               </a>
             )}
           </div>
@@ -206,8 +207,8 @@ function AppCard({ app, index }: { app: DemoApp; index: number }) {
 export function AppCatalog() {
   const { language } = useLanguage();
   const t = copy[language].apps;
-  const search = useSearch({ from: "/" });
-  const navigate = useNavigate({ from: "/" });
+  const search = useSearch({ from: "/{-$lang}" });
+  const navigate = useNavigate({ from: "/{-$lang}" });
   const [showAll, setShowAll] = useState(false);
   const activeCategory = normalizeCategory(search.categoria);
   const filteredApps = useMemo(() => filterDemoApps(activeCategory), [activeCategory]);
@@ -215,7 +216,8 @@ export function AppCatalog() {
 
   const selectCategory = (category: string) => {
     void navigate({
-      to: "/",
+      to: "/{-$lang}",
+      params: (previous) => previous,
       search: category === "all" ? {} : { categoria: category },
       replace: true,
       resetScroll: false,
@@ -240,14 +242,14 @@ export function AppCatalog() {
             <div className="mt-10 flex gap-3 rounded-2xl border border-spark/40 bg-accent p-4 sm:items-center">
               <FlaskConical className="mt-0.5 h-5 w-5 shrink-0 text-tierra sm:mt-0" aria-hidden="true" />
               <p className="text-xs leading-5 text-muted-foreground">
-                <strong className="mr-1 font-semibold text-foreground">{t.demoNotice}:</strong>
+                <strong className="me-1 font-semibold text-foreground">{t.demoNotice}:</strong>
                 {t.demoText}
               </p>
             </div>
           </Reveal>
         )}
 
-        <div className="filters-fade mt-10 flex items-center gap-2 overflow-x-auto pb-3 pr-8 sm:pr-0" role="group" aria-label={t.filtersLabel}>
+        <div className="filters-fade mt-10 flex items-center gap-2 overflow-x-auto pb-3 pe-8 sm:pe-0" role="group" aria-label={t.filtersLabel}>
           {categories.map((category) => {
             const selected = activeCategory === category.id;
             return (
@@ -262,14 +264,14 @@ export function AppCatalog() {
                     : "border-border bg-card text-muted-foreground hover:border-secondary hover:text-secondary"
                 }`}
               >
-                {category.label[language]}
+                {localize(category.label, language)}
               </button>
             );
           })}
         </div>
 
         <div className="mb-7 mt-3 flex items-center gap-5 text-xs text-muted-foreground">
-          <span className="shrink-0">{filteredApps.length} {t.results}</span>
+          <span className="shrink-0">{plural(t.results, filteredApps.length, language)}</span>
           <NandutiDivider className="text-secondary" />
         </div>
 
