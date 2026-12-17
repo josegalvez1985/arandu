@@ -21,7 +21,7 @@
 
 Sitio corporativo bilingüe (es/en) de ARANDU: TanStack Start + React 19 + Tailwind 4 + shadcn/Radix, Vite, Vitest. Una sola página: `src/routes/index.tsx` → `src/components/home-page.tsx`.
 
-- **Copy y datos demo:** todo el texto bilingüe y los registros de aplicaciones demo viven en `src/lib/content.ts`, para que nuevas aplicaciones o categorías no requieran cambios de layout. No escribir texto visible directamente en los componentes; agregarlo en `copy.es` y `copy.en`. La interfaz en español usa voseo.
+- **Copy y datos demo:** todo el texto bilingüe y los registros de aplicaciones (reales y demo) viven en `src/lib/content.ts`, para que nuevas aplicaciones o categorías no requieran cambios de layout. No escribir texto visible directamente en los componentes; agregarlo en `copy.es` y `copy.en`. La interfaz en español usa voseo.
 - **Contacto:** el formulario envía a `VITE_CONTACT_API_URL` (opcional) hasta que exista la API REST NestJS de ARANDU. Nunca simular un envío exitoso si no hay endpoint configurado.
 - **Backend y base de datos:** todavía no existen. No crear migraciones, esquemas, ORM ni endpoints sin definirlo antes con el usuario.
 - **Archivos generados:** no editar `src/routeTree.gen.ts` ni ningún archivo cuya cabecera diga que es autogenerado.

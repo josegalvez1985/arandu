@@ -297,6 +297,38 @@
   animation-delay: -3.5s;
 }
 
+/* Abanico de capturas: arranca apilado al centro y se abre una vez al entrar (Reveal). */
+.fan-phone {
+  left: var(--l0);
+  rotate: 0deg;
+  opacity: 0;
+  transition:
+    left 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms),
+    rotate 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms),
+    opacity 600ms ease var(--d, 0ms);
+}
+
+.reveal-visible .fan-phone,
+.fan-open .fan-phone {
+  left: var(--l);
+  rotate: var(--r);
+  opacity: 1;
+}
+
+.featured-progress {
+  transform-origin: left center;
+  animation: featured-progress linear forwards;
+}
+
+@keyframes featured-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 @keyframes orbit-spin {
   to {
     transform: rotate(360deg);
@@ -336,6 +368,12 @@
   .reveal {
     opacity: 1;
     transform: none;
+  }
+
+  .fan-phone {
+    left: var(--l);
+    rotate: var(--r);
+    opacity: 1;
   }
 
   .nanduti-spin,

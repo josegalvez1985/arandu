@@ -12,12 +12,36 @@ redactan), y si debe aparecer en el menú.
 
 - Aplicación: agregar un registro a `demoApps` en `src/lib/content.ts` con `id` único,
   `name`/`description`/`platform` en `es` y `en`, `category` existente, `icon`, `tone`.
-  Real → `isDemo` y `playStoreUrl` según corresponda (hoy el tipo fija `isDemo: true`; cambiarlo
-  es una decisión a confirmar). El tono (`AppTone`) usa los tokens `--demo-*`; no crear tonos
-  de marca fuera de la paleta.
+  Real → `isDemo: false` y `playStoreUrl` solo si está publicada (ver `AGENTS.md`, "Contenido
+  honesto"); con capturas, seguir el punto 1b. El tono (`AppTone`) usa los tokens `--demo-*`; no
+  crear tonos de marca fuera de la paleta.
 - Categoría: entrada en `categories` (`id` + `label` es/en). Si necesita ícono propio, agregar el
   valor a `AppIcon` y a `appIcons` en `src/components/app-catalog.tsx`.
 - No hace falta tocar el layout: la grilla y los filtros consumen la lista.
+
+## 1b. Proyecto real con capturas (vitrina y fichas)
+
+Datos a pedir y reglas de contenido: `README.md` ("Agregar un proyecto al catálogo") y `AGENTS.md`
+("Contenido honesto").
+
+1. Capturas: 4 por proyecto, la 1 es la portada. `screenshotShape`: `portrait` para apps
+   (teléfono), `landscape` para web o sistemas (ventana).
+2. Recortar cada captura quitando marcos o barras del sistema ajenas a la app. Portrait: 810:1520.
+   Landscape: 16:10.
+3. Redimensionar: portrait a 720×1351 y landscape a 1280×800. Exportar WebP con calidad ≈0,8
+   (portrait pesa ~25–40 KB). Se hace con Edge o Chrome headless y canvas, como
+   `scripts/build-brand-assets.mjs`, sin dependencias nuevas. El script de la sesión fue temporal y
+   no está en el repo: rehacer el procedimiento, no buscar un script.
+4. Archivos: `public/proyectos/<id>/1.webp` a `4.webp` e ícono en `public/proyectos/<id>.png`. La
+   carpeta debe llamarse igual que el `id` del registro (lo exige `arandu-rules.test.ts`).
+5. Registro en `demoApps` (`src/lib/content.ts`): `isDemo: false`; `screenshots` con 4 entradas
+   (`src` `/proyectos/<id>/N.webp` y `alt` es/en que describa la pantalla); `screenshotShape`;
+   `showcase` (`title`, `description` y `points` con `title` y `text`, es/en, voseo; los registros
+   actuales tienen 3 puntos); `image`; `featured` solo si debe ir primera en la vitrina (máximo una);
+   `playStoreUrl` o `null`; `websiteUrl: null` salvo pedido explícito.
+6. Validar: `npx tsc --noEmit`, `npm run test` (capturas, featured y showcase en
+   `arandu-rules.test.ts`) y `npm run lint` (reportar las fallas previas de CRLF tal cual). Prueba
+   manual de la vitrina en 360/768/1920 px y en los dos idiomas.
 
 ## 2. Sección nueva en la home
 

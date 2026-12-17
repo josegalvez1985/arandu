@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { createContactSchema, type ContactFormValues } from "@/lib/contact";
-import { buildWhatsappUrl, copy, demoApps, filterDemoApps, normalizeCategory } from "@/lib/content";
+import { buildWhatsappUrl, copy, demoApps, filterDemoApps, getShowcaseSlides, normalizeCategory } from "@/lib/content";
 
 const validContact: ContactFormValues = {
   name: "Jose Galvez",
@@ -25,8 +25,62 @@ describe("ARANDU application catalog", () => {
     expect(result.every((app) => app.category === "music")).toBe(true);
   });
 
+  it("includes at least one real application with a Google Play link", () => {
+    expect(demoApps.some((app) => !app.isDemo && app.playStoreUrl)).toBe(true);
+  });
+
   it("falls back to Todas for an unsupported URL filter", () => {
     expect(normalizeCategory("not-a-category")).toBe("all");
+  });
+});
+
+describe("ARANDU project screenshots", () => {
+  const withShots = demoApps.filter((app) => app.screenshots);
+
+  it("gives every project with screenshots exactly 4, with alt text and its own folder", () => {
+    expect(withShots.length).toBeGreaterThan(0);
+    for (const app of withShots) {
+      expect(app.screenshots).toHaveLength(4);
+      for (const shot of app.screenshots ?? []) {
+        expect(shot.alt.es.trim()).not.toBe("");
+        expect(shot.alt.en.trim()).not.toBe("");
+        expect(shot.src.startsWith(`/proyectos/${app.id}/`)).toBe(true);
+      }
+    }
+  });
+
+  it("allows at most one featured app, and it must be real", () => {
+    const featured = demoApps.filter((app) => app.featured);
+    expect(featured.length).toBeLessThanOrEqual(1);
+    expect(featured.every((app) => !app.isDemo && app.screenshots)).toBe(true);
+  });
+
+  it("keeps screenshots out of demo applications", () => {
+    expect(demoApps.filter((app) => app.isDemo).every((app) => !app.screenshots)).toBe(true);
+  });
+
+  it("provides es and en text for every showcase", () => {
+    for (const app of demoApps.filter((item) => item.showcase)) {
+      const { title, description, points } = app.showcase!;
+      for (const text of [title, description, ...points.flatMap((p) => [p.title, p.text])]) {
+        expect(text.es.trim()).not.toBe("");
+        expect(text.en.trim()).not.toBe("");
+      }
+    }
+  });
+
+  it("builds showcase slides from real apps with screenshots, featured first", () => {
+    const slides = getShowcaseSlides();
+    expect(slides.length).toBeGreaterThan(0);
+    expect(slides.every((app) => !app.isDemo && app.screenshots)).toBe(true);
+    expect(slides[0]?.featured).toBe(true);
+    const base = demoApps.find((app) => !app.isDemo && app.screenshots && !app.featured);
+    const featured = demoApps.find((app) => app.featured);
+    if (base && featured) expect(getShowcaseSlides([base, featured]).map((app) => app.id)).toEqual([featured.id, base.id]);
+  });
+
+  it("keeps the featured copy keys identical in es and en", () => {
+    expect(Object.keys(copy.es.featured).sort()).toEqual(Object.keys(copy.en.featured).sort());
   });
 });
 

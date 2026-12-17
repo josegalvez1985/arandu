@@ -16,6 +16,7 @@ import {
 
 import { AppCatalog } from "@/components/app-catalog";
 import { ContactForm } from "@/components/contact-form";
+import { FeaturedApp } from "@/components/featured-app";
 import { HeroVisual } from "@/components/hero-visual";
 import { Nanduti, NandutiDivider, NandutiMedallion, NandutiTile } from "@/components/nanduti";
 import { Reveal } from "@/components/reveal";
@@ -226,6 +227,8 @@ export function HomePage() {
             style={{ "--edge-color": "var(--background)" } as CSSProperties}
           />
         </section>
+
+        <FeaturedApp />
 
         <AppCatalog />
 

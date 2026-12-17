@@ -1,9 +1,12 @@
 ## Architecture
 
-- Keep the corporate experience in the TanStack Start home route and centralize bilingual copy plus replaceable demo application records in `src/lib/content.ts`, so new applications and categories do not require layout changes.
+- Keep the corporate experience in the TanStack Start home route and centralize bilingual copy plus replaceable application records (demo and real) in `src/lib/content.ts`, so new applications and categories do not require layout changes.
 - Keep contact delivery behind the optional `VITE_CONTACT_API_URL` integration until ARANDU's NestJS REST API is available; never simulate a successful submission when no endpoint is configured.
 - WhatsApp: `whatsappNumber` in `src/lib/content.ts` (international format, no "+"). While it is `null`, no WhatsApp button renders. With a number, `buildWhatsappUrl()` builds the `wa.me` link, which becomes the hero's primary CTA and also appears in the contact section.
-- Section order in `src/components/home-page.tsx`: `#inicio` (hero with `hero-visual.tsx`), `AppCatalog` (`app-catalog.tsx`, `#aplicaciones`), `#soluciones`, `#nosotros`, `#contacto` (`contact-form.tsx`). Some sections in between have no `id`. Header and footer are in `site-header.tsx` and `site-footer.tsx`.
+- Section order in `src/components/home-page.tsx`: `#inicio` (hero with `hero-visual.tsx`), `FeaturedApp` (`featured-app.tsx`, `#destacada`), `AppCatalog` (`app-catalog.tsx`, `#aplicaciones`), `#soluciones`, a section without `id` (`brandValues`), `#nosotros`, a CTA section without `id`, `#contacto` (`contact-form.tsx`). Header and footer are in `site-header.tsx` and `site-footer.tsx`.
+- Catalog model (`demoApps` in `src/lib/content.ts`, type `DemoApp`): `isDemo: true` is a demo card with a DEMO badge and no screenshots. Real apps use `isDemo: false` and may have `screenshots` (exactly 4 in a tuple; index 0 is the cover; files in `public/proyectos/<id>/1..4.webp`), `screenshotShape` (`portrait` for apps, `landscape` for web/systems), `showcase` (presentation copy, es/en) and `image` (icon at `public/proyectos/<id>.png`, replaces the lucide icon on the card). `featured` marks at most one app. Tests: `src/test/arandu-rules.test.ts`.
+- Showcase `#destacada` (`FeaturedApp`): carousel of `getShowcaseSlides()`, that is real apps with screenshots, `featured` first. It advances every 7 s and pauses on mouse hover, focus inside, hidden tab, section out of view, or the user's pause button. Controls: arrows, progress dots, pause, horizontal swipe and ← →. With `prefers-reduced-motion` there is no autoplay. With 1 app there are no controls; with 0 the section does not render. Screenshots mount when their slide is reached.
+- Catalog cards: "Ver capturas" opens a dialog with the 4 screenshots; "Ver presentación" opens `AppShowcase` in a modal (same component as the showcase). Both appear only when the app has `screenshots`.
 
 ## Visual identity
 
@@ -28,7 +31,7 @@ Reglas:
 - El tricolor aparece solo en la franja fina de 3 px del header (`site-header.tsx`).
 - Sin bandera grande, escudo, símbolos religiosos, referencias a guerras ni imágenes indígenas decorativas.
 - El ñandutí es el único símbolo protagonista. Proporción objetivo: ~80% comercial, ~20% identidad.
-- El violeta/índigo de marca fue eliminado. Los tokens `--demo-*` (incluido `--demo-violet`) quedan solo para las etiquetas de tono de las aplicaciones demo (`AppTone`).
+- El violeta/índigo de marca fue eliminado. Los tokens `--demo-*` (incluido `--demo-violet`) quedan solo para el tono de la cabecera de las tarjetas del catálogo (`AppTone`), sean demo o reales: TuSolo usa `violet`. Las capturas conservan sus colores; el sitio no los toma como tokens.
 
 ### Sistema ñandutí
 
@@ -52,4 +55,9 @@ Reglas:
 
 ### Contenido honesto
 
-No inventar testimonios, fotos, precios ni casos de clientes. Las aplicaciones de `demoApps` son demo (`isDemo: true`) hasta tener datos reales.
+No inventar testimonios, fotos, precios ni casos de clientes. Las fichas con `isDemo: true` son ejemplos; las reales llevan `isDemo: false` y solo con datos verificados. Decisiones vigentes:
+
+- No exponer el repositorio de GitHub ni el sitio web de la app (`websiteUrl: null`) salvo pedido explícito del usuario. Solo se enlaza la tienda.
+- Sin enlace a la tienda (`playStoreUrl: null`) si la app no está publicada en producción, por ejemplo en prueba cerrada.
+- Datos personales visibles en capturas (correo, nombre): se publican solo si el usuario lo decide. Preguntar si no lo dijo.
+- Copy de la presentación: solo funciones verificadas en las capturas o en el repo de la app. No nombrar proveedores de IA.

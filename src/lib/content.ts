@@ -17,6 +17,19 @@ export type AppCategory = Exclude<CategoryFilter, "all">;
 export type AppIcon = "music" | "finance" | "business" | "automotive" | "productivity" | "other";
 export type AppTone = "blue" | "violet" | "cyan" | "amber" | "green" | "rose";
 
+export type ScreenshotShape = "portrait" | "landscape";
+
+export interface Screenshot {
+  src: string;
+  alt: LocalizedText;
+}
+
+export interface AppShowcase {
+  title: LocalizedText;
+  description: LocalizedText;
+  points: readonly { title: LocalizedText; text: LocalizedText }[];
+}
+
 export interface DemoApp {
   id: string;
   name: LocalizedText;
@@ -24,7 +37,16 @@ export interface DemoApp {
   category: AppCategory;
   platform: LocalizedText;
   playStoreUrl: string | null;
-  isDemo: true;
+  websiteUrl: string | null;
+  image?: string;
+  /** Exactamente 4 capturas; la [0] es la portada. Archivos en public/proyectos/<id>/1..4.webp. */
+  screenshots?: readonly [Screenshot, Screenshot, Screenshot, Screenshot];
+  screenshotShape?: ScreenshotShape;
+  /** Máximo uno; solo con isDemo false y screenshots. Se muestra en la vitrina #destacada. */
+  featured?: boolean;
+  /** Texto de la presentación (vitrina y modal). Sin esto: nombre + descripción, sin puntos. */
+  showcase?: AppShowcase;
+  isDemo: boolean;
   icon: AppIcon;
   tone: AppTone;
 }
@@ -32,6 +54,241 @@ export interface DemoApp {
 // Replace these clearly marked records with ARANDU's real applications when available.
 // Adding records requires no layout changes; the catalog grid and filters consume this list.
 export const demoApps: DemoApp[] = [
+  {
+    id: "setlist-tempo",
+    name: { es: "SetList Tempo", en: "SetList Tempo" },
+    description: {
+      es: "Armá tu setlist y tocá el metrónomo de cada canción: BPM, compás y acentos.",
+      en: "Live gig metronome: build your setlist with the BPM and time signature per song.",
+    },
+    category: "music",
+    platform: { es: "Android", en: "Android" },
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.setlisttempo.expo",
+    websiteUrl: null,
+    image: "/proyectos/setlist-tempo.png",
+    screenshotShape: "portrait",
+    featured: true,
+    showcase: {
+      title: { es: "Cada canción de tu show, a su tempo.", en: "Every song in your set, at its own tempo." },
+      description: {
+        es: "SetList Tempo es el metrónomo para músicos que tocan en vivo. Armá tu lista de canciones, definí el BPM y el compás de cada una y tocá con el clic en el escenario.",
+        en: "SetList Tempo is the metronome for musicians who play live. Build your song list, set the BPM and time signature for each one, and play along with the click.",
+      },
+      points: [
+        {
+          title: { es: "BPM por canción.", en: "BPM per song." },
+          text: {
+            es: "Ajustalo con los botones o marcalo tocando TAP.",
+            en: "Adjust it with the buttons or tap it in with TAP.",
+          },
+        },
+        {
+          title: { es: "Compás y acentos.", en: "Time signature and accents." },
+          text: {
+            es: "Elegí el compás de cada tema. Tocá un pulso para silenciarlo, mantenelo para acentuarlo.",
+            en: "Pick the time signature for each song. Tap a beat to mute it, hold it to accent it.",
+          },
+        },
+        {
+          title: { es: "Sincronía y tu color.", en: "Sync and your color." },
+          text: {
+            es: "Compensá el retraso del bip en milisegundos y elegí entre seis colores de tema, con modo oscuro.",
+            en: "Offset the beep in milliseconds and choose from six theme colors, with dark mode.",
+          },
+        },
+      ],
+    },
+    screenshots: [
+      {
+        src: "/proyectos/setlist-tempo/1.webp",
+        alt: {
+          es: "Pantalla principal de SetList Tempo en modo oscuro: una canción a 120 BPM en compás 4/4 con cuatro pulsos del metrónomo.",
+          en: "SetList Tempo home screen in dark mode: a song at 120 BPM in 4/4 with four metronome beats.",
+        },
+      },
+      {
+        src: "/proyectos/setlist-tempo/2.webp",
+        alt: {
+          es: "Pantalla de inicio de sesión de SetList Tempo, con el ícono de la app.",
+          en: "SetList Tempo sign-in screen, with the app icon.",
+        },
+      },
+      {
+        src: "/proyectos/setlist-tempo/3.webp",
+        alt: {
+          es: "Perfil de SetList Tempo: modo oscuro y selector de color del tema con seis opciones: Índigo, Violeta, Rosa, Ámbar, Esmeralda y Cielo.",
+          en: "SetList Tempo profile: dark mode and a theme color picker with six options: Indigo, Violet, Pink, Amber, Emerald and Sky.",
+        },
+      },
+      {
+        src: "/proyectos/setlist-tempo/4.webp",
+        alt: {
+          es: "Ajustes de SetList Tempo: seguridad, ayuda y opciones de cuenta, como cerrar sesión.",
+          en: "SetList Tempo settings: security, help and account options, such as signing out.",
+        },
+      },
+    ],
+    isDemo: false,
+    icon: "music",
+    tone: "green",
+  },
+  {
+    id: "tusolo",
+    name: { es: "TuSolo", en: "TuSolo" },
+    description: {
+      es: "Tablaturas de guitarra desde un enlace: solos, acordes y letra sincronizada.",
+      en: "Guitar tabs from a song link: solo notes, chords and synced lyrics on your phone.",
+    },
+    category: "music",
+    platform: { es: "Android", en: "Android" },
+    playStoreUrl: null,
+    websiteUrl: null,
+    image: "/proyectos/tusolo.png",
+    screenshotShape: "portrait",
+    showcase: {
+      title: { es: "Del enlace al solo, nota por nota.", en: "From a link to the solo, note by note." },
+      description: {
+        es: "Pegás el enlace de un video de YouTube, elegís el fragmento y TuSolo convierte el solo en una tablatura de guitarra o bajo, sincronizada con la canción. Detecta acordes y notas en el teléfono, sin enviar el audio a ningún servidor.",
+        en: "Paste a YouTube link, pick the passage, and TuSolo turns the solo into a guitar or bass tab synced with the song. It detects chords and notes on your phone, without sending the audio to any server.",
+      },
+      points: [
+        {
+          title: { es: "Elegí el pasaje.", en: "Pick the passage." },
+          text: {
+            es: "Pegás el enlace y analizás solo el tramo del solo con el selector de rango.",
+            en: "Paste the link and analyze only the solo with the range selector.",
+          },
+        },
+        {
+          title: { es: "Guitarra y bajo a la vez.", en: "Guitar and bass at once." },
+          text: {
+            es: "La tablatura va sincronizada con la reproducción, con acordes y letra, y un loop A-B para practicar el pasaje difícil.",
+            en: "The tab stays synced with playback, with chords and lyrics, plus an A-B loop to practice the tricky part.",
+          },
+        },
+        {
+          title: { es: "Análisis en tu teléfono.", en: "Analysis on your phone." },
+          text: {
+            es: "Las notas y los acordes se detectan en el dispositivo, sin enviar el audio. Guardás tus análisis recientes y tenés un asistente musical a mano.",
+            en: "Notes and chords are detected on the device, without sending the audio. Your recent analyses are saved, and a music assistant is at hand.",
+          },
+        },
+      ],
+    },
+    screenshots: [
+      {
+        src: "/proyectos/tusolo/1.webp",
+        alt: {
+          es: "Pantalla de inicio de TuSolo: el título «Toca el solo de cualquier canción», el campo para pegar el enlace de YouTube y tarjetas de Multi-instrumento, Selector de rango y Loop A-B.",
+          en: "TuSolo home screen: the headline “Toca el solo de cualquier canción”, a field to paste a YouTube link, and cards for Multi-instrument, Range selector and A-B loop.",
+        },
+      },
+      {
+        src: "/proyectos/tusolo/2.webp",
+        alt: {
+          es: "Perfil de TuSolo: foto de perfil con los botones Cambiar foto y Quitar, y los campos de datos personales con el botón Guardar cambios.",
+          en: "TuSolo profile: a profile photo with Change photo and Remove buttons, and the personal data fields with a Save changes button.",
+        },
+      },
+      {
+        src: "/proyectos/tusolo/3.webp",
+        alt: {
+          es: "Apariencia de TuSolo: modo claro u oscuro y seis temas de color (Esmeralda, Atardecer, Océano, Violeta, Rubí y Dorado), junto con el texto «Acerca de TuSolo».",
+          en: "TuSolo appearance: light or dark mode and six color themes (Emerald, Sunset, Ocean, Violet, Ruby and Gold), next to the “About TuSolo” text.",
+        },
+      },
+      {
+        src: "/proyectos/tusolo/4.webp",
+        alt: {
+          es: "Pantalla de inicio de sesión de TuSolo: ícono de la app, campos de correo y contraseña, botón Iniciar sesión y acceso a Primeros pasos.",
+          en: "TuSolo sign-in screen: the app icon, email and password fields, a Sign in button and a First steps shortcut.",
+        },
+      },
+    ],
+    isDemo: false,
+    icon: "music",
+    tone: "violet",
+  },
+  {
+    id: "mi-sueldo",
+    name: { es: "Mi Sueldo", en: "Mi Sueldo" },
+    description: {
+      es: "Controlá tus ingresos y gastos del mes y mirá cuánto te queda disponible.",
+      en: "Track your monthly income and expenses and see how much you have left.",
+    },
+    category: "finance",
+    platform: { es: "Android", en: "Android" },
+    playStoreUrl: null,
+    websiteUrl: null,
+    image: "/proyectos/mi-sueldo.png",
+    screenshotShape: "portrait",
+    showcase: {
+      title: {
+        es: "Tu sueldo, bajo control todo el mes.",
+        en: "Your paycheck, under control all month.",
+      },
+      description: {
+        es: "Cargás tu sueldo y cada gasto, y Mi Sueldo te muestra cuánto te queda disponible en el mes. Navegás entre meses, deshacés al instante y ves a dónde se va la plata.",
+        en: "Enter your paycheck and each expense, and Mi Sueldo shows how much you have left this month. Move between months, undo instantly and see where the money goes.",
+      },
+      points: [
+        {
+          title: { es: "Cuánto te queda, de un vistazo.", en: "What's left, at a glance." },
+          text: {
+            es: "El disponible se ve en grande, con el porcentaje gastado y un aviso si te pasaste.",
+            en: "Your available balance is front and center, with the percentage spent and a warning if you overspend.",
+          },
+        },
+        {
+          title: { es: "Mirá a dónde se va la plata.", en: "See where the money goes." },
+          text: {
+            es: "Gráficos de dona, barras, bloques y evolución de los últimos seis meses, y un buscador por gasto, monto o fecha.",
+            en: "Donut, bar, block and six-month trend charts, plus search by expense, amount or date.",
+          },
+        },
+        {
+          title: { es: "Tus datos, en todos tus dispositivos.", en: "Your data, on all your devices." },
+          text: {
+            es: "Se sincronizan en la nube con tu cuenta, la app sigue funcionando sin conexión y podés guardar una copia como archivo.",
+            en: "They sync to the cloud with your account, the app keeps working offline, and you can save a backup file.",
+          },
+        },
+      ],
+    },
+    screenshots: [
+      {
+        src: "/proyectos/mi-sueldo/1.webp",
+        alt: {
+          es: "Análisis de diciembre de 2026 en Mi Sueldo: gráfico de dona con los gastos del mes por descripción y selector de vista (Dona, Barras, Evolución y Bloques), con los montos ocultos.",
+          en: "December 2026 analysis in Mi Sueldo: a donut chart of the month's expenses by description and a view selector (Donut, Bars, Trend and Blocks), with amounts hidden.",
+        },
+      },
+      {
+        src: "/proyectos/mi-sueldo/2.webp",
+        alt: {
+          es: "Pantalla principal de Mi Sueldo: formulario para agregar un gasto con monto y descripción, y la lista de gastos del mes, con nombres y montos ocultos.",
+          en: "Mi Sueldo main screen: a form to add an expense with amount and description, and the month's expense list, with names and amounts hidden.",
+        },
+      },
+      {
+        src: "/proyectos/mi-sueldo/3.webp",
+        alt: {
+          es: "Ajustes de Mi Sueldo, pestaña Apariencia: selector de moneda, interruptor de modo oscuro y seis paletas de color (Violeta, Océano, Bosque, Atardecer, Vino y Grafito).",
+          en: "Mi Sueldo settings, Appearance tab: currency selector, dark mode switch and six color palettes (Violet, Ocean, Forest, Sunset, Wine and Graphite).",
+        },
+      },
+      {
+        src: "/proyectos/mi-sueldo/4.webp",
+        alt: {
+          es: "Pantalla de acceso de Mi Sueldo: botón para entrar con huella, campos de correo y contraseña, y el botón Ingresar, con el correo oculto.",
+          en: "Mi Sueldo sign-in screen: a fingerprint sign-in button, email and password fields, and the Sign in button, with the email hidden.",
+        },
+      },
+    ],
+    isDemo: false,
+    icon: "finance",
+    tone: "blue",
+  },
   {
     id: "demo-music-01",
     name: { es: "Demo · Música 01", en: "Demo · Music 01" },
@@ -42,6 +299,7 @@ export const demoApps: DemoApp[] = [
     category: "music",
     platform: { es: "Android", en: "Android" },
     playStoreUrl: null,
+    websiteUrl: null,
     isDemo: true,
     icon: "music",
     tone: "violet",
@@ -56,6 +314,7 @@ export const demoApps: DemoApp[] = [
     category: "finance",
     platform: { es: "Android", en: "Android" },
     playStoreUrl: null,
+    websiteUrl: null,
     isDemo: true,
     icon: "finance",
     tone: "blue",
@@ -70,6 +329,7 @@ export const demoApps: DemoApp[] = [
     category: "business",
     platform: { es: "Android", en: "Android" },
     playStoreUrl: null,
+    websiteUrl: null,
     isDemo: true,
     icon: "business",
     tone: "cyan",
@@ -84,6 +344,7 @@ export const demoApps: DemoApp[] = [
     category: "automotive",
     platform: { es: "Android", en: "Android" },
     playStoreUrl: null,
+    websiteUrl: null,
     isDemo: true,
     icon: "automotive",
     tone: "amber",
@@ -98,6 +359,7 @@ export const demoApps: DemoApp[] = [
     category: "productivity",
     platform: { es: "Android", en: "Android" },
     playStoreUrl: null,
+    websiteUrl: null,
     isDemo: true,
     icon: "productivity",
     tone: "green",
@@ -112,6 +374,7 @@ export const demoApps: DemoApp[] = [
     category: "other",
     platform: { es: "Android", en: "Android" },
     playStoreUrl: null,
+    websiteUrl: null,
     isDemo: true,
     icon: "other",
     tone: "rose",
@@ -126,6 +389,7 @@ export const demoApps: DemoApp[] = [
     category: "music",
     platform: { es: "Android", en: "Android" },
     playStoreUrl: null,
+    websiteUrl: null,
     isDemo: true,
     icon: "music",
     tone: "blue",
@@ -140,6 +404,7 @@ export const demoApps: DemoApp[] = [
     category: "business",
     platform: { es: "Android", en: "Android" },
     playStoreUrl: null,
+    websiteUrl: null,
     isDemo: true,
     icon: "business",
     tone: "violet",
@@ -294,6 +559,12 @@ export function normalizeCategory(value: string | undefined): CategoryFilter {
   return categories.some((category) => category.id === value) ? (value as CategoryFilter) : "all";
 }
 
+/** Apps reales con capturas para la vitrina #destacada: la `featured` primero, el resto en orden. */
+export function getShowcaseSlides(apps: readonly DemoApp[] = demoApps): DemoApp[] {
+  const real = apps.filter((app) => !app.isDemo && app.screenshots);
+  return [...real.filter((app) => app.featured), ...real.filter((app) => !app.featured)];
+}
+
 export function filterDemoApps(category: CategoryFilter): DemoApp[] {
   return category === "all" ? demoApps : demoApps.filter((app) => app.category === category);
 }
@@ -339,16 +610,38 @@ export const copy = {
       filtersLabel: "Filtrar por categoría",
       demoNotice: "Catálogo de demostración",
       demoText:
-        "Las fichas siguientes son ejemplos editables. No representan aplicaciones publicadas ni contienen enlaces reales.",
+        "Algunas fichas son ejemplos editables marcados como DEMO: no representan aplicaciones publicadas ni contienen enlaces reales.",
       demoBadge: "DEMO",
       platform: "Plataforma",
       visitStore: "Visitar Google Play",
+      visitWebsite: "Visitar sitio",
       pendingStore: "Google Play · pendiente",
       pendingHint: "El enlace se habilitará al cargar la aplicación real.",
       showAll: "Ver todas las aplicaciones",
       showLess: "Ver selección",
-      empty: "No hay aplicaciones de demostración en esta categoría.",
-      results: "aplicaciones de demostración",
+      empty: "No hay aplicaciones en esta categoría.",
+      results: "aplicaciones",
+      viewShowcase: "Ver presentación",
+      viewScreenshots: "Ver capturas",
+      screenshotsTitle: "Capturas de {name}",
+      closeScreenshots: "Cerrar",
+    },
+    featured: {
+      eyebrow: "NUESTRAS APPS",
+      carouselRole: "carrusel",
+      slideRole: "diapositiva",
+      slideLabel: "{current} de {total}: {name}",
+      controlsLabel: "Controles del carrusel",
+      previous: "Anterior",
+      next: "Siguiente",
+      pause: "Pausar rotación automática",
+      play: "Reanudar rotación automática",
+      goTo: "Ir a {name}",
+      counter: "{current} / {total}",
+      cta: "Ver en Google Play",
+      ctaNote: "Disponible para Android",
+      newTab: "Se abre en una pestaña nueva",
+      screenshotsLabel: "Capturas de",
     },
     solutions: {
       eyebrow: "SOLUCIONES TECNOLÓGICAS",
@@ -482,16 +775,38 @@ export const copy = {
       filtersLabel: "Filter by category",
       demoNotice: "Demo catalog",
       demoText:
-        "The following entries are editable examples. They do not represent published applications or contain real links.",
+        "Some entries are editable examples marked DEMO: they do not represent published applications or contain real links.",
       demoBadge: "DEMO",
       platform: "Platform",
       visitStore: "Visit Google Play",
+      visitWebsite: "Visit website",
       pendingStore: "Google Play · pending",
       pendingHint: "The link will be enabled when the real application is added.",
       showAll: "View all applications",
       showLess: "View selection",
-      empty: "There are no demo applications in this category.",
-      results: "demo applications",
+      empty: "There are no applications in this category.",
+      results: "applications",
+      viewShowcase: "View showcase",
+      viewScreenshots: "View screenshots",
+      screenshotsTitle: "{name} screenshots",
+      closeScreenshots: "Close",
+    },
+    featured: {
+      eyebrow: "OUR APPS",
+      carouselRole: "carousel",
+      slideRole: "slide",
+      slideLabel: "{current} of {total}: {name}",
+      controlsLabel: "Carousel controls",
+      previous: "Previous",
+      next: "Next",
+      pause: "Pause automatic rotation",
+      play: "Resume automatic rotation",
+      goTo: "Go to {name}",
+      counter: "{current} / {total}",
+      cta: "View on Google Play",
+      ctaNote: "Available for Android",
+      newTab: "Opens in a new tab",
+      screenshotsLabel: "Screenshots of",
     },
     solutions: {
       eyebrow: "TECHNOLOGY SOLUTIONS",

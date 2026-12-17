@@ -9,6 +9,8 @@ import {
   CheckSquare2,
   ExternalLink,
   FlaskConical,
+  Images,
+  Presentation,
   Music2,
   Shapes,
   Smartphone,
@@ -18,10 +20,14 @@ import {
 
 import { Nanduti, NandutiDivider, NandutiMedallion } from "@/components/nanduti";
 import { Reveal } from "@/components/reveal";
+import { ScreenshotFrame } from "@/components/screenshot-frame";
+import { AppShowcase } from "@/components/featured-app";
+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { useLanguage } from "@/hooks/use-language";
 import {
   categories,
   copy,
+  demoApps,
   filterDemoApps,
   normalizeCategory,
   type AppIcon,
@@ -57,9 +63,11 @@ function AppCard({ app, index }: { app: DemoApp; index: number }) {
     <Reveal delay={(index % 3) * 80} className="h-full">
       <article className="group flex h-full flex-col overflow-hidden rounded-[26px] border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-secondary/40 hover:shadow-xl hover:shadow-secondary/10">
         <div className={`relative h-[190px] overflow-hidden ${toneStyles[app.tone]}`}>
-          <div className="absolute left-5 top-5 rounded-full border border-current/15 bg-card/45 px-3 py-1 text-[10px] font-bold tracking-[0.16em] backdrop-blur-md">
-            {t.demoBadge}
-          </div>
+          {app.isDemo && (
+            <div className="absolute left-5 top-5 rounded-full border border-current/15 bg-card/45 px-3 py-1 text-[10px] font-bold tracking-[0.16em] backdrop-blur-md">
+              {t.demoBadge}
+            </div>
+          )}
           <div className="absolute right-5 top-5 rounded-full border border-current/15 bg-card/45 px-3 py-1 text-[10px] font-semibold backdrop-blur-md">
             {category?.label[language] ?? app.category}
           </div>
@@ -72,7 +80,18 @@ function AppCard({ app, index }: { app: DemoApp; index: number }) {
           <div className="absolute inset-0 flex items-center justify-center">
             <NandutiMedallion size={96} petals={12}>
               <span className="flex h-[68px] w-[68px] items-center justify-center rounded-full bg-card/60 shadow-lg backdrop-blur-lg">
-                <Icon className="h-9 w-9" strokeWidth={1.6} aria-hidden="true" />
+                {app.image ? (
+                  <img
+                    src={app.image}
+                    alt=""
+                    width={68}
+                    height={68}
+                    loading="lazy"
+                    className="h-[68px] w-[68px] rounded-full object-cover"
+                  />
+                ) : (
+                  <Icon className="h-9 w-9" strokeWidth={1.6} aria-hidden="true" />
+                )}
               </span>
             </NandutiMedallion>
           </div>
@@ -86,13 +105,13 @@ function AppCard({ app, index }: { app: DemoApp; index: number }) {
             <span>{t.platform}:</span>
             <span className="font-medium text-foreground">{app.platform[language]}</span>
           </div>
-          <div className="mt-6 border-t border-border pt-5">
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-border pt-5">
             {app.playStoreUrl ? (
               <a
                 href={app.playStoreUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-secondary transition-colors hover:text-primary"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-secondary underline-offset-4 transition-colors hover:underline"
               >
                 {t.visitStore}
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -107,6 +126,75 @@ function AppCard({ app, index }: { app: DemoApp; index: number }) {
                 {t.pendingStore}
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </button>
+            )}
+            {app.screenshots && (
+              <Dialog>
+                <DialogTrigger asChild>
+                  <button
+                    type="button"
+                    className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-secondary underline-offset-4 transition-colors hover:underline"
+                  >
+                    {t.viewShowcase}
+                    <Presentation className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </DialogTrigger>
+                <DialogContent
+                  closeLabel={t.closeScreenshots}
+                  className="on-dark-scope max-h-[90vh] max-w-[calc(100%-1.5rem)] gap-0 overflow-y-auto rounded-[24px] border-on-dark/10 bg-hero p-0 text-on-dark sm:max-w-[1100px] sm:rounded-[28px]"
+                >
+                  <AppShowcase app={app} modal className="px-5 pb-10 pt-14 sm:px-10 sm:pb-12 lg:px-12" />
+                </DialogContent>
+              </Dialog>
+            )}
+            {app.screenshots && (
+              <Dialog>
+                <DialogTrigger asChild>
+                  <button
+                    type="button"
+                    className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-secondary underline-offset-4 transition-colors hover:underline"
+                  >
+                    {t.viewScreenshots}
+                    <Images className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </DialogTrigger>
+                <DialogContent
+                  closeLabel={t.closeScreenshots}
+                  aria-describedby={undefined}
+                  className="on-dark-scope max-h-[90vh] max-w-[calc(100%-1.5rem)] overflow-y-auto border-on-dark/10 bg-hero p-5 text-on-dark sm:max-w-4xl sm:p-8"
+                >
+                  <DialogTitle className="pr-8 text-on-dark">
+                    {t.screenshotsTitle.replace("{name}", app.name[language])}
+                  </DialogTitle>
+                  <DialogDescription className="sr-only">{app.description[language]}</DialogDescription>
+                  <div
+                    className={
+                      app.screenshotShape === "landscape"
+                        ? "grid grid-cols-2 gap-4"
+                        : "grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4"
+                    }
+                  >
+                    {app.screenshots.map((shot) => (
+                      <ScreenshotFrame
+                        key={shot.src}
+                        shot={shot}
+                        alt={shot.alt[language]}
+                        shape={app.screenshotShape ?? "portrait"}
+                      />
+                    ))}
+                  </div>
+                </DialogContent>
+              </Dialog>
+            )}
+            {app.websiteUrl && (
+              <a
+                href={app.websiteUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-secondary underline-offset-4 transition-colors hover:underline"
+              >
+                {t.visitWebsite}
+                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              </a>
             )}
           </div>
         </div>
@@ -147,15 +235,17 @@ export function AppCatalog() {
           </div>
         </Reveal>
 
-        <Reveal delay={100}>
-          <div className="mt-10 flex gap-3 rounded-2xl border border-spark/40 bg-accent p-4 sm:items-center">
-            <FlaskConical className="mt-0.5 h-5 w-5 shrink-0 text-tierra sm:mt-0" aria-hidden="true" />
-            <p className="text-xs leading-5 text-muted-foreground">
-              <strong className="mr-1 font-semibold text-foreground">{t.demoNotice}:</strong>
-              {t.demoText}
-            </p>
-          </div>
-        </Reveal>
+        {demoApps.some((app) => app.isDemo) && (
+          <Reveal delay={100}>
+            <div className="mt-10 flex gap-3 rounded-2xl border border-spark/40 bg-accent p-4 sm:items-center">
+              <FlaskConical className="mt-0.5 h-5 w-5 shrink-0 text-tierra sm:mt-0" aria-hidden="true" />
+              <p className="text-xs leading-5 text-muted-foreground">
+                <strong className="mr-1 font-semibold text-foreground">{t.demoNotice}:</strong>
+                {t.demoText}
+              </p>
+            </div>
+          </Reveal>
+        )}
 
         <div className="filters-fade mt-10 flex items-center gap-2 overflow-x-auto pb-3 pr-8 sm:pr-0" role="group" aria-label={t.filtersLabel}>
           {categories.map((category) => {

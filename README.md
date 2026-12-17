@@ -1,6 +1,6 @@
 # ARANDU
 
-Sitio corporativo bilingüe (español/inglés) de ARANDU: aplicaciones, productos digitales y software a medida desarrollados en Paraguay. Es una sola página (`/`) con inicio, catálogo de aplicaciones, soluciones, nosotros y contacto.
+Sitio corporativo bilingüe (español/inglés) de ARANDU: aplicaciones, productos digitales y software a medida desarrollados en Paraguay. Es una sola página (`/`) con inicio, vitrina de aplicaciones, catálogo, soluciones, nosotros y contacto.
 
 ## Desarrollo
 
@@ -26,9 +26,21 @@ El gestor es npm (`package-lock.json`). `bun.lock` y `bunfig.toml` se conservan,
 
 Estado de validación y pendientes: [`roadmap.md`](roadmap.md).
 
-## Despliegue en Hostinger
+## Despliegue
 
-Destino: **Node.js Web App** de Hostinger (hPanel), conectada a la rama `main` del repositorio de GitHub. Dominio: `https://arandupy.shop`.
+**Actual: GitHub Pages.** El workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) corre en cada push a `main` (y manual):
+
+1. `npm ci` y `npm run build:pages`: `vite build` y luego [`scripts/prerender-home.mjs`](scripts/prerender-home.mjs), que levanta el servidor del build, pide `/` y guarda `.output/public/index.html`. `404.html` es una copia de ese archivo.
+2. Sube `.output/public` y lo publica con `actions/deploy-pages`.
+
+- En GitHub Pages no hay SSR en runtime: el HTML de `/` se genera en el build; `?categoria=` y el resto de la interacción se resuelven en el cliente.
+- `VITE_CONTACT_API_URL` sale de la variable de repositorio `vars.VITE_CONTACT_API_URL`. Es pública (va al bundle).
+- Dominio: `https://www.arandupy.shop`. Lo declara `public/CNAME` (Vite copia `public/` al build). El `CNAME` de la raíz no participa del build.
+- Pendiente: confirmar que Pages está activado en el repo (fuente: GitHub Actions) y que la primera ejecución del workflow fue exitosa. No verificado.
+
+## Alternativa: Hostinger
+
+No es el despliegue actual. Destino: **Node.js Web App** de Hostinger (hPanel), conectada a la rama `main`. Con servidor Node hay SSR en runtime.
 
 | Campo | Valor |
 | --- | --- |
@@ -40,17 +52,30 @@ Destino: **Node.js Web App** de Hostinger (hPanel), conectada a la rama `main` d
 
 - Variables de entorno: `VITE_CONTACT_API_URL` (opcional) se incrusta en el bundle al buildear, así que cargala en hPanel antes de ejecutar el build; si la cambiás, hay que volver a buildear. Es pública: nunca pongas secretos en `VITE_*`. `PORT` lo asigna Hostinger; el servidor lo respeta.
 - Hostinger necesita `package-lock.json` en el repo para instalar dependencias de forma reproducible.
-- Dominio: apuntar `arandupy.shop` a la app desde la sección de dominios de hPanel, activar el SSL y configurar la redirección de `www` hacia `arandupy.shop` (apex). Los nombres exactos de menú pueden variar en hPanel.
+- Dominio: el canónico sigue siendo `https://www.arandupy.shop`. Apuntar el dominio desde hPanel y activar SSL; la redirección entre `www` y el apex no está verificada. Los nombres de menú pueden variar en hPanel.
 
 ## Dónde editar
 
-- **Textos, aplicaciones demo, categorías, servicios y número de WhatsApp:** `src/lib/content.ts`. El texto visible va en `copy.es` y `copy.en`, no en los componentes.
+- **Textos, aplicaciones (reales y demo), categorías, servicios y número de WhatsApp:** `src/lib/content.ts`. El texto visible va en `copy.es` y `copy.en`, no en los componentes.
+- **Vitrina `#destacada`, presentación y capturas:** `src/components/featured-app.tsx` y `src/components/screenshot-frame.tsx`. Imágenes en `public/proyectos/`. Para agregar un proyecto, ver la sección siguiente.
 - **Secciones y layout:** `src/components/home-page.tsx` y los componentes de `src/components/`.
 - **Colores, tokens y animaciones:** `src/styles.css`.
 - **Ñandutí (SVG decorativos):** `src/lib/nanduti.ts` y `src/components/nanduti.tsx`.
-- **Dominio de producción:** `https://arandupy.shop` (constante `siteUrl` en `src/lib/content.ts`; usada en canonical y `og:url`; también en `public/robots.txt` y `public/sitemap.xml`).
+- **Dominio de producción:** `https://www.arandupy.shop` (constante `siteUrl` en `src/lib/content.ts`; usada en canonical y `og:url`; también en `public/robots.txt`, `public/sitemap.xml` y `public/CNAME`).
 - **SEO e imagen al compartir:** textos en `seo` (`src/lib/content.ts`); metadatos y JSON-LD en `src/routes/index.tsx`, íconos y manifest en `src/routes/__root.tsx`. La imagen (`public/og-image.png`, 1200×630) y los íconos (`favicon.ico`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192/512.png`, `icon-maskable-512.png`) se regeneran con `node scripts/build-brand-assets.mjs` (usa Edge o Chrome instalado, sin dependencias; fuentes SVG en `design/`). Tras publicar, validar con Facebook Sharing Debugger y Rich Results Test.
 - **Rutas:** `src/routes/` ([convención](src/routes/README.md)).
+
+## Agregar un proyecto al catálogo
+
+Pedir al usuario antes de tocar el código:
+
+- Nombre; descripción corta en español e inglés; rubro (`category`); plataforma (por ejemplo "Android").
+- Tipo: app (capturas verticales, `portrait`) o web/sistema (capturas en ventana, `landscape`).
+- Enlace público de Google Play, solo si está publicada en producción. En prueba cerrada no va enlace.
+- 4 capturas (la primera es la portada) y el ícono.
+- Si las capturas muestran datos personales (correo, nombre): confirmar que el usuario quiere publicarlas.
+
+Las reglas de contenido están en [`AGENTS.md`](AGENTS.md) ("Contenido honesto"). El procedimiento (recorte, WebP, rutas, registro en `content.ts` y validación) está en la skill [`modulo-nuevo`](.claude/skills/modulo-nuevo/SKILL.md), punto 1b.
 
 ## WhatsApp
 

@@ -16,6 +16,7 @@ es el resumen operativo.
 | Shell, `<head>`, 404 y error | `src/routes/__root.tsx` |
 | Página y secciones (`#inicio`, `#soluciones`, `#nosotros`, `#contacto`) | `src/components/home-page.tsx` |
 | Catálogo `#aplicaciones` (filtros, tarjetas, mapas `appIcons`/`toneStyles`) | `src/components/app-catalog.tsx` |
+| Vitrina `#destacada` (carrusel), presentación `AppShowcase` y marco de capturas | `src/components/featured-app.tsx`, `src/components/screenshot-frame.tsx` |
 | Header con menú móvil y cambio de idioma / footer | `src/components/site-header.tsx`, `site-footer.tsx` |
 | Formulario de contacto | `src/components/contact-form.tsx` + esquema en `src/lib/contact.ts` |
 | Logo, visual del hero, animación de entrada | `brand.tsx`, `hero-visual.tsx`, `reveal.tsx` |
@@ -36,7 +37,8 @@ es el resumen operativo.
 - Aplicación nueva = un registro más en `demoApps` (sin tocar layout). Categoría nueva = entrada en
   `categories` (y su `AppIcon` en `appIcons` si hace falta). Tono nuevo = `AppTone` + `toneStyles`
   + token en `styles.css`.
-- Registros de ejemplo con `isDemo: true` y `playStoreUrl: null` hasta tener los reales.
+- Fichas demo: `isDemo: true`, sin capturas. Apps reales: `isDemo: false`, con capturas y `showcase`;
+  procedimiento en `modulo-nuevo` (punto 1b). La vitrina `#destacada` toma las reales con capturas.
 - `<head>` (title, description, og) en `head()` de la ruta; hoy está solo en español.
 - WhatsApp: `whatsappNumber` en `content.ts` (`null` = ningún botón). El enlace lo arma
   `buildWhatsappUrl()`. No hardcodear números ni enlaces `wa.me` en componentes.
