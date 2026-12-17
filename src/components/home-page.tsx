@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -9,7 +8,6 @@ import {
   MapPin,
   Network,
   PanelTop,
-  Phone,
   Smartphone,
   Sparkles,
   type LucideIcon,
@@ -24,9 +22,10 @@ import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { StackSection } from "@/components/stack-section";
+import { WhatsappIcon } from "@/components/whatsapp-icon";
 import { useLanguage } from "@/hooks/use-language";
 import { t as localize } from "@/lib/i18n";
-import { brandValues, buildWhatsappUrl, copy, phone, services, whatsappNumber } from "@/lib/content";
+import { brandValues, buildWhatsappUrl, copy, services, whatsappNumber } from "@/lib/content";
 
 const whatsappUrl = buildWhatsappUrl(whatsappNumber);
 
@@ -156,10 +155,10 @@ export function HomePage() {
                         href={whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-lg shadow-black/20 transition-all hover:-translate-y-0.5 hover:bg-[#b82217]"
+                        className="inline-flex items-center justify-center gap-3 rounded-full bg-whatsapp text-whatsapp-foreground shadow-lg shadow-black/10 transition-all hover:-translate-y-0.5 hover:bg-whatsapp-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spark h-13 px-6 text-sm font-semibold"
                       >
+                        <WhatsappIcon className="h-5 w-5" />
                         {t.hero.whatsappCta}
-                        <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
                       </a>
                       <a
                         href="#contacto"
@@ -227,7 +226,6 @@ export function HomePage() {
           <div
             aria-hidden="true"
             className="nanduti-edge-up absolute inset-x-0 bottom-0"
-            style={{ "--edge-color": "var(--background)" } as CSSProperties}
           />
         </section>
 
@@ -384,30 +382,20 @@ export function HomePage() {
                     </div>
                   </div>
 
-                  <div className="mt-10">
-                    <div className="flex flex-col gap-3 sm:flex-row">
-                      {whatsappUrl && (
-                        <a
-                          href={whatsappUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-secondary px-6 text-sm font-semibold text-secondary transition-colors hover:bg-secondary hover:text-secondary-foreground"
-                        >
-                          {t.contact.whatsappCta}
-                          <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
-                        </a>
-                      )}
+                  {whatsappUrl && (
+                    <div className="mt-10">
                       <a
-                        href={`tel:${phone.tel}`}
-                        aria-label={`${t.contact.callLabel}: ${phone.display}`}
-                        className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-secondary px-6 text-sm font-semibold text-secondary transition-colors hover:bg-secondary hover:text-secondary-foreground"
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-3 rounded-full bg-whatsapp text-whatsapp-foreground shadow-lg shadow-black/10 transition-all hover:-translate-y-0.5 hover:bg-whatsapp-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary h-12 px-6 text-sm font-semibold"
                       >
-                        <Phone className="h-4 w-4" aria-hidden="true" />
-                        {t.contact.callCta} · {phone.display}
+                        <WhatsappIcon className="h-5 w-5" />
+                        {t.contact.whatsappCta}
                       </a>
+                      <p className="mt-3 text-xs text-muted-foreground">{t.contact.whatsappNote}</p>
                     </div>
-                    {whatsappUrl && <p className="mt-3 text-xs text-muted-foreground">{t.contact.whatsappNote}</p>}
-                  </div>
+                  )}
                 </div>
               </Reveal>
 

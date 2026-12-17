@@ -14,7 +14,7 @@ const validContact: ContactFormValues = {
 const schema = createContactSchema(copy.es.contact.validation);
 
 describe("ARANDU application catalog", () => {
-  it("keeps every demo application visible under Todas", () => {
+  it("keeps every application visible under Todas", () => {
     expect(filterDemoApps("all")).toHaveLength(demoApps.length);
   });
 
@@ -26,7 +26,7 @@ describe("ARANDU application catalog", () => {
   });
 
   it("includes at least one real application with a Google Play link", () => {
-    expect(demoApps.some((app) => !app.isDemo && app.playStoreUrl)).toBe(true);
+    expect(demoApps.some((app) => app.playStoreUrl)).toBe(true);
   });
 
   it("falls back to Todas for an unsupported URL filter", () => {
@@ -52,11 +52,11 @@ describe("ARANDU project screenshots", () => {
   it("allows at most one featured app, and it must be real", () => {
     const featured = demoApps.filter((app) => app.featured);
     expect(featured.length).toBeLessThanOrEqual(1);
-    expect(featured.every((app) => !app.isDemo && app.screenshots)).toBe(true);
+    expect(featured.every((app) => app.screenshots)).toBe(true);
   });
 
-  it("keeps screenshots out of demo applications", () => {
-    expect(demoApps.filter((app) => app.isDemo).every((app) => !app.screenshots)).toBe(true);
+  it("gives every application a hex accent color for its card background", () => {
+    expect(demoApps.every((app) => /^#[0-9a-f]{6}$/i.test(app.accent))).toBe(true);
   });
 
   it("provides es and en text for every showcase", () => {
@@ -72,9 +72,9 @@ describe("ARANDU project screenshots", () => {
   it("builds showcase slides from real apps with screenshots, featured first", () => {
     const slides = getShowcaseSlides();
     expect(slides.length).toBeGreaterThan(0);
-    expect(slides.every((app) => !app.isDemo && app.screenshots)).toBe(true);
+    expect(slides.every((app) => app.screenshots)).toBe(true);
     expect(slides[0]?.featured).toBe(true);
-    const base = demoApps.find((app) => !app.isDemo && app.screenshots && !app.featured);
+    const base = demoApps.find((app) => app.screenshots && !app.featured);
     const featured = demoApps.find((app) => app.featured);
     if (base && featured) expect(getShowcaseSlides([base, featured]).map((app) => app.id)).toEqual([featured.id, base.id]);
   });

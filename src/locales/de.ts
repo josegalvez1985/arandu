@@ -78,10 +78,6 @@ export const de: Copy = {
     description:
       "Wir entwickeln digitale Anwendungen für unterschiedliche Bedürfnisse, Tätigkeiten und Branchen.",
     filtersLabel: "Nach Kategorie filtern",
-    demoNotice: "Demo-Katalog",
-    demoText:
-      "Einige Einträge sind bearbeitbare Beispiele mit der Kennzeichnung DEMO: sie stellen keine veröffentlichten Anwendungen dar und enthalten keine echten Links.",
-    demoBadge: "DEMO",
     platform: "Plattform",
     visitStore: "Zu Google Play",
     visitWebsite: "Website besuchen",

@@ -73,10 +73,6 @@ export const ja: Copy = {
     title: "毎日の暮らしに寄り添うテクノロジー。",
     description: "さまざまなニーズ、活動、業界に向けたデジタルアプリを開発しています。",
     filtersLabel: "カテゴリーで絞り込む",
-    demoNotice: "デモカタログ",
-    demoText:
-      "一部の項目はDEMOと表示された編集可能なサンプルです。公開済みのアプリではなく、実際のリンクも含まれていません。",
-    demoBadge: "DEMO",
     platform: "プラットフォーム",
     visitStore: "Google Playで見る",
     visitWebsite: "サイトを見る",

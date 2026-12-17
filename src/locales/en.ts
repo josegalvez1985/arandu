@@ -73,10 +73,6 @@ export const en: Copy = {
     title: "Technology that supports your everyday life.",
     description: "We create digital applications for different needs, activities and sectors.",
     filtersLabel: "Filter by category",
-    demoNotice: "Demo catalog",
-    demoText:
-      "Some entries are editable examples marked DEMO: they do not represent published applications or contain real links.",
-    demoBadge: "DEMO",
     platform: "Platform",
     visitStore: "Visit Google Play",
     visitWebsite: "Visit website",

@@ -8,7 +8,6 @@ import {
   CarFront,
   CheckSquare2,
   ExternalLink,
-  FlaskConical,
   Images,
   Presentation,
   Music2,
@@ -32,7 +31,6 @@ import {
   filterDemoApps,
   normalizeCategory,
   type AppIcon,
-  type AppTone,
   type DemoApp,
 } from "@/lib/content";
 
@@ -45,15 +43,6 @@ const appIcons: Record<AppIcon, LucideIcon> = {
   other: Shapes,
 };
 
-const toneStyles: Record<AppTone, string> = {
-  blue: "bg-demo-blue text-demo-blue-foreground",
-  violet: "bg-demo-violet text-demo-violet-foreground",
-  cyan: "bg-demo-cyan text-demo-cyan-foreground",
-  amber: "bg-demo-amber text-demo-amber-foreground",
-  green: "bg-demo-green text-demo-green-foreground",
-  rose: "bg-demo-rose text-demo-rose-foreground",
-};
-
 function AppCard({ app, index }: { app: DemoApp; index: number }) {
   const { language } = useLanguage();
   const t = copy[language].apps;
@@ -63,12 +52,10 @@ function AppCard({ app, index }: { app: DemoApp; index: number }) {
   return (
     <Reveal delay={(index % 3) * 80} className="h-full">
       <article className="group flex h-full flex-col overflow-hidden rounded-[26px] border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-secondary/40 hover:shadow-xl hover:shadow-secondary/10">
-        <div className={`relative h-[190px] overflow-hidden ${toneStyles[app.tone]}`}>
-          {app.isDemo && (
-            <div className="absolute left-5 top-5 rounded-full border border-current/15 bg-card/45 px-3 py-1 text-[10px] font-bold tracking-[0.16em] backdrop-blur-md">
-              {t.demoBadge}
-            </div>
-          )}
+        <div
+          className="relative h-[190px] overflow-hidden text-card-foreground"
+          style={{ backgroundColor: `color-mix(in srgb, ${app.accent} 24%, var(--card))` }}
+        >
           <div className="absolute right-5 top-5 rounded-full border border-current/15 bg-card/45 px-3 py-1 text-[10px] font-semibold backdrop-blur-md">
             {category ? localize(category.label, language) : app.category}
           </div>
@@ -237,20 +224,8 @@ export function AppCatalog() {
           </div>
         </Reveal>
 
-        {demoApps.some((app) => app.isDemo) && (
-          <Reveal delay={100}>
-            <div className="mt-10 flex gap-3 rounded-2xl border border-spark/40 bg-accent p-4 sm:items-center">
-              <FlaskConical className="mt-0.5 h-5 w-5 shrink-0 text-tierra sm:mt-0" aria-hidden="true" />
-              <p className="text-xs leading-5 text-muted-foreground">
-                <strong className="me-1 font-semibold text-foreground">{t.demoNotice}:</strong>
-                {t.demoText}
-              </p>
-            </div>
-          </Reveal>
-        )}
-
         <div className="filters-fade mt-10 flex items-center gap-2 overflow-x-auto pb-3 pe-8 sm:pe-0" role="group" aria-label={t.filtersLabel}>
-          {categories.map((category) => {
+          {categories.filter((category) => category.id === "all" || demoApps.some((app) => app.category === category.id)).map((category) => {
             const selected = activeCategory === category.id;
             return (
               <button

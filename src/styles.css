@@ -23,6 +23,9 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
+  --color-whatsapp-hover: var(--whatsapp-hover);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -47,18 +50,6 @@
   --color-monte: var(--monte);
   --color-tierra: var(--tierra);
 
-  --color-demo-blue: var(--demo-blue);
-  --color-demo-blue-foreground: var(--demo-blue-foreground);
-  --color-demo-violet: var(--demo-violet);
-  --color-demo-violet-foreground: var(--demo-violet-foreground);
-  --color-demo-cyan: var(--demo-cyan);
-  --color-demo-cyan-foreground: var(--demo-cyan-foreground);
-  --color-demo-amber: var(--demo-amber);
-  --color-demo-amber-foreground: var(--demo-amber-foreground);
-  --color-demo-green: var(--demo-green);
-  --color-demo-green-foreground: var(--demo-green-foreground);
-  --color-demo-rose: var(--demo-rose);
-  --color-demo-rose-foreground: var(--demo-rose-foreground);
 
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -89,6 +80,10 @@
   --popover-foreground: #0f1b33;
   --primary: #d52b1e;
   --primary-foreground: #ffffff;
+  /* Verde oficial de WhatsApp; texto oscuro (blanco no llega a AA sobre este verde). */
+  --whatsapp: #25d366;
+  --whatsapp-hover: #1fbb5a;
+  --whatsapp-foreground: #0f1b33;
   --secondary: #0038a8;
   --secondary-foreground: #ffffff;
   --muted: #f3ebdd;
@@ -112,18 +107,6 @@
   --monte: #1e7b4f;
   --tierra: #9c3f25;
 
-  --demo-blue: #dce6f8;
-  --demo-blue-foreground: #0b3b8f;
-  --demo-violet: #fbe0ea;
-  --demo-violet-foreground: #9a1f52;
-  --demo-cyan: #f6dcd0;
-  --demo-cyan-foreground: #8a3a22;
-  --demo-amber: #fbebb8;
-  --demo-amber-foreground: #6b4700;
-  --demo-green: #d8eedf;
-  --demo-green-foreground: #175e3c;
-  --demo-rose: #fbdad6;
-  --demo-rose-foreground: #9b1c1c;
 
   --chart-1: #d52b1e;
   --chart-2: #0038a8;
@@ -262,9 +245,13 @@
   mask: var(--nanduti-mask) 0 0 / 140px;
 }
 
+/* Costura tipo ao po'i: hilera de puntadas finas (pespunte) con motivos bordados geométricos repetidos a intervalos
+   regulares, sobre el borde inferior del hero. Tamaño fijo (48x14 px), se repite sin estirarse. Estático y de bajo contraste. */
 .nanduti-edge-up {
   height: 14px;
-  background: radial-gradient(circle at 10px 100%, var(--edge-color, var(--hero)) 0 9px, transparent 9.5px) 0 0 / 20px 14px repeat-x;
+  background-color: color-mix(in srgb, var(--on-dark, #fbf6ec) 42%, transparent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2714%27%20viewBox%3D%270%200%2048%2014%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%270.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M1%2013H5M7%2013H11M13%2013H17M19%2013H23M25%2013H29M31%2013H35M37%2013H41M43%2013H47M24%202L29%207L24%2012L19%207Z%20M24%204.8V9.2M21.8%207H26.2M5.5%204.5L10.5%209.5M10.5%204.5L5.5%209.5M37.5%204.5L42.5%209.5M42.5%204.5L37.5%209.5M16%206.2V7.8M32%206.2V7.8%27%2F%3E%3C%2Fsvg%3E") 0 100% / 48px 14px repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2714%27%20viewBox%3D%270%200%2048%2014%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%270.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M1%2013H5M7%2013H11M13%2013H17M19%2013H23M25%2013H29M31%2013H35M37%2013H41M43%2013H47M24%202L29%207L24%2012L19%207Z%20M24%204.8V9.2M21.8%207H26.2M5.5%204.5L10.5%209.5M10.5%204.5L5.5%209.5M37.5%204.5L42.5%209.5M42.5%204.5L37.5%209.5M16%206.2V7.8M32%206.2V7.8%27%2F%3E%3C%2Fsvg%3E") 0 100% / 48px 14px repeat-x;
 }
 
 .nanduti-spin {

@@ -78,10 +78,6 @@ export const pl: Copy = {
     description:
       "Tworzymy aplikacje cyfrowe na różne potrzeby, do różnych zajęć i dla różnych sektorów.",
     filtersLabel: "Filtruj według kategorii",
-    demoNotice: "Katalog demonstracyjny",
-    demoText:
-      "Niektóre karty to edytowalne przykłady oznaczone jako DEMO: nie przedstawiają opublikowanych aplikacji ani nie zawierają prawdziwych linków.",
-    demoBadge: "DEMO",
     platform: "Platforma",
     visitStore: "Przejdź do Google Play",
     visitWebsite: "Odwiedź stronę",

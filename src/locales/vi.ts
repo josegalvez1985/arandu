@@ -72,10 +72,6 @@ export const vi: Copy = {
     title: "Công nghệ đồng hành cùng cuộc sống hằng ngày của bạn.",
     description: "Chúng tôi tạo ra các ứng dụng số cho nhiều nhu cầu, hoạt động và lĩnh vực khác nhau.",
     filtersLabel: "Lọc theo danh mục",
-    demoNotice: "Danh mục demo",
-    demoText:
-      "Một số mục là ví dụ có thể chỉnh sửa, được đánh dấu DEMO: chúng không phải là ứng dụng đã phát hành và không chứa liên kết thật.",
-    demoBadge: "DEMO",
     platform: "Nền tảng",
     visitStore: "Truy cập Google Play",
     visitWebsite: "Truy cập website",

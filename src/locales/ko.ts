@@ -72,10 +72,6 @@ export const ko: Copy = {
     title: "일상을 함께하는 기술.",
     description: "다양한 필요, 활동, 분야를 위한 디지털 애플리케이션을 만듭니다.",
     filtersLabel: "카테고리별 필터",
-    demoNotice: "데모 카탈로그",
-    demoText:
-      "일부 항목은 DEMO로 표시된 편집 가능한 예시입니다. 실제 출시된 애플리케이션이 아니며 실제 링크도 포함하지 않습니다.",
-    demoBadge: "DEMO",
     platform: "플랫폼",
     visitStore: "Google Play 방문",
     visitWebsite: "사이트 방문",

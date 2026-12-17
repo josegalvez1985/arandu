@@ -72,10 +72,6 @@ export const id: Copy = {
     title: "Teknologi yang mendukung keseharian Anda.",
     description: "Kami membuat aplikasi digital untuk beragam kebutuhan, aktivitas, dan sektor.",
     filtersLabel: "Filter berdasarkan kategori",
-    demoNotice: "Katalog demo",
-    demoText:
-      "Beberapa entri adalah contoh yang dapat diedit dan ditandai DEMO: entri tersebut bukan aplikasi yang sudah dipublikasikan dan tidak berisi tautan asli.",
-    demoBadge: "DEMO",
     platform: "Platform",
     visitStore: "Kunjungi Google Play",
     visitWebsite: "Kunjungi situs web",

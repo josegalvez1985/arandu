@@ -76,10 +76,6 @@ export const es = {
     title: "Tecnología que acompaña tu día a día.",
     description: "Creamos aplicaciones digitales para diferentes necesidades, actividades y sectores.",
     filtersLabel: "Filtrar por categoría",
-    demoNotice: "Catálogo de demostración",
-    demoText:
-      "Algunas fichas son ejemplos editables marcados como DEMO: no representan aplicaciones publicadas ni contienen enlaces reales.",
-    demoBadge: "DEMO",
     platform: "Plataforma",
     visitStore: "Visitar Google Play",
     visitWebsite: "Visitar sitio",

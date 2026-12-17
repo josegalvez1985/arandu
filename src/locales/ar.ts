@@ -72,10 +72,6 @@ export const ar: Copy = {
     title: "تقنية ترافقك في حياتك اليومية.",
     description: "نصمّم تطبيقات رقمية لاحتياجات وأنشطة وقطاعات مختلفة.",
     filtersLabel: "التصفية حسب الفئة",
-    demoNotice: "كتالوج تجريبي",
-    demoText:
-      "بعض البطاقات أمثلة قابلة للتعديل ومُعلَّمة بكلمة DEMO: لا تمثّل تطبيقات منشورة ولا تحتوي على روابط حقيقية.",
-    demoBadge: "DEMO",
     platform: "المنصة",
     visitStore: "زيارة Google Play",
     visitWebsite: "زيارة الموقع",

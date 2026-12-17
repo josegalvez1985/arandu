@@ -77,10 +77,6 @@ export const gn: Copy = {
     title: "Tecnología nde ndive oho ára ha ára.",
     description: "Jajapo aplicación digital opaichagua tekotevẽ, rembiapo ha sector-pe guarã.",
     filtersLabel: "Eiporavo categoría",
-    demoNotice: "Catálogo demo",
-    demoText:
-      "Peteĩ téra ficha ha'e ejemplo ojekambiaháicha, ojehechaukáva DEMO-ramo: noñemoherakuã gueteri ni oguerekói enlace añetegua.",
-    demoBadge: "DEMO",
     platform: "Plataforma",
     visitStore: "Eho Google Play-pe",
     visitWebsite: "Eho sitio-pe",

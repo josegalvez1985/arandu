@@ -74,10 +74,6 @@ export const pt: Copy = {
     title: "Tecnologia que acompanha o seu dia a dia.",
     description: "Criamos aplicativos digitais para diferentes necessidades, atividades e setores.",
     filtersLabel: "Filtrar por categoria",
-    demoNotice: "Catálogo de demonstração",
-    demoText:
-      "Algumas fichas são exemplos editáveis marcados como DEMO: não representam aplicativos publicados nem contêm links reais.",
-    demoBadge: "DEMO",
     platform: "Plataforma",
     visitStore: "Visitar o Google Play",
     visitWebsite: "Visitar o site",

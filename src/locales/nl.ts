@@ -74,10 +74,6 @@ export const nl: Copy = {
     description:
       "We maken digitale applicaties voor uiteenlopende behoeften, activiteiten en sectoren.",
     filtersLabel: "Filteren op categorie",
-    demoNotice: "Democatalogus",
-    demoText:
-      "Sommige items zijn aanpasbare voorbeelden met het label DEMO: het zijn geen gepubliceerde applicaties en ze bevatten geen echte links.",
-    demoBadge: "DEMO",
     platform: "Platform",
     visitStore: "Bekijk op Google Play",
     visitWebsite: "Website bezoeken",

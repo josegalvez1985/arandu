@@ -73,10 +73,6 @@ export const tr: Copy = {
     title: "Gündelik hayatınıza destek olan teknoloji.",
     description: "Farklı ihtiyaçlar, faaliyetler ve sektörler için dijital uygulamalar geliştiriyoruz.",
     filtersLabel: "Kategoriye göre filtrele",
-    demoNotice: "Demo katalog",
-    demoText:
-      "Bazı kayıtlar DEMO olarak işaretlenmiş düzenlenebilir örneklerdir: yayımlanmış uygulamaları temsil etmez ve gerçek bağlantı içermez.",
-    demoBadge: "DEMO",
     platform: "Platform",
     visitStore: "Google Play'de görüntüle",
     visitWebsite: "Web sitesini ziyaret et",
