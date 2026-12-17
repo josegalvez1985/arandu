@@ -1,0 +1,43 @@
+---
+name: modulo-nuevo
+description: Proceso de punta a punta para agregar contenido o una sección nueva al sitio de ARANDU — una aplicación o categoría en el catálogo, un servicio, una sección de la home o una ruta nueva — con copy bilingüe en src/lib/content.ts, accesibilidad, tests y validación. Usar cuando se pida "agregar una app", "una categoría nueva", "una sección para X" o "una página nueva".
+---
+
+# Contenido o sección nueva
+
+Antes de empezar, confirmar con el usuario: qué se agrega, textos en español e inglés (o si se
+redactan), y si debe aparecer en el menú.
+
+## 1. Aplicación o categoría del catálogo (solo datos)
+
+- Aplicación: agregar un registro a `demoApps` en `src/lib/content.ts` con `id` único,
+  `name`/`description`/`platform` en `es` y `en`, `category` existente, `icon`, `tone`.
+  Real → `isDemo` y `playStoreUrl` según corresponda (hoy el tipo fija `isDemo: true`; cambiarlo
+  es una decisión a confirmar).
+- Categoría: entrada en `categories` (`id` + `label` es/en). Si necesita ícono propio, agregar el
+  valor a `AppIcon` y a `appIcons` en `src/components/app-catalog.tsx`.
+- No hace falta tocar el layout: la grilla y los filtros consumen la lista.
+
+## 2. Sección nueva en la home
+
+- Texto en `copy.es` y `copy.en`; datos repetibles como arreglo en `content.ts` (como `services`).
+- Componente en `src/components/` si es grande; `<section id="...">` en `home-page.tsx`.
+- Si va al menú: clave en `copy.*.nav` y link en `site-header.tsx` y `site-footer.tsx`.
+- Seguir la skill `frontend` (tokens, mobile-first, accesibilidad, `Reveal`).
+
+## 3. Ruta nueva (página aparte)
+
+- Archivo en `src/routes/` según `src/routes/README.md`, con `createFileRoute` y `head()`.
+- `routeTree.gen.ts` se regenera al correr `npm run dev` o `npm run build`.
+- Si la sección necesita datos de una API: la API NestJS de ARANDU todavía no existe; dejarlo
+  como pendiente y coordinar con el backend-developer.
+
+## 4. Documentación
+
+Ver skill `documentar-cambios` (por ejemplo, `roadmap.md`).
+
+## 5. Validar
+
+Seguir `validar-cambios`: `npx tsc --noEmit`, `npm run lint`, `npm run test` (agregar test en
+`src/test/` si hay lógica, por ejemplo una categoría nueva en `filterDemoApps`), y prueba manual
+en 360/768/1920 px y en los dos idiomas.

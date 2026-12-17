@@ -1,0 +1,71 @@
+---
+name: frontend
+description: Convenciones del sitio corporativo bilingüe de ARANDU (src/) — TanStack Start/Router, React 19, Tailwind 4, shadcn/Radix, copy es/en y datos demo en src/lib/content.ts, catálogo con filtro por categoría, formulario de contacto con react-hook-form + zod, mobile-first, accesibilidad y SSR. Usar al diseñar, crear, modificar o revisar cualquier sección o componente.
+---
+
+# Frontend de ARANDU
+
+Fuentes de verdad: `CLAUDE.md`, `AGENTS.md` ("Architecture") y `src/routes/README.md`. Esta skill
+es el resumen operativo.
+
+## Dónde está cada cosa
+
+| Qué | Dónde |
+| --- | --- |
+| Ruta única `/` (`?categoria=` validado) | `src/routes/index.tsx` |
+| Shell, `<head>`, 404 y error | `src/routes/__root.tsx` |
+| Página y secciones (`#inicio`, `#soluciones`, `#nosotros`, `#contacto`) | `src/components/home-page.tsx` |
+| Catálogo `#aplicaciones` (filtros, tarjetas, mapas `appIcons`/`toneStyles`) | `src/components/app-catalog.tsx` |
+| Header con menú móvil y cambio de idioma / footer | `src/components/site-header.tsx`, `site-footer.tsx` |
+| Formulario de contacto | `src/components/contact-form.tsx` + esquema en `src/lib/contact.ts` |
+| Logo, visual del hero, animación de entrada | `brand.tsx`, `hero-visual.tsx`, `reveal.tsx` |
+| Idioma | `src/components/language-provider.tsx`, `src/hooks/use-language.ts` |
+| **Todo el texto y los datos demo** | `src/lib/content.ts` (`copy`, `categories`, `demoApps`, `services`, `brandValues`, `projectTypes`, `socialLinks`) |
+| Primitivas UI (shadcn, new-york) | `src/components/ui/` |
+| Tokens de color y animaciones | `src/styles.css` |
+| Render SSR y página de error del servidor | `src/server.ts`, `src/lib/error-page.ts` |
+
+`src/routeTree.gen.ts` lo genera el plugin del router: no se edita.
+
+## Texto y datos
+
+- Ningún texto visible escrito en el componente: va en `copy.es` **y** `copy.en` y se lee con
+  `const { language } = useLanguage(); const t = copy[language]...`.
+- Español con voseo ("Contanos", "Descubrí"); inglés natural, no traducción literal.
+- Aplicación nueva = un registro más en `demoApps` (sin tocar layout). Categoría nueva = entrada en
+  `categories` (y su `AppIcon` en `appIcons` si hace falta). Tono nuevo = `AppTone` + `toneStyles`
+  + token en `styles.css`.
+- Registros de ejemplo con `isDemo: true` y `playStoreUrl: null` hasta tener los reales.
+- `<head>` (title, description, og) en `head()` de la ruta; hoy está solo en español.
+
+## Reglas de diseño
+
+- **Mobile-first**: base sin prefijo = móvil; crecer con `sm:`/`md:`/`lg:`/`xl:`. Nunca scroll
+  horizontal en 360px (salvo la fila de filtros, que ya es `overflow-x-auto`).
+- Colores solo por tokens (`bg-background`, `bg-card`, `bg-muted`, `text-muted-foreground`,
+  `bg-primary`, `bg-hero`, `text-on-dark`, `text-on-dark-muted`, `bg-demo-*`). No hay selector de
+  tema oscuro en la UI.
+- Animaciones de entrada con `Reveal`; respetar `prefers-reduced-motion` si se agregan nuevas.
+- Componentes shadcn: usar los de `src/components/ui/`; uno nuevo suma dependencias → pedir OK.
+
+## Accesibilidad (WCAG 2.1 AA)
+
+- Foco visible en todo control. Botón de solo ícono → `aria-label` (desde `copy`); íconos
+  decorativos → `aria-hidden="true"`.
+- Grupo de filtros → `role="group"` + `aria-pressed` (como el catálogo).
+- Campo → `<label htmlFor>`; error → `aria-invalid` + `aria-describedby`; estado del envío con
+  `aria-live="polite"` (como el formulario).
+- Menú móvil con `aria-expanded`. `lang` del documento sigue al idioma (`language-provider.tsx`).
+- Links externos: `target="_blank"` + `rel="noreferrer"`.
+
+## Comportamiento
+
+- Formularios: react-hook-form + `zodResolver`, esquema creado con mensajes de `copy`
+  (`createContactSchema(t.validation)`).
+- Contacto: estados `idle`/`ready` (sin endpoint, sin simular éxito)/`sending`/`sent`/`error`.
+- Nada de `window`, `document` ni `localStorage` durante el render (SSR): usar `useEffect`.
+
+## Ver también
+
+- Skill `modulo-nuevo` para agregar contenido, secciones o rutas.
+- Skill `frontend-design:frontend-design` para dirección estética al rediseñar.

@@ -1,0 +1,62 @@
+---
+name: validar-cambios
+description: Qué validaciones existen en ARANDU y cómo correrlas (type-check, ESLint con Prettier, Vitest, build de Vite/TanStack Start), qué no se puede verificar desde aquí (endpoint de contacto, navegador) y cómo reportarlo con honestidad. Usar al terminar cualquier cambio de código, antes de entregar.
+---
+
+# Validar un cambio
+
+## Validación automática
+
+Gestor: npm (`package-lock.json`; también hay `bun.lock`). Si no existe `node_modules`, correr `npm install` primero (o reportar que no se pudo
+validar). Correr en primer plano y reportar el resultado real:
+
+| Paso | Comando | Notas |
+| --- | --- | --- |
+| Type-check | `npx tsc --noEmit` | No hay script; `tsconfig.json` ya tiene `noEmit` y modo estricto |
+| Lint | `npm run lint` (`eslint .`) | Incluye Prettier. Para lo cambiado: `npx eslint <archivos>` |
+| Tests | `npm run test` (`vitest run`) | jsdom; `src/**/*.{test,spec}.{ts,tsx}` |
+| Build | `npm run build` (`vite build`) | Si se tocó `vite.config.ts`, rutas, `src/server.ts`, `tsconfig` o dependencias |
+| Formato | `npx prettier --check <archivos>` | `npm run format` escribe; usarlo solo sobre lo cambiado |
+
+Archivos cambiados: `git diff --name-only` y `git ls-files --others --exclude-standard`.
+
+En Windows (`core.autocrlf=true`, sin `.gitattributes`) Prettier puede marcar `Delete ␍` en
+archivos con CRLF. Si aparece, no es el bug: comparar contra los archivos no tocados o correr
+`npx eslint <archivos> --rule "prettier/prettier: off"` y reportarlo.
+
+## Tests
+
+- Actuales: `src/test/arandu-rules.test.ts` (filtro del catálogo, `normalizeCategory`, validación
+  del contacto con mensajes de `copy`) y `src/test/app-routing.test.tsx` (la ruta `/` existe).
+  Setup en `src/test/setup.ts`.
+- Si el cambio tiene lógica pura (filtros, esquema, datos de `content.ts`), agregar un test en
+  `src/test/` o junto al archivo.
+- `fetch` se mockea con `vi.stubGlobal("fetch", ...)`. Componentes con Testing Library
+  consultando por rol y nombre accesible.
+
+## Lo que no se puede verificar desde aquí — decirlo siempre
+
+- **El endpoint de contacto**: no existe en el repo; sin `VITE_CONTACT_API_URL` solo se verifica
+  que no simule éxito.
+- **Las pantallas** en 360/768/1920 px, los dos idiomas y el teclado, salvo que se use un
+  navegador. Si no, dejarlo como prueba manual.
+
+## Prueba manual para la entrega
+
+- 360px sin scroll horizontal; 768px y 1920px con el layout correcto.
+- Cambio de idioma es/en: todo el texto cambia, nada queda en el otro idioma.
+- Catálogo: filtros y `?categoria=` (válida e inválida).
+- Teclado: Tab en orden lógico, foco visible, menú móvil.
+- Formulario: errores de validación, envío sin endpoint (aviso) y con endpoint (enviado / error).
+
+## Formato del reporte
+
+| Verificación | Resultado |
+| --- | --- |
+| `npx tsc --noEmit` | sin errores / N errores: … / no corrido (motivo) |
+| `npm run lint` | … |
+| `npm run test` | … |
+| `npm run build` | … / no corrido (motivo) |
+| Manual | pendiente para el usuario: … |
+
+"No verificado" es una respuesta válida. "Pasó" solo si se corrió y se vio la salida.
