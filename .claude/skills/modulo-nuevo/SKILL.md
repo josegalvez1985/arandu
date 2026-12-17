@@ -13,7 +13,8 @@ redactan), y si debe aparecer en el menú.
 - Aplicación: agregar un registro a `demoApps` en `src/lib/content.ts` con `id` único,
   `name`/`description`/`platform` en `es` y `en`, `category` existente, `icon`, `tone`.
   Real → `isDemo` y `playStoreUrl` según corresponda (hoy el tipo fija `isDemo: true`; cambiarlo
-  es una decisión a confirmar).
+  es una decisión a confirmar). El tono (`AppTone`) usa los tokens `--demo-*`; no crear tonos
+  de marca fuera de la paleta.
 - Categoría: entrada en `categories` (`id` + `label` es/en). Si necesita ícono propio, agregar el
   valor a `AppIcon` y a `appIcons` en `src/components/app-catalog.tsx`.
 - No hace falta tocar el layout: la grilla y los filtros consumen la lista.
@@ -24,6 +25,12 @@ redactan), y si debe aparecer en el menú.
 - Componente en `src/components/` si es grande; `<section id="...">` en `home-page.tsx`.
 - Si va al menú: clave en `copy.*.nav` y link en `site-header.tsx` y `site-footer.tsx`.
 - Seguir la skill `frontend` (tokens, mobile-first, accesibilidad, `Reveal`).
+- Identidad: solo colores de la paleta de `AGENTS.md` ("Visual identity"). Si la sección lleva
+  ñandutí, usar los componentes de `src/components/nanduti.tsx`: máximo uno grande por viewport y
+  nada detrás del formulario. Sin bandera, escudo, religión ni imágenes indígenas decorativas.
+- Guaraní: solo las expresiones verificadas, con `lang="gn"` y traducción visible. Frases nuevas,
+  validación de hablante nativo antes de publicar.
+- Si la sección lleva WhatsApp, usar `buildWhatsappUrl(whatsappNumber)`; no escribir el enlace a mano.
 
 ## 3. Ruta nueva (página aparte)
 
@@ -40,4 +47,5 @@ Ver skill `documentar-cambios` (por ejemplo, `roadmap.md`).
 
 Seguir `validar-cambios`: `npx tsc --noEmit`, `npm run lint`, `npm run test` (agregar test en
 `src/test/` si hay lógica, por ejemplo una categoría nueva en `filterDemoApps`), y prueba manual
-en 360/768/1920 px y en los dos idiomas.
+en 360/768/1920 px y en los dos idiomas. Hoy `npm run test` y `npm run lint` tienen fallas previas
+al rediseño (ver `roadmap.md`): reportarlas tal cual, no como corregidas.

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { createContactSchema, type ContactFormValues } from "@/lib/contact";
-import { copy, demoApps, filterDemoApps, normalizeCategory } from "@/lib/content";
+import { buildWhatsappUrl, copy, demoApps, filterDemoApps, normalizeCategory } from "@/lib/content";
 
 const validContact: ContactFormValues = {
   name: "Jose Galvez",
@@ -54,5 +54,16 @@ describe("ARANDU contact validation", () => {
 
     expect(result.success).toBe(false);
     expect(result.error?.issues[0]?.message).toBe(copy.es.contact.validation.message);
+  });
+});
+
+describe("ARANDU WhatsApp link", () => {
+  it("returns no link while the number is not configured", () => {
+    expect(buildWhatsappUrl(null)).toBeNull();
+    expect(buildWhatsappUrl("")).toBeNull();
+  });
+
+  it("builds a wa.me link from an international number", () => {
+    expect(buildWhatsappUrl("595981123456")).toBe("https://wa.me/595981123456");
   });
 });

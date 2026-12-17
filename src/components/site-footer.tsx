@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 
 import { BrandLogo } from "@/components/brand";
+import { NandutiDivider } from "@/components/nanduti";
 import { useLanguage } from "@/hooks/use-language";
 import { copy, socialLinks } from "@/lib/content";
 
@@ -24,9 +25,9 @@ export function SiteFooter() {
   ];
 
   return (
-    <footer className="bg-hero text-on-dark">
+    <footer className="on-dark-scope bg-hero text-on-dark">
       <div className="mx-auto max-w-[1280px] px-5 pb-8 pt-16 sm:px-8 sm:pt-20">
-        <div className="grid gap-12 border-b border-on-dark/10 pb-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.7fr_0.9fr_0.8fr]">
+        <div className="grid gap-12 pb-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.7fr_0.9fr_0.8fr]">
           <div>
             <a href="#inicio" aria-label="ARANDU"><BrandLogo /></a>
             <p className="mt-6 max-w-[340px] text-sm leading-6 text-on-dark-muted">{t.footer.description}</p>
@@ -37,9 +38,9 @@ export function SiteFooter() {
                   href={social.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-medium text-on-dark transition-colors hover:text-primary"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-on-dark transition-colors hover:text-spark"
                 >
-                  {social.label}<ArrowUpRight className="h-3 w-3" />
+                  {social.label}<ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                 </a>
               ))}
             </div>
@@ -50,7 +51,7 @@ export function SiteFooter() {
             <ul className="mt-5 space-y-3">
               {navigation.map((item) => (
                 <li key={item.href}>
-                  <a href={item.href} className="text-sm text-on-dark-muted transition-colors hover:text-on-dark">{item.label}</a>
+                  <a href={item.href} className="text-sm text-on-dark-muted transition-colors hover:text-spark">{item.label}</a>
                 </li>
               ))}
             </ul>
@@ -61,7 +62,7 @@ export function SiteFooter() {
             <ul className="mt-5 space-y-3">
               {serviceLinks.map((label) => (
                 <li key={label}>
-                  <a href="#soluciones" className="text-sm text-on-dark-muted transition-colors hover:text-on-dark">{label}</a>
+                  <a href="#soluciones" className="text-sm text-on-dark-muted transition-colors hover:text-spark">{label}</a>
                 </li>
               ))}
             </ul>
@@ -70,15 +71,22 @@ export function SiteFooter() {
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-on-dark">{t.footer.products}</h3>
             <ul className="mt-5 space-y-3">
-              <li><a href="#aplicaciones" className="text-sm text-on-dark-muted transition-colors hover:text-on-dark">{t.footer.allApps}</a></li>
-              <li><a href="#contacto" className="text-sm text-on-dark-muted transition-colors hover:text-on-dark">{t.footer.startProject}</a></li>
-              <li><a href="#contacto" className="text-sm text-on-dark-muted transition-colors hover:text-on-dark">{t.footer.contact}</a></li>
+              <li><a href="#aplicaciones" className="text-sm text-on-dark-muted transition-colors hover:text-spark">{t.footer.allApps}</a></li>
+              <li><a href="#contacto" className="text-sm text-on-dark-muted transition-colors hover:text-spark">{t.footer.startProject}</a></li>
+              <li><a href="#contacto" className="text-sm text-on-dark-muted transition-colors hover:text-spark">{t.footer.contact}</a></li>
             </ul>
           </div>
         </div>
 
+        <NandutiDivider className="text-spark" />
+
         <div className="flex flex-col gap-4 pt-7 text-xs text-on-dark-muted sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-medium text-on-dark">{t.footer.institutional}</p>
+          <div>
+            <p className="font-medium text-on-dark">{t.footer.institutional}</p>
+            <p className="mt-1">
+              <span lang="gn">{t.footer.farewell}</span> · {t.footer.farewellGloss}
+            </p>
+          </div>
           <p className="shrink-0">© {year} ARANDU. {t.footer.rights}</p>
         </div>
       </div>

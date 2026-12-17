@@ -29,8 +29,13 @@ export function SiteHeader() {
     <header
       data-testid="site-header"
       data-hydrated={hydrated ? "true" : "false"}
-      className="fixed inset-x-0 top-0 z-50 border-b border-on-dark/10 bg-nav/90 text-on-dark backdrop-blur-xl"
+      className="on-dark-scope fixed inset-x-0 top-0 z-50 border-b border-on-dark/10 bg-nav/90 text-on-dark backdrop-blur-xl"
     >
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-[3px]"
+        style={{ background: "linear-gradient(to bottom, #d52b1e 0 1px, #ffffff 1px 2px, #0038a8 2px 3px)" }}
+      />
       <div className="mx-auto flex h-[76px] max-w-[1280px] items-center justify-between gap-6 px-5 sm:px-8">
         <a href="#inicio" aria-label="ARANDU" onClick={() => setMenuOpen(false)}>
           <BrandLogo />
@@ -41,7 +46,7 @@ export function SiteHeader() {
             <a
               key={item.href}
               href={item.href}
-              className="text-[0.82rem] font-medium text-on-dark-muted transition-colors hover:text-on-dark"
+              className="nav-link py-1.5 text-[0.82rem] font-medium text-on-dark-muted hover:text-on-dark"
             >
               {item.label}
             </a>
@@ -53,7 +58,7 @@ export function SiteHeader() {
             type="button"
             onClick={toggleLanguage}
             aria-label={t.languageSwitch}
-            className="inline-flex h-10 items-center gap-2 rounded-full border border-on-dark/15 px-3 text-xs font-semibold text-on-dark transition-colors hover:bg-on-dark/10"
+            className="inline-flex h-11 items-center gap-2 rounded-full border border-on-dark/15 px-3 text-xs font-semibold text-on-dark transition-colors hover:bg-on-dark/10"
           >
             <Languages className="h-4 w-4" aria-hidden="true" />
             <span>{language === "es" ? "EN" : "ES"}</span>
@@ -73,9 +78,9 @@ export function SiteHeader() {
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             onClick={() => setMenuOpen((open) => !open)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-on-dark/15 text-on-dark lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-on-dark/15 text-on-dark lg:hidden"
           >
-            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </button>
         </div>
       </div>

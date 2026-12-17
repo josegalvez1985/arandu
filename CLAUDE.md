@@ -26,6 +26,9 @@ Sitio corporativo bilingüe (es/en) de ARANDU: TanStack Start + React 19 + Tailw
 - **Backend y base de datos:** todavía no existen. No crear migraciones, esquemas, ORM ni endpoints sin definirlo antes con el usuario.
 - **Archivos generados:** no editar `src/routeTree.gen.ts` ni ningún archivo cuya cabecera diga que es autogenerado.
 - **Secretos:** nunca en el repo. Las variables `VITE_*` van al bundle y son públicas. No leer `.env` ni `.env.*`.
+- **Identidad visual:** paleta paraguaya con tokens en `src/styles.css`; detalle y reglas en `AGENTS.md` ("Visual identity"). Rojo solo en botones de acción, nunca como superficie ni texto dominante. Sin bandera grande, escudo, religión, guerras ni imágenes indígenas decorativas. El ñandutí (`src/lib/nanduti.ts`, `src/components/nanduti.tsx`) es el único símbolo protagonista, con máximo uno grande por viewport y nada detrás del formulario.
+- **Guaraní:** solo las expresiones verificadas, con `lang="gn"` y traducción visible. Frases nuevas: validar con un hablante nativo antes de publicar.
+- **Contenido:** no inventar testimonios, fotos, precios ni casos.
 
 ## Validación
 

@@ -16,6 +16,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import { Nanduti, NandutiDivider, NandutiMedallion } from "@/components/nanduti";
 import { Reveal } from "@/components/reveal";
 import { useLanguage } from "@/hooks/use-language";
 import {
@@ -54,32 +55,34 @@ function AppCard({ app, index }: { app: DemoApp; index: number }) {
 
   return (
     <Reveal delay={(index % 3) * 80} className="h-full">
-      <article className="group flex h-full flex-col overflow-hidden rounded-[26px] border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-xl hover:shadow-primary/8">
-        <div className={`app-visual relative h-[190px] overflow-hidden ${toneStyles[app.tone]}`}>
+      <article className="group flex h-full flex-col overflow-hidden rounded-[26px] border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-secondary/40 hover:shadow-xl hover:shadow-secondary/10">
+        <div className={`relative h-[190px] overflow-hidden ${toneStyles[app.tone]}`}>
           <div className="absolute left-5 top-5 rounded-full border border-current/15 bg-card/45 px-3 py-1 text-[10px] font-bold tracking-[0.16em] backdrop-blur-md">
             {t.demoBadge}
           </div>
           <div className="absolute right-5 top-5 rounded-full border border-current/15 bg-card/45 px-3 py-1 text-[10px] font-semibold backdrop-blur-md">
             {category?.label[language] ?? app.category}
           </div>
+          <Nanduti
+            petals={12}
+            rings={3}
+            size={200}
+            className="absolute -bottom-14 -right-10 opacity-30 transition-transform duration-700 motion-safe:group-hover:rotate-[15deg]"
+          />
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="app-icon-wrap flex h-[86px] w-[86px] items-center justify-center rounded-[26px] border border-current/15 bg-card/60 shadow-xl backdrop-blur-lg transition-transform duration-500 group-hover:rotate-3 group-hover:scale-105">
-              <Icon className="h-10 w-10" strokeWidth={1.6} aria-hidden="true" />
-            </div>
+            <NandutiMedallion size={96} petals={12}>
+              <span className="flex h-[68px] w-[68px] items-center justify-center rounded-full bg-card/60 shadow-lg backdrop-blur-lg">
+                <Icon className="h-9 w-9" strokeWidth={1.6} aria-hidden="true" />
+              </span>
+            </NandutiMedallion>
           </div>
-          <svg viewBox="0 0 400 190" className="absolute inset-0 h-full w-full opacity-25" fill="none" aria-hidden="true">
-            <path d="M-20 156 92 72l94 45 106-92 132 74" stroke="currentColor" strokeWidth="1.2" />
-            <circle cx="92" cy="72" r="5" fill="currentColor" />
-            <circle cx="186" cy="117" r="5" fill="currentColor" />
-            <circle cx="292" cy="25" r="5" fill="currentColor" />
-          </svg>
         </div>
 
         <div className="flex flex-1 flex-col p-6">
           <h3 className="text-xl font-semibold tracking-[-0.02em] text-card-foreground">{app.name[language]}</h3>
           <p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">{app.description[language]}</p>
           <div className="mt-5 flex items-center gap-2 text-xs text-muted-foreground">
-            <Smartphone className="h-4 w-4 text-primary" aria-hidden="true" />
+            <Smartphone className="h-4 w-4 text-secondary" aria-hidden="true" />
             <span>{t.platform}:</span>
             <span className="font-medium text-foreground">{app.platform[language]}</span>
           </div>
@@ -89,7 +92,7 @@ function AppCard({ app, index }: { app: DemoApp; index: number }) {
                 href={app.playStoreUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-violet"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-secondary transition-colors hover:text-primary"
               >
                 {t.visitStore}
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -137,7 +140,7 @@ export function AppCatalog() {
         <Reveal>
           <div className="grid gap-8 lg:grid-cols-[1fr_0.65fr] lg:items-end">
             <div>
-              <p className="section-eyebrow text-primary">{t.eyebrow}</p>
+              <p className="section-eyebrow text-secondary">{t.eyebrow}</p>
               <h2 className="section-title mt-5 max-w-[760px] text-foreground">{t.title}</h2>
             </div>
             <p className="max-w-[480px] text-base leading-7 text-muted-foreground lg:justify-self-end">{t.description}</p>
@@ -145,8 +148,8 @@ export function AppCatalog() {
         </Reveal>
 
         <Reveal delay={100}>
-          <div className="mt-10 flex gap-3 rounded-2xl border border-primary/15 bg-primary/5 p-4 sm:items-center">
-            <FlaskConical className="mt-0.5 h-5 w-5 shrink-0 text-primary sm:mt-0" aria-hidden="true" />
+          <div className="mt-10 flex gap-3 rounded-2xl border border-spark/40 bg-accent p-4 sm:items-center">
+            <FlaskConical className="mt-0.5 h-5 w-5 shrink-0 text-tierra sm:mt-0" aria-hidden="true" />
             <p className="text-xs leading-5 text-muted-foreground">
               <strong className="mr-1 font-semibold text-foreground">{t.demoNotice}:</strong>
               {t.demoText}
@@ -154,7 +157,7 @@ export function AppCatalog() {
           </div>
         </Reveal>
 
-        <div className="mt-10 flex items-center gap-2 overflow-x-auto pb-3" role="group" aria-label={t.eyebrow}>
+        <div className="filters-fade mt-10 flex items-center gap-2 overflow-x-auto pb-3 pr-8 sm:pr-0" role="group" aria-label={t.filtersLabel}>
           {categories.map((category) => {
             const selected = activeCategory === category.id;
             return (
@@ -163,10 +166,10 @@ export function AppCatalog() {
                 type="button"
                 aria-pressed={selected}
                 onClick={() => selectCategory(category.id)}
-                className={`shrink-0 rounded-full border px-4 py-2.5 text-xs font-semibold transition-all ${
+                className={`min-h-11 shrink-0 rounded-full border px-4 py-2.5 text-xs font-semibold transition-all ${
                   selected
                     ? "border-foreground bg-foreground text-background"
-                    : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-primary"
+                    : "border-border bg-card text-muted-foreground hover:border-secondary hover:text-secondary"
                 }`}
               >
                 {category.label[language]}
@@ -175,9 +178,9 @@ export function AppCatalog() {
           })}
         </div>
 
-        <div className="mb-7 mt-3 flex items-center justify-between text-xs text-muted-foreground">
-          <span>{filteredApps.length} {t.results}</span>
-          <span className="h-px flex-1 bg-border ml-5" />
+        <div className="mb-7 mt-3 flex items-center gap-5 text-xs text-muted-foreground">
+          <span className="shrink-0">{filteredApps.length} {t.results}</span>
+          <NandutiDivider className="text-secondary" />
         </div>
 
         {visibleApps.length > 0 ? (
@@ -187,7 +190,10 @@ export function AppCatalog() {
             ))}
           </div>
         ) : (
-          <p className="rounded-2xl border border-dashed border-border p-12 text-center text-muted-foreground">{t.empty}</p>
+          <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-border p-12 text-center text-muted-foreground">
+            <Nanduti petals={8} rings={2} size={48} strokeWidth={1.6} className="text-secondary opacity-60" />
+            <p>{t.empty}</p>
+          </div>
         )}
 
         {activeCategory === "all" && filteredApps.length > 6 && (
@@ -195,10 +201,10 @@ export function AppCatalog() {
             <button
               type="button"
               onClick={() => setShowAll((current) => !current)}
-              className="inline-flex h-12 items-center gap-2 rounded-full border border-foreground/20 bg-card px-6 text-sm font-semibold text-foreground transition-all hover:border-primary hover:text-primary"
+              className="inline-flex h-12 items-center gap-2 rounded-full border border-foreground/30 bg-card px-6 text-sm font-semibold text-foreground transition-all hover:border-secondary hover:text-secondary"
             >
               {showAll ? t.showLess : t.showAll}
-              {showAll ? <ArrowUp className="h-4 w-4" /> : <ArrowDown className="h-4 w-4" />}
+              {showAll ? <ArrowUp className="h-4 w-4" aria-hidden="true" /> : <ArrowDown className="h-4 w-4" aria-hidden="true" />}
             </button>
           </div>
         )}

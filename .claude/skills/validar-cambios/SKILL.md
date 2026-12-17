@@ -33,6 +33,10 @@ archivos con CRLF. Si aparece, no es el bug: comparar contra los archivos no toc
   `src/test/` o junto al archivo.
 - `fetch` se mockea con `vi.stubGlobal("fetch", ...)`. Componentes con Testing Library
   consultando por rol y nombre accesible.
+- Estado conocido (17/12/2026): `npm run test` falla en las 2 suites con `TypeError: Cannot read
+  properties of undefined (reading 'config')`, anterior al rediseño. Y `npm run lint` da errores
+  Prettier `Delete ␍` por CRLF. Pendientes en `roadmap.md`. Reportar el resultado real, no darlo por
+  corregido.
 
 ## Lo que no se puede verificar desde aquí — decirlo siempre
 
@@ -48,6 +52,8 @@ archivos con CRLF. Si aparece, no es el bug: comparar contra los archivos no toc
 - Catálogo: filtros y `?categoria=` (válida e inválida).
 - Teclado: Tab en orden lógico, foco visible, menú móvil.
 - Formulario: errores de validación, envío sin endpoint (aviso) y con endpoint (enviado / error).
+- WhatsApp: sin `whatsappNumber` no aparece ningún botón; con número, el CTA principal del hero y el de contacto.
+- Con `prefers-reduced-motion` activado: el ñandutí y las animaciones quedan estáticas.
 
 ## Formato del reporte
 

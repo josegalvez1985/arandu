@@ -24,8 +24,12 @@ los textos en español de la interfaz van con voseo ("Contanos", "Descubrí").
 - Idioma: `LanguageProvider` (`src/components/language-provider.tsx`) + `useLanguage()`
   (`src/hooks/use-language.ts`); español por defecto, sin persistencia.
 - Texto y datos: `src/lib/content.ts` (`copy.es`/`copy.en`, `categories`, `demoApps`,
-  `services`, `brandValues`, `projectTypes`, `socialLinks`, `filterDemoApps`,
-  `normalizeCategory`).
+  `services`, `brandValues`, `projectTypes`, `socialLinks`, `whatsappNumber`, `filterDemoApps`,
+  `normalizeCategory`, `buildWhatsappUrl`).
+- Identidad: tokens en `src/styles.css` (paleta en `AGENTS.md`, "Visual identity"). Ñandutí en
+  `src/lib/nanduti.ts` (geometría pura, SSR-safe) y `src/components/nanduti.tsx` (`Nanduti`,
+  `NandutiMedallion`, `NandutiDivider`, `NandutiSeal`, `NandutiTile`). Todo SVG decorativo lleva
+  `aria-hidden="true"`.
 - Formulario: `src/components/contact-form.tsx` con react-hook-form + zod
   (`src/lib/contact.ts`); envía a `VITE_CONTACT_API_URL` si existe.
 - `src/routeTree.gen.ts` lo genera el plugin del router: no se edita a mano.
@@ -51,4 +55,8 @@ prueba manual (360/768/1920 px, es/en, teclado, formulario con y sin endpoint).
 - No crees backend, base de datos ni migraciones.
 - No agregues dependencias sin justificarlo y sin aprobación.
 - No elimines funcionalidad existente durante un rediseño.
+- No pongas rojo como superficie o texto dominante (solo botones de acción), ni bandera grande,
+  escudo o imágenes indígenas decorativas. Máximo un ñandutí grande por viewport; nada detrás del
+  formulario.
+- No inventes frases en guaraní: solo las verificadas en `AGENTS.md`.
 - No hagas commit ni push.

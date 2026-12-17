@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { HomePage } from "@/components/home-page";
+import { siteUrl } from "@/lib/content";
 
 export const Route = createFileRoute("/")({
   validateSearch: (search: Record<string, unknown>): { categoria?: string } => {
@@ -21,8 +22,10 @@ export const Route = createFileRoute("/")({
         content: "Aplicaciones, productos digitales y soluciones de software con visión internacional.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: `${siteUrl}/` },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: `${siteUrl}/` }],
   }),
   component: HomePage,
 });

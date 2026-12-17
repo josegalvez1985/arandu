@@ -259,7 +259,18 @@ export const projectTypes = [
 
 // Add only verified official ARANDU profiles here, for example:
 // { label: "LinkedIn", href: "https://www.linkedin.com/company/..." }
+export const siteUrl = "https://arandupy.shop";
+
 export const socialLinks: Array<{ label: string; href: string }> = [];
+
+// WhatsApp de ARANDU en formato internacional sin "+" (ej. "5959XXXXXXXX").
+// Reemplazar por el número real: mientras sea null no se muestra ningún botón de WhatsApp.
+export const whatsappNumber: string | null = null;
+
+export function buildWhatsappUrl(number: string | null): string | null {
+  const digits = number?.replace(/\D/g, "") ?? "";
+  return digits.length >= 8 ? `https://wa.me/${digits}` : null;
+}
 
 export function normalizeCategory(value: string | undefined): CategoryFilter {
   return categories.some((category) => category.id === value) ? (value as CategoryFilter) : "all";
@@ -283,16 +294,19 @@ export const copy = {
       cta: "Hablemos de tu proyecto",
     },
     hero: {
-      eyebrow: "TECNOLOGÍA DESDE PARAGUAY · VISIÓN GLOBAL",
-      titleA: "Creamos tecnología para transformar",
-      titleAccent: "ideas",
-      titleB: "en soluciones.",
+      greeting: "Tereguahẽ porã",
+      greetingGloss: "Bienvenido a ARANDU",
+      eyebrow: "HECHO EN PARAGUAY · PARA EL MUNDO",
+      titleA: "Tecnología de calidad mundial,",
+      titleAccent: "con alma paraguaya.",
       description:
-        "Desarrollamos aplicaciones, productos digitales y soluciones de software que conectan innovación, conocimiento y tecnología.",
-      primaryCta: "Explorar aplicaciones",
-      secondaryCta: "Desarrollar un proyecto",
-      capabilities: ["Productos propios", "Software a medida", "Visión internacional"],
-      visualLabel: "CONOCIMIENTO EN MOVIMIENTO",
+        "Páginas web, aplicaciones móviles y sistemas de gestión a medida para negocios de todos los rubros. Hechos en Paraguay, con trato directo y pensados para crecer en cualquier lugar.",
+      primaryCta: "Contanos tu proyecto",
+      secondaryCta: "Ver aplicaciones",
+      whatsappCta: "Escribinos por WhatsApp",
+      capabilities: ["Páginas web", "Apps móviles", "Sistemas de gestión"],
+      proof: "Producción nacional · Desarrollo propio",
+      sealText: "HECHO EN PARAGUAY · ARANDU · ",
       visualTitle: "Ideas conectadas",
       visualSubtitle: "Tecnología con propósito",
       origin: "Origen · Paraguay",
@@ -304,6 +318,7 @@ export const copy = {
       eyebrow: "NUESTROS PRODUCTOS",
       title: "Tecnología que acompaña tu día a día.",
       description: "Creamos aplicaciones digitales para diferentes necesidades, actividades y sectores.",
+      filtersLabel: "Filtrar por categoría",
       demoNotice: "Catálogo de demostración",
       demoText:
         "Las fichas siguientes son ejemplos editables. No representan aplicaciones publicadas ni contienen enlaces reales.",
@@ -321,21 +336,23 @@ export const copy = {
       eyebrow: "SOLUCIONES TECNOLÓGICAS",
       title: "Soluciones digitales para empresas y personas.",
       description:
-        "Transformamos necesidades reales en soluciones tecnológicas funcionales, escalables y adaptadas a cada proyecto.",
+        "Cada sistema se teje con vos: escuchamos cómo trabajás y lo convertimos en software claro, escalable y a tu medida.",
       request: "Solicitar información",
     },
     why: {
       eyebrow: "POR QUÉ ARANDU",
       title: "Conocimiento que se convierte en tecnología.",
       description:
-        "Arandu significa conocimiento. Es nuestro punto de partida para crear con criterio, propósito y mirada de futuro.",
+        "Arandu es una palabra guaraní: sabiduría, conocimiento. Es lo que ponemos en cada línea de código.",
     },
     identity: {
       eyebrow: "NUESTRA IDENTIDAD",
       title: "Nacimos en Paraguay. Creamos para el mundo.",
       descriptionA:
-        "ARANDU representa el conocimiento, la creatividad y la capacidad de transformar ideas en soluciones tecnológicas.",
+        "ARANDU nace de una palabra guaraní que significa sabiduría. Del ñandutí de Itauguá heredamos una idea: lo bueno se teje con paciencia, hilo por hilo.",
       descriptionB: "Somos una marca de origen paraguayo con una visión abierta al mundo.",
+      nandutiNote:
+        "Ñandutí: en guaraní, tela de araña. Encaje tejido a mano en Itauguá y transmitido de generación en generación.",
       location: "PARAGUAY · CORAZÓN DE SUDAMÉRICA",
       coordinates: "25.3° S · 57.6° O",
       local: "Raíces locales",
@@ -352,7 +369,9 @@ export const copy = {
       eyebrow: "CONTACTO",
       title: "Conversemos sobre tu próximo proyecto.",
       description:
-        "Contanos qué querés resolver. Este formulario reúne la información esencial para iniciar una conversación comercial.",
+        "Contanos qué querés resolver y lo conversamos sin vueltas.",
+      whatsappCta: "Escribinos por WhatsApp",
+      whatsappNote: "Respondemos personalmente, sin bots.",
       pointOne: "Una necesidad concreta",
       pointOneText: "Una aplicación, un sistema, una integración o una nueva idea.",
       pointTwo: "Una solución a medida",
@@ -374,7 +393,7 @@ export const copy = {
       sending: "Enviando...",
       readyTitle: "Los datos están listos.",
       readyText: "La validación funcionó. El mensaje no fue enviado porque la API todavía no está conectada.",
-      sentTitle: "Consulta enviada.",
+      sentTitle: "Aguyje. Consulta enviada.",
       sentText: "Recibimos correctamente la confirmación de la API.",
       errorTitle: "No se pudo enviar.",
       errorText: "Revisá tu conexión e intentá nuevamente. Tus datos siguen en el formulario.",
@@ -399,6 +418,8 @@ export const copy = {
       integration: "Integración y consultoría",
       startProject: "Iniciar un proyecto",
       institutional: "ARANDU — Tecnología creada en Paraguay para el mundo.",
+      farewell: "Jajotopata",
+      farewellGloss: "Hasta pronto",
       rights: "Todos los derechos reservados.",
       socialPending: "Canales oficiales próximamente.",
     },
@@ -416,16 +437,19 @@ export const copy = {
       cta: "Let's discuss your project",
     },
     hero: {
-      eyebrow: "TECHNOLOGY FROM PARAGUAY · GLOBAL VISION",
-      titleA: "We create technology to turn",
-      titleAccent: "ideas",
-      titleB: "into solutions.",
+      greeting: "Tereguahẽ porã",
+      greetingGloss: "Welcome to ARANDU",
+      eyebrow: "MADE IN PARAGUAY · FOR THE WORLD",
+      titleA: "World-class technology,",
+      titleAccent: "with a Paraguayan soul.",
       description:
-        "We develop applications, digital products and software solutions that connect innovation, knowledge and technology.",
-      primaryCta: "Explore applications",
-      secondaryCta: "Develop a project",
-      capabilities: ["Our own products", "Custom software", "International vision"],
-      visualLabel: "KNOWLEDGE IN MOTION",
+        "Custom websites, mobile apps and management systems for businesses in every industry. Made in Paraguay, with direct personal service, built to grow anywhere.",
+      primaryCta: "Tell us about your project",
+      secondaryCta: "See applications",
+      whatsappCta: "Message us on WhatsApp",
+      capabilities: ["Websites", "Mobile apps", "Management systems"],
+      proof: "National production · In-house development",
+      sealText: "MADE IN PARAGUAY · ARANDU · ",
       visualTitle: "Connected ideas",
       visualSubtitle: "Technology with purpose",
       origin: "Origin · Paraguay",
@@ -437,6 +461,7 @@ export const copy = {
       eyebrow: "OUR PRODUCTS",
       title: "Technology that supports your everyday life.",
       description: "We create digital applications for different needs, activities and sectors.",
+      filtersLabel: "Filter by category",
       demoNotice: "Demo catalog",
       demoText:
         "The following entries are editable examples. They do not represent published applications or contain real links.",
@@ -454,21 +479,23 @@ export const copy = {
       eyebrow: "TECHNOLOGY SOLUTIONS",
       title: "Digital solutions for businesses and people.",
       description:
-        "We turn real needs into functional, scalable technology solutions tailored to each project.",
+        "Every system is woven together with you: we listen to how you work and turn it into clear, scalable software built around you.",
       request: "Request information",
     },
     why: {
       eyebrow: "WHY ARANDU",
       title: "Knowledge turned into technology.",
       description:
-        "Arandu means knowledge. It is our starting point for creating with judgment, purpose and a vision for the future.",
+        "Arandu is a Guaraní word meaning wisdom and knowledge. It is what we put into every line of code.",
     },
     identity: {
       eyebrow: "OUR IDENTITY",
       title: "Born in Paraguay. Creating for the world.",
       descriptionA:
-        "ARANDU represents knowledge, creativity and the ability to turn ideas into technology solutions.",
+        "ARANDU comes from a Guaraní word meaning wisdom. From the ñandutí lace of Itauguá we inherited one idea: good things are woven with patience, thread by thread.",
       descriptionB: "We are a Paraguayan-born brand with an open vision for the world.",
+      nandutiNote:
+        "Ñandutí: Guaraní for spider web. Hand-woven lace from Itauguá, passed down from generation to generation.",
       location: "PARAGUAY · HEART OF SOUTH AMERICA",
       coordinates: "25.3° S · 57.6° W",
       local: "Local roots",
@@ -485,7 +512,9 @@ export const copy = {
       eyebrow: "CONTACT",
       title: "Let's talk about your next project.",
       description:
-        "Tell us what you want to solve. This form gathers the essential information to start a business conversation.",
+        "Tell us what you want to solve and we'll talk it through, no fuss.",
+      whatsappCta: "Message us on WhatsApp",
+      whatsappNote: "We reply personally, no bots.",
       pointOne: "A specific need",
       pointOneText: "An application, a system, an integration or a new idea.",
       pointTwo: "A tailored solution",
@@ -507,7 +536,7 @@ export const copy = {
       sending: "Sending...",
       readyTitle: "Your details are ready.",
       readyText: "Validation worked. The message was not sent because the API is not connected yet.",
-      sentTitle: "Enquiry sent.",
+      sentTitle: "Aguyje (thank you). Enquiry sent.",
       sentText: "We received a successful confirmation from the API.",
       errorTitle: "Could not send.",
       errorText: "Check your connection and try again. Your details are still in the form.",
@@ -531,6 +560,8 @@ export const copy = {
       integration: "Integration and consulting",
       startProject: "Start a project",
       institutional: "ARANDU — Technology created in Paraguay for the world.",
+      farewell: "Jajotopata",
+      farewellGloss: "See you soon",
       rights: "All rights reserved.",
       socialPending: "Official channels coming soon.",
     },

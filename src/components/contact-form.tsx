@@ -10,7 +10,7 @@ import { copy, projectTypes } from "@/lib/content";
 const CONTACT_ENDPOINT = import.meta.env["VITE_CONTACT_API_URL"] as string | undefined;
 
 const inputClass =
-  "mt-2 h-12 w-full rounded-xl border border-input bg-background px-4 text-sm text-foreground outline-hidden transition-all placeholder:text-muted-foreground/70 focus:border-primary focus:ring-3 focus:ring-primary/10";
+  "mt-2 h-12 w-full rounded-xl border border-input bg-background px-4 text-sm text-foreground outline-hidden transition-all placeholder:text-muted-foreground/70 focus:border-secondary focus:ring-3 focus:ring-secondary/20";
 
 export function ContactForm() {
   const { language } = useLanguage();
@@ -52,7 +52,7 @@ export function ContactForm() {
   return (
     <div className="rounded-[28px] border border-border bg-card p-6 shadow-xl shadow-foreground/5 sm:p-8 lg:p-10">
       <div className="mb-8 flex items-start gap-3 rounded-2xl bg-muted p-4">
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-secondary" aria-hidden="true" />
         <p className="text-xs leading-5 text-muted-foreground">{t.formNote}</p>
       </div>
 
@@ -143,7 +143,7 @@ export function ContactForm() {
           <button
             type="submit"
             disabled={status === "sending"}
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-all hover:-translate-y-0.5 hover:bg-primary/90 disabled:cursor-wait disabled:opacity-70"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-all hover:-translate-y-0.5 hover:bg-[#b82217] disabled:cursor-wait disabled:opacity-70"
           >
             {status === "sending" ? t.sending : CONTACT_ENDPOINT ? t.submitConnected : t.submit}
             {status === "sending" ? (

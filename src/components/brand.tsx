@@ -1,3 +1,4 @@
+import { Nanduti } from "@/components/nanduti";
 import { cn } from "@/lib/utils";
 
 export function BrandMark({ className }: { className?: string }) {
@@ -20,7 +21,10 @@ export function BrandMark({ className }: { className?: string }) {
 export function BrandLogo({ className, markClassName }: { className?: string; markClassName?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-3", className)}>
-      <BrandMark className={cn("h-8 w-8 text-primary", markClassName)} />
+      <span className="relative inline-flex h-10 w-10 items-center justify-center">
+        <Nanduti petals={8} rings={2} size="100%" strokeWidth={1.4} className="absolute inset-0 text-spark opacity-40" />
+        <BrandMark className={cn("relative h-7 w-7 text-spark", markClassName)} />
+      </span>
       <span className="text-[1.05rem] font-bold tracking-[0.28em]">ARANDU</span>
     </span>
   );

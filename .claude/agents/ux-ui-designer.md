@@ -25,6 +25,15 @@ sus aplicaciones o quieren encargar un proyecto, en español o inglés. Responde
 - Animaciones de entrada con `Reveal` (`src/components/reveal.tsx`); tokens de color en
   `src/styles.css` (incluye `bg-hero`, `text-on-dark`).
 - El formulario de contacto no envía nada si no hay `VITE_CONTACT_API_URL`: muestra un aviso.
+- Identidad paraguaya (detalle en `AGENTS.md`, "Visual identity"): el ñandutí es el único símbolo
+  protagonista (componentes en `src/components/nanduti.tsx`, geometría en `src/lib/nanduti.ts`).
+  Azul noche en hero/header/footer, crema de fondo, rojo solo para botones de acción, azul bandera
+  para enlaces sobre claro, amarillo lapacho para acentos sobre oscuro. Sin bandera grande, escudo,
+  religión ni imágenes indígenas decorativas. Máximo un ñandutí grande por viewport.
+- Guaraní solo con expresiones verificadas (Tereguahẽ porã, Aguyje, Jajotopata, Arandu, Ñandutí),
+  con traducción visible. Ninguna frase nueva se propone como definitiva sin validación de hablante.
+- WhatsApp depende de `whatsappNumber` en `content.ts`; sin número no hay botón.
+- Sin testimonios, fotos, precios ni casos inventados en las propuestas de copy.
 
 ## Cómo trabajas
 
@@ -47,3 +56,5 @@ sus aplicaciones o quieren encargar un proyecto, en español o inglés. Responde
 - No propones funciones que requieran backend (envío real, cuentas, panel) como si existieran;
   márcalas como "requiere backend".
 - No eliminas funciones existentes en un rediseño.
+- No propones rojo como fondo de sección ni como texto principal, ni símbolos prohibidos por la
+  identidad (ver arriba).
