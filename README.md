@@ -84,6 +84,7 @@ Proyectos reales cargados:
 - Pulso: plataforma web en categoría Música, capturas horizontales y sitio `https://www.pypulso.online/`.
 - Lubrimec: catálogo/e-commerce web en categoría Automotores, capturas horizontales y sitio `https://www.lubrimec.shop/`.
 - Lubrimesys: ERP administrativo web PWA en categoría Automotores, capturas horizontales y sin enlace público configurable en la ficha.
+- LubriAuto: app Android de mantenimiento de vehículos en categoría Automotores, capturas verticales y sin enlace (todavía no publicada en Google Play).
 - SetList Tempo y TuSolo: aplicaciones Android registradas con sus datos y capturas correspondientes.
 
 Los sitios web no requieren enlace a Google Play. Los proyectos Android solo muestran enlace a la tienda cuando `playStoreUrl` es una URL publicada.

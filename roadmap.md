@@ -10,11 +10,12 @@ Estado al 17/12/2026. Cambios sin commit.
 - [x] Rediseño con identidad paraguaya: paleta con tokens, ñandutí como símbolo principal, header/hero/footer en azul noche (ver [`AGENTS.md`](AGENTS.md), "Visual identity").
 - [x] Sistema ñandutí reutilizable: `src/lib/nanduti.ts` y `src/components/nanduti.tsx`.
 - [x] CTA de WhatsApp condicionado a `whatsappNumber` (sin número, no se muestra).
-- [x] Catálogo con apps reales: SetList Tempo (Google Play, destacada), TuSolo (prueba cerrada, sin enlace), GESNOVA (sitio web), Pulso (sitio web), Lubrimec (sitio web) y Lubrimesys (ERP sin enlace público). Las 8 demos se mantienen.
+- [x] Catálogo con apps reales: SetList Tempo (Google Play, destacada), TuSolo (prueba cerrada, sin enlace), GESNOVA (sitio web), Pulso (sitio web), Lubrimec (sitio web), Lubrimesys (ERP sin enlace público) y LubriAuto (Android, sin enlace). Las 8 demos se mantienen.
 - [x] GESNOVA: sistema web en Empresas con 4 capturas horizontales, presentación y enlace confirmado a `https://www.gesnova.online/login`.
 - [x] Pulso: plataforma web de música con 4 capturas horizontales, presentación basada en el README del repositorio y enlace confirmado a `https://www.pypulso.online/`.
 - [x] Lubrimec: catálogo/e-commerce web en Automotores con 4 capturas horizontales, presentación basada en el README del repositorio y enlace confirmado a `https://www.lubrimec.shop/`.
 - [x] Lubrimesys: ERP administrativo web PWA en Automotores con 4 capturas horizontales y presentación basada en el README del repositorio; no tiene enlace público en la ficha.
+- [x] LubriAuto: app Android de mantenimiento de vehículos en Automotores con 4 capturas verticales y presentación basada en el README y el manual del repositorio; todavía no está en Google Play.
 - [x] Stack tecnológico ampliado con categorías Frontend, Mobile, Backend, Bases de datos, Cloud y DevOps, Herramientas e IA; tarjetas con iconos, hover moderno y modal de concepto/uso.
 - [x] Capturas de 4 por proyecto real en `public/proyectos/`, con marco de teléfono o de ventana, y diálogo "Ver capturas".
 - [x] Marco horizontal ajustado a capturas de escritorio típicas (~2.1:1) para conservar contenido útil.
@@ -31,6 +32,8 @@ Estado al 17/12/2026. Cambios sin commit.
 - [ ] Validar el guaraní con un hablante nativo antes de publicarlo. Hoy: Tereguahẽ porã, Aguyje, Jajotopata, Arandu, Ñandutí.
 - [ ] Las 8 aplicaciones demo se quedan por decisión del usuario; reemplazarlas solo si lo pide. No agregar testimonios, fotos, precios ni casos sin datos verificados.
 - [ ] Enlace de Google Play de TuSolo (`playStoreUrl`) cuando salga a producción.
+- [ ] Enlace de Google Play de LubriAuto (`playStoreUrl`) cuando se publique.
+- [ ] Revisar con el usuario si el nombre "María González" visible en la captura 1 de LubriAuto es un dato de ejemplo antes de publicar.
 - [ ] Captura de TuSolo que muestre la tablatura: las 4 actuales no la muestran.
 - [ ] Confirmar el hosting definitivo: GitHub Pages (configurado) o Hostinger (alternativa en `README.md`).
 

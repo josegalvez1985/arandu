@@ -43,7 +43,7 @@ Reglas:
 - El tricolor aparece solo en la franja fina de 3 px del header (`site-header.tsx`).
 - Sin bandera grande, escudo, símbolos religiosos, referencias a guerras ni imágenes indígenas decorativas.
 - El ñandutí es el único símbolo protagonista. Proporción objetivo: ~80% comercial, ~20% identidad.
-- El violeta/índigo de marca fue eliminado. Los tokens `--demo-*` (incluido `--demo-violet`) quedan solo para el tono de la cabecera de las tarjetas del catálogo (`AppTone`), sean demo o reales: TuSolo usa `violet`. Las capturas conservan sus colores; el sitio no los toma como tokens.
+- El violeta/índigo de marca fue eliminado. La cabecera de las tarjetas del catálogo es un degradado de `accent` a `accentEnd` (hex en cada ficha de `demoApps`, tomado del ícono y las pantallas de la app), sin tokens `--demo-*`. Las capturas conservan sus colores; el sitio no los toma como tokens.
 
 ### Sistema ñandutí
 

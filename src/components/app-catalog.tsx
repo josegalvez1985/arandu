@@ -53,10 +53,10 @@ function AppCard({ app, index }: { app: DemoApp; index: number }) {
     <Reveal delay={(index % 3) * 80} className="h-full">
       <article className="group flex h-full flex-col overflow-hidden rounded-[26px] border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-secondary/40 hover:shadow-xl hover:shadow-secondary/10">
         <div
-          className="relative h-[190px] overflow-hidden text-card-foreground"
-          style={{ backgroundColor: `color-mix(in srgb, ${app.accent} 24%, var(--card))` }}
+          className="relative h-[190px] overflow-hidden text-on-dark"
+          style={{ backgroundImage: `radial-gradient(120% 120% at 100% 100% in oklab, ${app.accentEnd}, ${app.accent} 75%)` }}
         >
-          <div className="absolute right-5 top-5 rounded-full border border-current/15 bg-card/45 px-3 py-1 text-[10px] font-semibold backdrop-blur-md">
+          <div className="absolute right-5 top-5 rounded-full border border-current/15 bg-black/35 px-3 py-1 text-[10px] font-semibold backdrop-blur-md">
             {category ? localize(category.label, language) : app.category}
           </div>
           <Nanduti
@@ -67,7 +67,7 @@ function AppCard({ app, index }: { app: DemoApp; index: number }) {
           />
           <div className="absolute inset-0 flex items-center justify-center">
             <NandutiMedallion size={96} petals={12}>
-              <span className="flex h-[68px] w-[68px] items-center justify-center rounded-full bg-card/60 shadow-lg backdrop-blur-lg">
+              <span className="flex h-[68px] w-[68px] items-center justify-center rounded-full bg-card shadow-lg">
                 {app.image ? (
                   <img
                     src={app.image}

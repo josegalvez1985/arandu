@@ -55,8 +55,8 @@ describe("ARANDU project screenshots", () => {
     expect(featured.every((app) => app.screenshots)).toBe(true);
   });
 
-  it("gives every application a hex accent color for its card background", () => {
-    expect(demoApps.every((app) => /^#[0-9a-f]{6}$/i.test(app.accent))).toBe(true);
+  it("gives every application a hex gradient (accent and accentEnd) for its card header", () => {
+    expect(demoApps.every((app) => /^#[0-9a-f]{6}$/i.test(app.accent) && /^#[0-9a-f]{6}$/i.test(app.accentEnd))).toBe(true);
   });
 
   it("provides es and en text for every showcase", () => {
