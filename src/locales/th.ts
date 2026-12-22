@@ -104,6 +104,8 @@ export const th: Copy = {
     ctaNote: "พร้อมใช้งานบน Android",
     newTab: "เปิดในแท็บใหม่",
     screenshotsLabel: "ภาพหน้าจอของ {name}",
+    zoomScreenshot: "ขยายภาพหน้าจอ: {alt}",
+    closeZoom: "ปิด",
   },
   solutions: {
     eyebrow: "โซลูชันด้านเทคโนโลยี",

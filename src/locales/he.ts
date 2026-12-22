@@ -105,6 +105,8 @@ export const he: Copy = {
     ctaNote: "זמין ל-Android",
     newTab: "נפתח בכרטיסייה חדשה",
     screenshotsLabel: "צילומי מסך של {name}",
+    zoomScreenshot: "הגדלת צילום המסך: {alt}",
+    closeZoom: "סגירה",
   },
   solutions: {
     eyebrow: "פתרונות טכנולוגיים",

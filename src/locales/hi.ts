@@ -104,6 +104,8 @@ export const hi: Copy = {
     ctaNote: "Android के लिए उपलब्ध",
     newTab: "नए टैब में खुलता है",
     screenshotsLabel: "{name} के स्क्रीनशॉट",
+    zoomScreenshot: "स्क्रीनशॉट बड़ा करें: {alt}",
+    closeZoom: "बंद करें",
   },
   solutions: {
     eyebrow: "तकनीकी समाधान",

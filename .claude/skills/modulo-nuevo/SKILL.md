@@ -27,11 +27,14 @@ Datos a pedir y reglas de contenido: `README.md` ("Agregar un proyecto al catál
 1. Capturas: 4 por proyecto, la 1 es la portada. `screenshotShape`: `portrait` para apps
    (teléfono), `landscape` para web o sistemas (ventana).
 2. Recortar cada captura quitando marcos o barras del sistema ajenas a la app. Portrait: 810:1520.
-   Landscape: 16:10.
-3. Redimensionar: portrait a 720×1351 y landscape a 1280×800. Exportar WebP con calidad ≈0,8
+   Landscape: 2,1:1 (`aspect-[210/100]` en `src/components/screenshot-frame.tsx`). Pixelar antes de
+   exportar los datos personales (nombres, cédulas, teléfonos, direcciones, correos), y los del
+   dueño del proyecto salvo que el usuario decida mostrarlos (`AGENTS.md`, "Contenido honesto").
+3. Redimensionar: portrait a 720×1351 y landscape a 1600×762. Exportar WebP con calidad ≈0,8
    (portrait pesa ~25–40 KB). Se hace con Edge o Chrome headless y canvas, como
-   `scripts/build-brand-assets.mjs`, sin dependencias nuevas. El script de la sesión fue temporal y
-   no está en el repo: rehacer el procedimiento, no buscar un script.
+   `scripts/build-brand-assets.mjs`, o con Pillow (Python) si está instalado, sin agregar
+   dependencias al proyecto. El script de la sesión fue temporal y no está en el repo: rehacer el
+   procedimiento, no buscar un script.
 4. Archivos: `public/proyectos/<id>/1.webp` a `4.webp` e ícono en `public/proyectos/<id>.png`. La
    carpeta debe llamarse igual que el `id` del registro (lo exige `arandu-rules.test.ts`).
 5. Registro en `demoApps` (`src/lib/content.ts`): `isDemo: false`; `screenshots` con 4 entradas

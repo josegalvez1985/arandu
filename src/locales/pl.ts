@@ -113,6 +113,8 @@ export const pl: Copy = {
     ctaNote: "Dostępna na Androida",
     newTab: "Otwiera się w nowej karcie",
     screenshotsLabel: "Zrzuty ekranu: {name}",
+    zoomScreenshot: "Powiększ zrzut ekranu: {alt}",
+    closeZoom: "Zamknij",
   },
   solutions: {
     eyebrow: "ROZWIĄZANIA TECHNOLOGICZNE",

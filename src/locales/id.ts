@@ -104,6 +104,8 @@ export const id: Copy = {
     ctaNote: "Tersedia untuk Android",
     newTab: "Terbuka di tab baru",
     screenshotsLabel: "Tangkapan layar {name}",
+    zoomScreenshot: "Perbesar tangkapan layar: {alt}",
+    closeZoom: "Tutup",
   },
   solutions: {
     eyebrow: "SOLUSI TEKNOLOGI",

@@ -105,6 +105,8 @@ export const it: Copy = {
     ctaNote: "Disponibile per Android",
     newTab: "Si apre in una nuova scheda",
     screenshotsLabel: "Screenshot di {name}",
+    zoomScreenshot: "Ingrandisci lo screenshot: {alt}",
+    closeZoom: "Chiudi",
   },
   solutions: {
     eyebrow: "SOLUZIONI TECNOLOGICHE",

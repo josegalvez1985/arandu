@@ -8,6 +8,7 @@ import {
   CarFront,
   CheckSquare2,
   ExternalLink,
+  GraduationCap,
   Images,
   Presentation,
   Music2,
@@ -39,6 +40,7 @@ const appIcons: Record<AppIcon, LucideIcon> = {
   finance: WalletCards,
   business: Building2,
   automotive: CarFront,
+  education: GraduationCap,
   productivity: CheckSquare2,
   other: Shapes,
 };
@@ -104,7 +106,7 @@ function AppCard({ app, index }: { app: DemoApp; index: number }) {
                 {t.visitStore}
                 <ExternalLink className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
               </a>
-            ) : app.websiteUrl ? null : app.screenshotShape !== "landscape" ? (
+            ) : app.websiteUrl || app.internal ? null : app.screenshotShape !== "landscape" ? (
               <button
                 type="button"
                 disabled

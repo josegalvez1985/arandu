@@ -109,6 +109,8 @@ export const ar: Copy = {
     ctaNote: "متوفر لنظام Android",
     newTab: "يُفتح في علامة تبويب جديدة",
     screenshotsLabel: "لقطات شاشة {name}",
+    zoomScreenshot: "تكبير لقطة الشاشة: {alt}",
+    closeZoom: "إغلاق",
   },
   solutions: {
     eyebrow: "حلول تقنية",

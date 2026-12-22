@@ -105,6 +105,8 @@ export const ja: Copy = {
     ctaNote: "Android版を提供中",
     newTab: "新しいタブで開きます",
     screenshotsLabel: "{name}のスクリーンショット",
+    zoomScreenshot: "スクリーンショットを拡大: {alt}",
+    closeZoom: "閉じる",
   },
   solutions: {
     eyebrow: "テクノロジーソリューション",

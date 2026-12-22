@@ -109,6 +109,8 @@ export const gn: Copy = {
     ctaNote: "Oĩ Android guarã",
     newTab: "Oñemoñepyrũ peteĩ pestaña pyahúpe",
     screenshotsLabel: "{name} captura kuéra",
+    zoomScreenshot: "Ampliar captura: {alt}",
+    closeZoom: "Cerrar",
   },
   solutions: {
     eyebrow: "ÑEMYATYRÕ TECNOLÓGICO",

@@ -73,8 +73,9 @@ Pedir al usuario antes de tocar el código:
 - Nombre; descripción corta en español e inglés; rubro (`category`); plataforma (por ejemplo "Android").
 - Tipo: app (capturas verticales, `portrait`) o web/sistema (capturas en ventana, `landscape`).
 - Enlace público de Google Play, solo si está publicada en producción. En prueba cerrada no va enlace.
+- Uso interno, sin publicación en tiendas: `internal: true` en la ficha. La tarjeta no muestra "Google Play · pendiente". Hoy solo lo usa Facilitadores.
 - 4 capturas (la primera es la portada) y el ícono.
-- Si las capturas muestran datos personales (correo, nombre): confirmar que el usuario quiere publicarlas.
+- Datos personales: los de terceros (nombres, cédulas, teléfonos, direcciones, correos) se pixelan siempre antes de exportar el WebP. Los del dueño (correo, nombre) solo se publican si el usuario lo decide.
 
 Las reglas de contenido están en [`AGENTS.md`](AGENTS.md) ("Contenido honesto"). El procedimiento (recorte, WebP, rutas, registro en `content.ts` y validación) está en la skill [`modulo-nuevo`](.claude/skills/modulo-nuevo/SKILL.md), punto 1b.
 
@@ -83,6 +84,11 @@ Proyectos reales cargados:
 - GESNOVA: sistema web en categoría Empresas, capturas horizontales y sitio `https://www.gesnova.online/login`.
 - Pulso: plataforma web en categoría Música, capturas horizontales y sitio `https://www.pypulso.online/`.
 - Lubrimec: catálogo/e-commerce web en categoría Automotores, capturas horizontales y sitio `https://www.lubrimec.shop/`.
+- CarTech 360: sistema web de venta de repuestos (multiempresa, PWA) en categoría Automotores, capturas horizontales (1600×762) y sin enlace público por decisión del dueño del proyecto (`websiteUrl` y `playStoreUrl` en `null`).
+- Juventud con Valores: sistema de gestión de un programa educativo (web y Android) en categoría Educación, capturas horizontales (1600×762), ícono y sin enlace público por pedido del dueño (`websiteUrl` y `playStoreUrl` en `null`).
+- Josias Muebles: PWA de gestión de créditos para una mueblería de Paraguay en categoría Empresas, capturas horizontales (1600×762), ícono del repo y sin enlace público por pedido del dueño (`websiteUrl` y `playStoreUrl` en `null`).
+- Facilitadores: app móvil (Expo / React Native) de los facilitadores del programa Juventud con Valores, en categoría Educación, capturas verticales (720×1351), ícono y sin enlace público por pedido del dueño (`websiteUrl` y `playStoreUrl` en `null`). Repo aparte `facilitador-hub`: APK para Android y PWA para iPhone; no está publicada en tiendas.
+- CTELL: sistema administrativo web (PWA) del mismo código que CarTech 360 (repo `ctell-admin-hub`), presentado por su uso en CTELL, empresa del área educativa: profesores, instituciones, asistencias y marcaciones, reportes de actividades con evidencias, justificaciones de ausencia, manuales por grado y asistente IA. En categoría Educación, capturas horizontales (1600×762), ícono y sin enlace público por pedido del dueño (`websiteUrl` y `playStoreUrl` en `null`). Captura 2 con foto, nombre, cédula, usuario y teléfono de profesores pixelados.
 - Lubrimesys: ERP administrativo web PWA en categoría Automotores, capturas horizontales y sin enlace público configurable en la ficha.
 - LubriAuto: app Android de mantenimiento de vehículos en categoría Automotores, capturas verticales y sin enlace (todavía no publicada en Google Play).
 - SetList Tempo y TuSolo: aplicaciones Android registradas con sus datos y capturas correspondientes.

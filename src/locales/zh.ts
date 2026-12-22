@@ -101,6 +101,8 @@ export const zh: Copy = {
     ctaNote: "适用于 Android",
     newTab: "在新标签页中打开",
     screenshotsLabel: "{name} 截图",
+    zoomScreenshot: "放大截图：{alt}",
+    closeZoom: "关闭",
   },
   solutions: {
     eyebrow: "技术解决方案",

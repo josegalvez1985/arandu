@@ -104,6 +104,8 @@ export const vi: Copy = {
     ctaNote: "Có trên Android",
     newTab: "Mở trong thẻ mới",
     screenshotsLabel: "Ảnh chụp màn hình {name}",
+    zoomScreenshot: "Phóng to ảnh chụp màn hình: {alt}",
+    closeZoom: "Đóng",
   },
   solutions: {
     eyebrow: "GIẢI PHÁP CÔNG NGHỆ",

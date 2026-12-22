@@ -111,6 +111,8 @@ export const fr: Copy = {
     ctaNote: "Disponible sur Android",
     newTab: "S'ouvre dans un nouvel onglet",
     screenshotsLabel: "Captures de {name}",
+    zoomScreenshot: "Agrandir la capture : {alt}",
+    closeZoom: "Fermer",
   },
   solutions: {
     eyebrow: "SOLUTIONS TECHNOLOGIQUES",

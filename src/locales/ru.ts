@@ -112,6 +112,8 @@ export const ru: Copy = {
     ctaNote: "Доступно для Android",
     newTab: "Откроется в новой вкладке",
     screenshotsLabel: "Скриншоты {name}",
+    zoomScreenshot: "Увеличить скриншот: {alt}",
+    closeZoom: "Закрыть",
   },
   solutions: {
     eyebrow: "ТЕХНОЛОГИЧЕСКИЕ РЕШЕНИЯ",

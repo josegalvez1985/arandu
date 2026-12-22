@@ -107,6 +107,8 @@ export const nl: Copy = {
     ctaNote: "Beschikbaar voor Android",
     newTab: "Opent in een nieuw tabblad",
     screenshotsLabel: "Screenshots van {name}",
+    zoomScreenshot: "Screenshot vergroten: {alt}",
+    closeZoom: "Sluiten",
   },
   solutions: {
     eyebrow: "TECHNOLOGISCHE OPLOSSINGEN",

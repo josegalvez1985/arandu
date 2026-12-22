@@ -108,6 +108,10 @@ export const es = {
     ctaNote: "Disponible para Android",
     newTab: "Se abre en una pestaña nueva",
     screenshotsLabel: "Capturas de {name}",
+
+    zoomScreenshot: "Ampliar captura: {alt}",
+
+    closeZoom: "Cerrar",
   },
   solutions: {
     eyebrow: "SOLUCIONES TECNOLÓGICAS",

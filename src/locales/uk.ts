@@ -112,6 +112,8 @@ export const uk: Copy = {
     ctaNote: "Доступно для Android",
     newTab: "Відкриється в новій вкладці",
     screenshotsLabel: "Знімки екрана {name}",
+    zoomScreenshot: "Збільшити знімок екрана: {alt}",
+    closeZoom: "Закрити",
   },
   solutions: {
     eyebrow: "ТЕХНОЛОГІЧНІ РІШЕННЯ",

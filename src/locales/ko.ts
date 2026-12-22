@@ -104,6 +104,8 @@ export const ko: Copy = {
     ctaNote: "Android용으로 제공",
     newTab: "새 탭에서 열립니다",
     screenshotsLabel: "{name} 스크린샷",
+    zoomScreenshot: "스크린샷 확대: {alt}",
+    closeZoom: "닫기",
   },
   solutions: {
     eyebrow: "기술 솔루션",

@@ -105,6 +105,8 @@ export const tr: Copy = {
     ctaNote: "Android için mevcut",
     newTab: "Yeni sekmede açılır",
     screenshotsLabel: "{name} ekran görüntüleri",
+    zoomScreenshot: "Ekran görüntüsünü büyüt: {alt}",
+    closeZoom: "Kapat",
   },
   solutions: {
     eyebrow: "TEKNOLOJİ ÇÖZÜMLERİ",

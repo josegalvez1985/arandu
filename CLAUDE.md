@@ -22,7 +22,7 @@
 Sitio corporativo multilingüe de ARANDU: TanStack Start + React 19 + Tailwind 4 + shadcn/Radix, Vite, Vitest. Una sola página: `src/routes/index.tsx` → `src/components/home-page.tsx`. La interfaz está en 21 idiomas.
 
 - **Copy y datos:** los textos de interfaz viven en `src/locales/` y los registros de aplicaciones (reales y demo) en `src/lib/content.ts`, para que nuevas aplicaciones o categorías no requieran cambios de layout. No escribir texto visible directamente en los componentes. La interfaz en español usa voseo.
-- **Proyectos reales:** GESNOVA (Empresas), Pulso (Música) y Lubrimec (Automotores) usan fichas reales con capturas horizontales, presentación localizada y enlaces públicos confirmados por el usuario.
+- **Proyectos reales:** GESNOVA (Empresas), Pulso (Música), Lubrimec (Automotores), CarTech 360 (Automotores), CTELL (Educación), Juventud con Valores (Educación), Josias Muebles (Empresas) y Facilitadores (Educación) usan fichas reales con capturas horizontales (Facilitadores, verticales), presentación localizada y enlaces públicos confirmados por el usuario. CarTech 360, CTELL, Juventud con Valores, Josias Muebles y Facilitadores no publican enlace por pedido explícito.
 - **Stack:** las categorías/herramientas viven en `src/lib/content.ts`, los iconos en `src/lib/stack-icons.ts` y los detalles conceptuales en `src/lib/stack-tool-details.ts`. Las tarjetas abren un modal y respetan movimiento reducido.
 - **Contacto:** el formulario envía a `VITE_CONTACT_API_URL` (opcional) hasta que exista la API REST NestJS de ARANDU. Nunca simular un envío exitoso si no hay endpoint configurado.
 - **Backend y base de datos:** todavía no existen. No crear migraciones, esquemas, ORM ni endpoints sin definirlo antes con el usuario.
