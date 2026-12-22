@@ -20,10 +20,10 @@ posible, reproducirlo (`npm run dev`, `npm run test`, `npx tsc --noEmit`).
 | El formulario muestra un aviso y no envía | Esperado: no hay `VITE_CONTACT_API_URL` configurada. No simular éxito | `src/components/contact-form.tsx` (estado `ready`) |
 | El envío da error siempre | Endpoint caído, respuesta no `ok`, o CORS | Pestaña Network; el endpoint debe aceptar `POST` con `Content-Type: application/json` desde el origen del sitio |
 | En consola: "blocked by CORS policy" | El backend del contacto no permite el origen | Configuración del endpoint (fuera de este repo) |
-| Un texto sale vacío o `undefined` en un idioma | Falta la clave en `copy.es` o `copy.en` | `src/lib/content.ts` |
+| Un texto sale vacío o `undefined` en un idioma | Falta la clave en el idioma afectado | `src/locales/` (un archivo por idioma; `es.ts` es el tipo `Copy`) |
 | El catálogo no muestra una app | `category` distinta de las de `categories`, o filtro activo | `demoApps`, `filterDemoApps`, `?categoria=` |
-| `?categoria=x` muestra todas | Esperado: valor no soportado → "Todas" (`normalizeCategory`) | `src/lib/content.ts`, `src/routes/index.tsx` |
-| Ícono o color de una app falla | `icon`/`tone` sin entrada en los mapas | `appIcons` / `toneStyles` en `src/components/app-catalog.tsx` |
+| `?categoria=x` muestra todas | Esperado: valor no soportado → "Todas" (`normalizeCategory`) | `src/lib/content.ts`, `src/routes/{-$lang}.tsx` |
+| Ícono de una app falla | `icon` sin entrada en el mapa | `appIcons` en `src/components/app-catalog.tsx` |
 | Error de hidratación (SSR ≠ cliente) | Lectura de `window`, `document` o `localStorage` durante el render | Moverla a `useEffect` (como `language-provider.tsx`) |
 | Página de error genérica en SSR | Excepción en el render del servidor | `src/server.ts`, `src/lib/error-page.ts`, logs del terminal |
 | Ruta nueva da 404 en dev | `routeTree.gen.ts` no regenerado o `createFileRoute("/x")` no coincide con el archivo | `npm run dev`; `src/routes/README.md` |

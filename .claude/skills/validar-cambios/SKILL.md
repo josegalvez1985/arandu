@@ -26,15 +26,17 @@ archivos con CRLF. Si aparece, no es el bug: comparar contra los archivos no toc
 
 ## Tests
 
-- Actuales: `src/test/arandu-rules.test.ts` (filtro del catálogo, `normalizeCategory`, validación
-  del contacto con mensajes de `copy`) y `src/test/app-routing.test.tsx` (la ruta `/` existe).
+- Actuales (5 archivos en `src/test/`): `arandu-rules.test.ts` (filtro del catálogo,
+  `normalizeCategory`, validación del contacto con mensajes de `copy`), `app-routing.test.tsx`
+  (la ruta de la home), `i18n.test.ts`, `screenshot-zoom.test.tsx` y `stack.test.ts`.
   Setup en `src/test/setup.ts`.
 - Si el cambio tiene lógica pura (filtros, esquema, datos de `content.ts`), agregar un test en
   `src/test/` o junto al archivo.
 - `fetch` se mockea con `vi.stubGlobal("fetch", ...)`. Componentes con Testing Library
   consultando por rol y nombre accesible.
-- Estado conocido (17/12/2026): `npm run test` falla en las 2 suites con `TypeError: Cannot read
-  properties of undefined (reading 'config')`, anterior al rediseño. Y `npm run lint` da errores
+- Estado conocido: `npm run test` falla en todas las suites con `TypeError: Cannot read properties
+  of undefined (reading 'config')` si el proceso arranca con la ruta en unidad minúscula (`c:\`); desde
+  `C:\` pasan los 89 tests (dato del dueño, 22/12/2026). Y `npm run lint` da errores
   Prettier `Delete ␍` por CRLF. Pendientes en `roadmap.md`. Reportar el resultado real, no darlo por
   corregido.
 

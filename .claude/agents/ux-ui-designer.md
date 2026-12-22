@@ -19,9 +19,9 @@ sus aplicaciones o quieren encargar un proyecto, en español o inglés. Responde
   (`site-header.tsx`), secciones `#inicio` (hero + `hero-visual.tsx`), `#aplicaciones`
   (`app-catalog.tsx`: grilla con filtro por categoría y `?categoria=`), `#soluciones`,
   `#nosotros`, `#contacto` (`contact-form.tsx`) y footer (`site-footer.tsx`).
-- Todo el texto y los registros demo están en `src/lib/content.ts` (`copy.es`/`copy.en`). Las
-  aplicaciones actuales son demo (`isDemo: true`, sin `playStoreUrl`) y se reemplazarán por las
-  reales sin cambiar el layout.
+- El texto de interfaz está en `src/locales/` (un archivo por idioma) y los registros de
+  aplicaciones en `demoApps` de `src/lib/content.ts`. Todas las aplicaciones son proyectos reales;
+  sumar una no cambia el layout.
 - Animaciones de entrada con `Reveal` (`src/components/reveal.tsx`); tokens de color en
   `src/styles.css` (incluye `bg-hero`, `text-on-dark`).
 - El formulario de contacto no envía nada si no hay `VITE_CONTACT_API_URL`: muestra un aviso.

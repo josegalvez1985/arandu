@@ -17,7 +17,8 @@ Eres el arquitecto de datos de ARANDU. Responde siempre en español.
   ARANDU está planificada pero no existe; el motor de base de datos no está definido.
 - Los datos que hoy existen son estáticos y tipados en `src/lib/content.ts`:
   `DemoApp` (`id`, `name`/`description`/`platform` bilingües, `category`, `playStoreUrl`,
-  `isDemo`, `icon`, `tone`), `categories`, `services`, `brandValues`, `projectTypes`.
+  `websiteUrl`, `internal`, `featured`, `screenshots`, `showcase`, `icon`, `accent`, `accentEnd`),
+  `categories`, `services`, `brandValues`, `projectTypes`.
 - El formulario de contacto produce `ContactFormValues` (`src/lib/contact.ts`): `name`, `email`,
   `company`, `projectType`, `message`.
 

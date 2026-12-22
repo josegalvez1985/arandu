@@ -19,10 +19,10 @@
 
 ## Proyecto
 
-Sitio corporativo multilingüe de ARANDU: TanStack Start + React 19 + Tailwind 4 + shadcn/Radix, Vite, Vitest. Una sola página: `src/routes/index.tsx` → `src/components/home-page.tsx`. La interfaz está en 21 idiomas.
+Sitio corporativo multilingüe de ARANDU: TanStack Start + React 19 + Tailwind 4 + shadcn/Radix, Vite, Vitest. Una sola página: la ruta `src/routes/{-$lang}.tsx` (idioma opcional) → `src/components/home-page.tsx`. La interfaz está en 21 idiomas.
 
-- **Copy y datos:** los textos de interfaz viven en `src/locales/` y los registros de aplicaciones (reales y demo) en `src/lib/content.ts`, para que nuevas aplicaciones o categorías no requieran cambios de layout. No escribir texto visible directamente en los componentes. La interfaz en español usa voseo.
-- **Proyectos reales:** GESNOVA (Empresas), Pulso (Música), Lubrimec (Automotores), CarTech 360 (Automotores), CTELL (Educación), Juventud con Valores (Educación), Josias Muebles (Empresas) y Facilitadores (Educación) usan fichas reales con capturas horizontales (Facilitadores, verticales), presentación localizada y enlaces públicos confirmados por el usuario. CarTech 360, CTELL, Juventud con Valores, Josias Muebles y Facilitadores no publican enlace por pedido explícito.
+- **Copy y datos:** los textos de interfaz viven en `src/locales/` y los registros de aplicaciones (`demoApps`) en `src/lib/content.ts`, para que nuevas aplicaciones o categorías no requieran cambios de layout. No escribir texto visible directamente en los componentes. La interfaz en español usa voseo.
+- **Proyectos reales** (todos en `demoApps`): SetList Tempo, TuSolo, Mi Sueldo, LubriAuto y Fluye (Android, capturas verticales); GESNOVA, Pulso y Lubrimec (web, capturas horizontales); Lubrimesys, CarTech 360, CTELL, Juventud con Valores y Josias Muebles (web, horizontales); Facilitadores y Ctell Profes (app móvil, verticales, `internal`). Con enlace: SetList Tempo (Google Play), GESNOVA, Pulso y Lubrimec (sitios confirmados por el usuario). CarTech 360, CTELL, Juventud con Valores, Josias Muebles, Facilitadores y Ctell Profes no publican enlace por pedido explícito. Detalle en [`README.md`](README.md) ("Proyectos reales cargados").
 - **Stack:** las categorías/herramientas viven en `src/lib/content.ts`, los iconos en `src/lib/stack-icons.ts` y los detalles conceptuales en `src/lib/stack-tool-details.ts`. Las tarjetas abren un modal y respetan movimiento reducido.
 - **Contacto:** el formulario envía a `VITE_CONTACT_API_URL` (opcional) hasta que exista la API REST NestJS de ARANDU. Nunca simular un envío exitoso si no hay endpoint configurado.
 - **Backend y base de datos:** todavía no existen. No crear migraciones, esquemas, ORM ni endpoints sin definirlo antes con el usuario.
@@ -44,3 +44,5 @@ Gestor: npm (`package-lock.json`; bun no está instalado en esta máquina, aunqu
 | Build | `npm run build` |
 | Servidor local / vista del build | `npm run dev` / `npm run preview` |
 | Formatear | `npm run format` |
+
+En Windows, `npm run test` debe correr con la ruta en unidad mayúscula (`C:\...`); con `c:\` falla todo con `reading 'config'`. Estado en `roadmap.md`.

@@ -1,6 +1,6 @@
 # ARANDU
 
-Sitio corporativo multilingüe de ARANDU: aplicaciones, productos digitales y software a medida desarrollados en Paraguay. Es una sola página con inicio, vitrina de aplicaciones, catálogo, soluciones, nosotros y contacto. La interfaz está disponible en 21 idiomas.
+Sitio corporativo multilingüe de ARANDU: aplicaciones, productos digitales y software a medida desarrollados en Paraguay. Es una sola página con inicio, vitrina de aplicaciones, catálogo, soluciones, stack tecnológico, nosotros y contacto. La interfaz está disponible en 21 idiomas.
 
 ## Desarrollo
 
@@ -23,6 +23,8 @@ npm run dev
 | Type-check | `npx tsc --noEmit` |
 
 El gestor es npm (`package-lock.json`). `bun.lock` y `bunfig.toml` se conservan, pero bun no se usa.
+
+Tests: 5 archivos en `src/test/` (89 tests según el dueño, 22/12/2026). En Windows, `npm run test` debe correr con la ruta en unidad mayúscula (`C:\...`): con `c:\` falla todo con `reading 'config'`. Estado en [`roadmap.md`](roadmap.md).
 
 Estado de validación y pendientes: [`roadmap.md`](roadmap.md).
 
@@ -56,14 +58,14 @@ No es el despliegue actual. Destino: **Node.js Web App** de Hostinger (hPanel), 
 
 ## Dónde editar
 
-- **Textos, aplicaciones (reales y demo), categorías, servicios y número de WhatsApp:** `src/lib/content.ts`. Los textos de interfaz están en `src/locales/`; los datos pueden estar localizados en `src/lib/content.ts`.
+- **Textos, aplicaciones, categorías, servicios y número de WhatsApp:** `src/lib/content.ts`. Los textos de interfaz están en `src/locales/`; los datos pueden estar localizados en `src/lib/content.ts`.
 - **Vitrina `#destacada`, presentación y capturas:** `src/components/featured-app.tsx` y `src/components/screenshot-frame.tsx`. Imágenes en `public/proyectos/`. Para agregar un proyecto, ver la sección siguiente.
 - **Secciones y layout:** `src/components/home-page.tsx` y los componentes de `src/components/`.
 - **Stack tecnológico:** `src/components/stack-section.tsx`, `src/lib/content.ts` (categorías y herramientas), `src/lib/stack-icons.ts` (iconos) y `src/lib/stack-tool-details.ts` (concepto y uso). Las tarjetas abren un modal y el usuario puede filtrar por categoría, incluyendo IA.
 - **Colores, tokens y animaciones:** `src/styles.css`.
 - **Ñandutí (SVG decorativos):** `src/lib/nanduti.ts` y `src/components/nanduti.tsx`.
 - **Dominio de producción:** `https://www.arandupy.shop` (constante `siteUrl` en `src/lib/content.ts`; usada en canonical y `og:url`; también en `public/robots.txt`, `public/sitemap.xml` y `public/CNAME`).
-- **SEO e imagen al compartir:** textos en `seo` (`src/lib/content.ts`); metadatos y JSON-LD en `src/routes/index.tsx`, íconos y manifest en `src/routes/__root.tsx`. La imagen (`public/og-image.png`, 1200×630) y los íconos (`favicon.ico`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192/512.png`, `icon-maskable-512.png`) se regeneran con `node scripts/build-brand-assets.mjs` (usa Edge o Chrome instalado, sin dependencias; fuentes SVG en `design/`). Tras publicar, validar con Facebook Sharing Debugger y Rich Results Test.
+- **SEO e imagen al compartir:** textos en `seo` (`src/lib/content.ts`); metadatos, hreflang, canonical y JSON-LD en `buildHead()` de `src/lib/seo.ts`, usados por la ruta de la home (`src/routes/{-$lang}.tsx`); íconos y manifest en `src/routes/__root.tsx`. La imagen (`public/og-image.png`, 1200×630) y los íconos (`favicon.ico`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192/512.png`, `icon-maskable-512.png`) se regeneran con `node scripts/build-brand-assets.mjs` (usa Edge o Chrome instalado, sin dependencias; fuentes SVG en `design/`). Tras publicar, validar con Facebook Sharing Debugger y Rich Results Test.
 - **Rutas:** `src/routes/` ([convención](src/routes/README.md)).
 
 ## Agregar un proyecto al catálogo
@@ -73,7 +75,7 @@ Pedir al usuario antes de tocar el código:
 - Nombre; descripción corta en español e inglés; rubro (`category`); plataforma (por ejemplo "Android").
 - Tipo: app (capturas verticales, `portrait`) o web/sistema (capturas en ventana, `landscape`).
 - Enlace público de Google Play, solo si está publicada en producción. En prueba cerrada no va enlace.
-- Uso interno, sin publicación en tiendas: `internal: true` en la ficha. La tarjeta no muestra "Google Play · pendiente". Hoy solo lo usa Facilitadores.
+- Uso interno, sin publicación en tiendas: `internal: true` en la ficha. La tarjeta no muestra "Google Play · pendiente". Hoy lo usan Facilitadores y Ctell Profes.
 - 4 capturas (la primera es la portada) y el ícono.
 - Datos personales: los de terceros (nombres, cédulas, teléfonos, direcciones, correos) se pixelan siempre antes de exportar el WebP. Los del dueño (correo, nombre) solo se publican si el usuario lo decide.
 
@@ -89,9 +91,12 @@ Proyectos reales cargados:
 - Josias Muebles: PWA de gestión de créditos para una mueblería de Paraguay en categoría Empresas, capturas horizontales (1600×762), ícono del repo y sin enlace público por pedido del dueño (`websiteUrl` y `playStoreUrl` en `null`).
 - Facilitadores: app móvil (Expo / React Native) de los facilitadores del programa Juventud con Valores, en categoría Educación, capturas verticales (720×1351), ícono y sin enlace público por pedido del dueño (`websiteUrl` y `playStoreUrl` en `null`). Repo aparte `facilitador-hub`: APK para Android y PWA para iPhone; no está publicada en tiendas.
 - CTELL: sistema administrativo web (PWA) del mismo código que CarTech 360 (repo `ctell-admin-hub`), presentado por su uso en CTELL, empresa del área educativa: profesores, instituciones, asistencias y marcaciones, reportes de actividades con evidencias, justificaciones de ausencia, manuales por grado y asistente IA. En categoría Educación, capturas horizontales (1600×762), ícono y sin enlace público por pedido del dueño (`websiteUrl` y `playStoreUrl` en `null`). Captura 2 con foto, nombre, cédula, usuario y teléfono de profesores pixelados.
+- Ctell Profes: app móvil (Expo / React Native) de los profesores de CTELL, en categoría Educación, capturas verticales (720×1351), ícono (logo CTELL) y uso interno sin publicación pública (`internal: true`; `websiteUrl` y `playStoreUrl` en `null`). Repo aparte `ctell-prof-track`, para Android e iOS. Las capturas usan datos ficticios generados por `assets/generar-capturas.mjs`, por eso no se pixelaron; las de 1080×2160 llevan margen lateral en vez de recorte.
 - Lubrimesys: ERP administrativo web PWA en categoría Automotores, capturas horizontales y sin enlace público configurable en la ficha.
 - LubriAuto: app Android de mantenimiento de vehículos en categoría Automotores, capturas verticales y sin enlace (todavía no publicada en Google Play).
-- SetList Tempo y TuSolo: aplicaciones Android registradas con sus datos y capturas correspondientes.
+- SetList Tempo (Música, Android, capturas verticales, enlace a Google Play, `featured`) y TuSolo (Música, Android, capturas verticales, prueba cerrada sin enlace).
+- Mi Sueldo: app Android de finanzas personales (ingresos y gastos del mes) en categoría Finanzas, capturas verticales y sin enlace en la ficha (`playStoreUrl` y `websiteUrl` en `null`).
+- Fluye: agenda personal Android (tareas por día con calendario, avisos y notas; datos en el teléfono) en categoría Productividad, capturas verticales y sin enlace en la ficha (`playStoreUrl` y `websiteUrl` en `null`).
 
 Los sitios web no requieren enlace a Google Play. Los proyectos Android solo muestran enlace a la tienda cuando `playStoreUrl` es una URL publicada.
 

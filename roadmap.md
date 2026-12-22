@@ -10,7 +10,10 @@ Estado al 22/12/2026. Cambios sin commit.
 - [x] Rediseño con identidad paraguaya: paleta con tokens, ñandutí como símbolo principal, header/hero/footer en azul noche (ver [`AGENTS.md`](AGENTS.md), "Visual identity").
 - [x] Sistema ñandutí reutilizable: `src/lib/nanduti.ts` y `src/components/nanduti.tsx`.
 - [x] CTA de WhatsApp condicionado a `whatsappNumber` (sin número, no se muestra).
-- [x] Catálogo con apps reales: SetList Tempo (Google Play, destacada), TuSolo (prueba cerrada, sin enlace), GESNOVA (sitio web), Pulso (sitio web), Lubrimec (sitio web), Lubrimesys (ERP sin enlace público) y LubriAuto (Android, sin enlace). Las 8 demos se mantienen.
+- [x] Catálogo con apps reales: SetList Tempo (Google Play, destacada), TuSolo (prueba cerrada, sin enlace), GESNOVA (sitio web), Pulso (sitio web), Lubrimec (sitio web), Lubrimesys (ERP sin enlace público) y LubriAuto (Android, sin enlace).
+- [x] Eliminadas las 8 aplicaciones demo y el campo `isDemo` (commit `6ba1495`).
+- [x] Fichas reales Mi Sueldo (Finanzas) y Fluye (Productividad): Android, capturas verticales, `showcase` y sin enlace en la ficha.
+- [x] Número de WhatsApp cargado en `whatsappNumber` (`src/lib/content.ts`); test en `src/test/arandu-rules.test.ts`.
 - [x] GESNOVA: sistema web en Empresas con 4 capturas horizontales, presentación y enlace confirmado a `https://www.gesnova.online/login`.
 - [x] Pulso: plataforma web de música con 4 capturas horizontales, presentación basada en el README del repositorio y enlace confirmado a `https://www.pypulso.online/`.
 - [x] Lubrimec: catálogo/e-commerce web en Automotores con 4 capturas horizontales, presentación basada en el README del repositorio y enlace confirmado a `https://www.lubrimec.shop/`.
@@ -22,6 +25,7 @@ Estado al 22/12/2026. Cambios sin commit.
 - [x] Josias Muebles: PWA de gestión de créditos en Empresas con 4 capturas horizontales (1600×762), ícono del repo y presentación en 21 idiomas; sin enlace público por pedido del dueño. Aplicado a la captura 3: nombres y cédulas de clientes pixelados (ver regla de datos personales arriba). El guaraní de la ficha está en español, cubierto por el pendiente de guaraní de abajo.
 - [x] Facilitadores: app móvil del programa Juventud con Valores en Educación, con 4 capturas verticales (720×1351) e ícono; sin enlace público ni publicación en tiendas, por pedido del dueño. Aplicado a las capturas 1 a 3: nombre de usuario, cumpleañero y profesor pixelados (ver regla de datos personales arriba).
 - [x] CTELL: sistema administrativo web (PWA) de seguimiento docente en Educación, con 4 capturas horizontales (1600×762), ícono y presentación en 21 idiomas; sin enlace público por pedido del dueño. Aplicado a la captura 2: foto, nombre, cédula, usuario y teléfono de profesores pixelados (ver regla de datos personales arriba). El guaraní de la ficha está en español, cubierto por el pendiente de guaraní de abajo.
+- [x] Ctell Profes: app móvil de los profesores de CTELL en Educación, con 4 capturas verticales (720×1351) con datos ficticios, ícono y uso interno (`internal: true`); no abierta al público. Las capturas de 1080×2160 se ajustaron con margen lateral en vez de recorte.
 - [x] Stack tecnológico ampliado con categorías Frontend, Mobile, Backend, Bases de datos, Cloud y DevOps, Herramientas e IA; tarjetas con iconos, hover moderno y modal de concepto/uso.
 - [x] Capturas de 4 por proyecto real en `public/proyectos/`, con marco de teléfono o de ventana, y diálogo "Ver capturas".
 - [x] Marco horizontal ajustado a capturas de escritorio típicas (~2.1:1) para conservar contenido útil.
@@ -35,9 +39,8 @@ Estado al 22/12/2026. Cambios sin commit.
 
 ## Pendiente de producto
 
-- [ ] Cargar el número real de WhatsApp en `whatsappNumber` (`src/lib/content.ts`).
 - [ ] Validar el guaraní con un hablante nativo antes de publicarlo. Hoy: Tereguahẽ porã, Aguyje, Jajotopata, Arandu, Ñandutí.
-- [ ] Las 8 aplicaciones demo se quedan por decisión del usuario; reemplazarlas solo si lo pide. No agregar testimonios, fotos, precios ni casos sin datos verificados.
+- [ ] No agregar testimonios, fotos, precios ni casos sin datos verificados.
 - [ ] Enlace de Google Play de TuSolo (`playStoreUrl`) cuando salga a producción.
 - [ ] Enlace de Google Play de LubriAuto (`playStoreUrl`) cuando se publique.
 - [ ] Revisar con el usuario si el nombre "María González" visible en la captura 1 de LubriAuto es un dato de ejemplo antes de publicar.
@@ -52,11 +55,18 @@ Estado al 22/12/2026. Cambios sin commit.
 
 - [ ] Prueba manual en 360/768/1920 px, idiomas principales, teclado y `prefers-reduced-motion`.
 - [ ] Vitrina: hover, foco y pestaña oculta pausan; swipe; `prefers-reduced-motion` sin autoplay; Esc cierra los diálogos de capturas y presentación.
-- [ ] `npm run test` (suites de `src/test/`) pasa al correrlo solo, pero falla de forma intermitente con `TypeError: Cannot read properties of undefined (reading 'config')`, sobre todo encadenado tras tsc/eslint. Posible incompatibilidad de `@vitejs/plugin-react` 5.2 con vite 8 / vitest 4.
+- [ ] `npm run test` (suites de `src/test/`) falla en todas las suites con `TypeError: Cannot read properties of undefined (reading 'config')` cuando el proceso arranca con la ruta del proyecto escrita con la unidad en minúscula (`c:\...`). Desde `C:\Users\joseg\Desktop\scripts\arandu` pasan los 89 tests (dato del dueño, 22/12/2026). Pendiente: corregirlo en la configuración o correr siempre desde `C:\`.
 - [ ] `npm run lint` reporta miles de errores de Prettier "Delete ␍" por finales de línea CRLF (`core.autocrlf=true` en esta máquina).
 - [ ] Primera ejecución de `pages.yml` y activación de Pages en el repo: sin verificar.
 - [ ] Vitrina en navegador: el abanico de capturas superpuestas; el click en las de atrás puede abrir otra captura.
 - [ ] Capturas ampliadas: al cerrar, comprobar que el foco vuelva al botón de la captura.
+
+## Pendiente técnico
+
+- [ ] `.wrangler/deploy/config.json` está versionado (aparece en `.git/index`), pero `.gitignore` no lo excluye. Decidir si se ignora y se quita del índice.
+- [ ] `src/lib/stack-tool-details.ts` solo tiene `es` y `en`: los otros 19 idiomas ven inglés.
+- [ ] Comentario viejo en `src/lib/languages.ts` (línea 18, "falta el diccionario"): los 21 idiomas ya tienen diccionario.
+- [ ] `package.json` sigue con `"name": "tanstack_start_ts"`.
 
 ## Fuera del alcance actual
 

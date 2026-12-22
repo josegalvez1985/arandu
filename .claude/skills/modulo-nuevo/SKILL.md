@@ -11,10 +11,10 @@ redactan), y si debe aparecer en el menú.
 ## 1. Aplicación o categoría del catálogo (solo datos)
 
 - Aplicación: agregar un registro a `demoApps` en `src/lib/content.ts` con `id` único,
-  `name`/`description`/`platform` en `es` y `en`, `category` existente, `icon`, `tone`.
-  Real → `isDemo: false` y `playStoreUrl` solo si está publicada (ver `AGENTS.md`, "Contenido
-  honesto"); con capturas, seguir el punto 1b. El tono (`AppTone`) usa los tokens `--demo-*`; no
-  crear tonos de marca fuera de la paleta.
+  `name`/`description`/`platform` en `es` y `en`, `category` existente, `icon`, `accent`, `accentEnd`.
+  `playStoreUrl` solo si está publicada (ver `AGENTS.md`, "Contenido
+  honesto"); con capturas, seguir el punto 1b. Los colores van en hex (`accent`, `accentEnd`) tomados
+  del ícono; no hay tokens por app.
 - Categoría: entrada en `categories` (`id` + `label` es/en). Si necesita ícono propio, agregar el
   valor a `AppIcon` y a `appIcons` en `src/components/app-catalog.tsx`.
 - No hace falta tocar el layout: la grilla y los filtros consumen la lista.
@@ -26,7 +26,7 @@ Datos a pedir y reglas de contenido: `README.md` ("Agregar un proyecto al catál
 
 1. Capturas: 4 por proyecto, la 1 es la portada. `screenshotShape`: `portrait` para apps
    (teléfono), `landscape` para web o sistemas (ventana).
-2. Recortar cada captura quitando marcos o barras del sistema ajenas a la app. Portrait: 810:1520.
+2. Recortar cada captura quitando marcos o barras del sistema ajenas a la app. Portrait: 810:1520. Si la captura es más alta que esa proporción (p. ej. 1080×2160 en portrait), agregar margen lateral del color de fondo en vez de recortar las barras superior o inferior de la app.
    Landscape: 2,1:1 (`aspect-[210/100]` en `src/components/screenshot-frame.tsx`). Pixelar antes de
    exportar los datos personales (nombres, cédulas, teléfonos, direcciones, correos), y los del
    dueño del proyecto salvo que el usuario decida mostrarlos (`AGENTS.md`, "Contenido honesto").
@@ -37,7 +37,7 @@ Datos a pedir y reglas de contenido: `README.md` ("Agregar un proyecto al catál
    procedimiento, no buscar un script.
 4. Archivos: `public/proyectos/<id>/1.webp` a `4.webp` e ícono en `public/proyectos/<id>.png`. La
    carpeta debe llamarse igual que el `id` del registro (lo exige `arandu-rules.test.ts`).
-5. Registro en `demoApps` (`src/lib/content.ts`): `isDemo: false`; `screenshots` con 4 entradas
+5. Registro en `demoApps` (`src/lib/content.ts`): `screenshots` con 4 entradas
    (`src` `/proyectos/<id>/N.webp` y `alt` es/en que describa la pantalla); `screenshotShape`;
    `showcase` (`title`, `description` y `points` con `title` y `text`, es/en, voseo; los registros
    actuales tienen 3 puntos); `image`; `featured` solo si debe ir primera en la vitrina (máximo una);
@@ -48,7 +48,7 @@ Datos a pedir y reglas de contenido: `README.md` ("Agregar un proyecto al catál
 
 ## 2. Sección nueva en la home
 
-- Texto en `copy.es` y `copy.en`; datos repetibles como arreglo en `content.ts` (como `services`).
+- Texto en `src/locales/` (los 21 idiomas); datos repetibles como arreglo en `content.ts` (como `services`).
 - Componente en `src/components/` si es grande; `<section id="...">` en `home-page.tsx`.
 - Si va al menú: clave en `copy.*.nav` y link en `site-header.tsx` y `site-footer.tsx`.
 - Seguir la skill `frontend` (tokens, mobile-first, accesibilidad, `Reveal`).

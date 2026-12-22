@@ -1,6 +1,6 @@
 ---
 name: base-de-datos
-description: Estado y reglas de datos de ARANDU — hoy no hay base de datos y los datos son estáticos y tipados en src/lib/content.ts (aplicaciones demo, categorías, servicios) y src/lib/contact.ts (consultas de contacto). Usar antes de proponer persistir algo, crear un esquema o una migración, o al revisar que un modelo propuesto para la futura API NestJS coincida con los tipos del front.
+description: Estado y reglas de datos de ARANDU — hoy no hay base de datos y los datos son estáticos y tipados en src/lib/content.ts (aplicaciones, categorías, servicios) y src/lib/contact.ts (consultas de contacto). Usar antes de proponer persistir algo, crear un esquema o una migración, o al revisar que un modelo propuesto para la futura API NestJS coincida con los tipos del front.
 ---
 
 # Base de datos
@@ -24,7 +24,7 @@ description: Estado y reglas de datos de ARANDU — hoy no hay base de datos y l
    usuario lo decida explícitamente (qué se persiste, dónde vive el backend, qué motor).
 2. El modelo parte de los tipos del front: textos bilingües (`LocalizedText` → columnas o tabla
    de traducciones `es`/`en`), `category` y `projectType` con los mismos valores que el front
-   (`CHECK` o catálogo), `playStoreUrl` opcional, `isDemo` para distinguir registros de ejemplo.
+   (`CHECK` o catálogo), `playStoreUrl` opcional, `internal` para las apps de uso interno.
 3. Lo que se calcula (por ejemplo, el filtro por categoría) no se guarda como columna.
 4. Nunca ejecutar nada contra una base real; no poner cadenas de conexión ni credenciales en el
    repo ni en variables `VITE_*`.
