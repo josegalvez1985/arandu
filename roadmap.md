@@ -22,6 +22,7 @@ Estado al 23/12/2026.
 - [x] Categoría Educación en `categories` (21 idiomas, ícono `GraduationCap`) y ficha real Juventud con Valores: sistema de gestión de un programa educativo, 4 capturas horizontales (1600×762), ícono del repo y presentación en 21 idiomas; sin enlace público por pedido del dueño. Test de `filterDemoApps("education")` en `src/test/arandu-rules.test.ts`. El guaraní de la categoría está en español, cubierto por el pendiente de guaraní de abajo.
 - [x] Regla de datos personales en capturas: se pixelan antes de exportar el WebP (ver [`AGENTS.md`](AGENTS.md), "Contenido honesto"). Aplicado a Juventud con Valores: datos de facilitadores (captura 3) y correo del usuario (capturas 2, 3 y 4).
 - [x] LubriAuto: app Android de mantenimiento de vehículos en Automotores con 4 capturas verticales y presentación basada en el README y el manual del repositorio; todavía no está en Google Play.
+- [x] Turno Wash: app Android de gestión de lavaderos en Empresas con 4 capturas verticales (720×1351), ícono y presentación en 21 idiomas; todavía no está en Google Play. Aplicado a la captura 4: correo tapado. El guaraní de la ficha está en español, cubierto por el pendiente de guaraní de abajo.
 - [x] Josias Muebles: PWA de gestión de créditos en Empresas con 4 capturas horizontales (1600×762), ícono del repo y presentación en 21 idiomas; sin enlace público por pedido del dueño. Aplicado a la captura 3: nombres y cédulas de clientes pixelados (ver regla de datos personales arriba). El guaraní de la ficha está en español, cubierto por el pendiente de guaraní de abajo.
 - [x] Facilitadores: app móvil del programa Juventud con Valores en Educación, con 4 capturas verticales (720×1351) e ícono; sin enlace público ni publicación en tiendas, por pedido del dueño. Aplicado a las capturas 1 a 3: nombre de usuario, cumpleañero y profesor pixelados (ver regla de datos personales arriba).
 - [x] CTELL: sistema administrativo web (PWA) de seguimiento docente en Educación, con 4 capturas horizontales (1600×762), ícono y presentación en 21 idiomas; sin enlace público por pedido del dueño. Aplicado a la captura 2: foto, nombre, cédula, usuario y teléfono de profesores pixelados (ver regla de datos personales arriba). El guaraní de la ficha está en español, cubierto por el pendiente de guaraní de abajo.
@@ -48,6 +49,7 @@ Estado al 23/12/2026.
 - [ ] No agregar testimonios, fotos, precios ni casos sin datos verificados.
 - [ ] Enlace de Google Play de TuSolo (`playStoreUrl`) cuando salga a producción.
 - [ ] Enlace de Google Play de LubriAuto (`playStoreUrl`) cuando se publique.
+- [ ] Enlace de Google Play de Turno Wash (`playStoreUrl`) cuando se publique.
 - [ ] Revisar con el usuario si el nombre "María González" visible en la captura 1 de LubriAuto es un dato de ejemplo antes de publicar.
 - [ ] Captura de TuSolo que muestre la tablatura: las 4 actuales no la muestran.
 - [ ] Confirmar el hosting definitivo: GitHub Pages (configurado) o Hostinger (alternativa en `README.md`).
