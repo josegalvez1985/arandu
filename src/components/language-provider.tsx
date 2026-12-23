@@ -2,7 +2,12 @@ import { useNavigate, useParams } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, type ReactNode } from "react";
 
 import { LanguageContext } from "@/hooks/use-language";
-import { detectLanguage, readStoredLanguage, storeLanguage } from "@/lib/language-detect";
+import {
+  detectLanguage,
+  isCrawler,
+  readStoredLanguage,
+  storeLanguage,
+} from "@/lib/language-detect";
 import { languageCatalog } from "@/lib/languages";
 import { defaultLanguage, isLanguage, type Language } from "@/locales";
 
@@ -32,8 +37,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   // Primera visita a "/" sin idioma elegido a mano: usar el idioma del navegador (si no hay coincidencia, en).
   // Nunca redirige si la URL ya trae idioma. Sitio estático: no hay servidor que geolocalice.
+  // Tampoco a rastreadores: navegan en en-US e indexarían "/" como inglés.
   useEffect(() => {
     if (lang !== undefined || readStoredLanguage() !== null) return;
+    if (isCrawler(window.navigator.userAgent)) return;
     const detected = detectLanguage(window.navigator.languages ?? [window.navigator.language]);
     if (detected !== defaultLanguage) void goTo(detected, true);
     // Solo al cargar: los cambios de idioma posteriores pasan por setLanguage.

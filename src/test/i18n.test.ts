@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { demoApps, services, brandValues, categories, projectTypes } from "@/lib/content";
 import { plural, t, type LocalizedText } from "@/lib/i18n";
-import { detectLanguage } from "@/lib/language-detect";
+import { detectLanguage, isCrawler } from "@/lib/language-detect";
 import { languageCatalog } from "@/lib/languages";
 import { copy, dictionaries, isLanguage, languagePath, languages, type Language } from "@/locales";
 
@@ -110,6 +110,38 @@ describe("detectLanguage()", () => {
     [[], "en"],
   ] as const)("%j -> %s", (preferred, expected) => {
     expect(detectLanguage(preferred)).toBe(expected);
+  });
+});
+
+describe("isCrawler()", () => {
+  it.each([
+    [
+      "Googlebot móvil",
+      "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+      true,
+    ],
+    [
+      "Googlebot escritorio",
+      "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Googlebot/2.1; +http://www.google.com/bot.html) Chrome/130.0.0.0 Safari/537.36",
+      true,
+    ],
+    [
+      "Chrome Android",
+      "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36",
+      false,
+    ],
+    [
+      "Safari iOS",
+      "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1",
+      false,
+    ],
+    [
+      "teléfono Cubot",
+      "Mozilla/5.0 (Linux; Android 11; CUBOT NOTE 20) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.45 Mobile Safari/537.36",
+      false,
+    ],
+  ])("%s", (_name, userAgent, expected) => {
+    expect(isCrawler(userAgent)).toBe(expected);
   });
 });
 
