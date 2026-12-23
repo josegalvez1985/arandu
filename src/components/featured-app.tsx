@@ -97,11 +97,17 @@ export function AppShowcase({
         </div>
       ) : (
         <div className="mx-auto grid w-full max-w-[720px] gap-3 sm:gap-4">
-          {showImages && shots[0] && <ScreenshotFrame shot={shots[0]} alt={alt(0)} shape="landscape" eager {...(onZoomChange ? { onZoomChange } : {})} />}
+          {showImages && shots[0] ? (
+            <ScreenshotFrame shot={shots[0]} alt={alt(0)} shape="landscape" eager {...(onZoomChange ? { onZoomChange } : {})} />
+          ) : (
+            // Reserva el alto antes de montar las imágenes para que la sección no salte.
+            <div className="aspect-[210/100]" />
+          )}
           <div className="grid grid-cols-3 gap-3 sm:gap-4">
             {[1, 2, 3].map((index) => {
               const shot = shots[index];
-              return showImages && shot ? (
+              if (!shot) return null;
+              return showImages ? (
                 <ScreenshotFrame
                   key={index}
                   shot={shot}
@@ -109,7 +115,9 @@ export function AppShowcase({
                   shape="landscape"
                   {...(onZoomChange ? { onZoomChange } : {})}
                 />
-              ) : null;
+              ) : (
+                <div key={index} className="aspect-[210/100]" />
+              );
             })}
           </div>
         </div>
@@ -164,7 +172,8 @@ export function AppShowcase({
                   <Check className="mt-1 h-4 w-4 shrink-0 text-spark" aria-hidden="true" />
                   <span className="text-on-dark-muted">
                     <strong className="font-semibold text-on-dark">{localize(point.title, language)}</strong>{" "}
-                    {localize(point.text, language)}
+                    {/* En el carrusel móvil queda solo el título: menos alto y menos diferencia entre apps. */}
+                    <span className={modal ? undefined : "max-md:sr-only"}>{localize(point.text, language)}</span>
                   </span>
                 </li>
               ))}
@@ -214,14 +223,15 @@ export function FeaturedApp() {
   const [seen, setSeen] = useState(false);
   const [inView, setInView] = useState(false);
   const [reduced, setReduced] = useState(false);
+  const [mobile, setMobile] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [zoomed, setZoomed] = useState(false);
 
-  // Sin autoplay con prefers-reduced-motion: se navega a mano.
-  const autoplay = multiple && !reduced;
+  // Sin autoplay en móvil (el alto cambia con cada app) ni con prefers-reduced-motion.
+  const autoplay = multiple && !reduced && !mobile;
   const playing = autoplay && !userPaused && !hovered && !focused && !hidden && !zoomed && inView;
 
   useEffect(() => {
@@ -236,6 +246,15 @@ export function FeaturedApp() {
       query.removeEventListener("change", onChange);
       document.removeEventListener("visibilitychange", onVisibility);
     };
+  }, []);
+
+  // Debajo de md. Se lee en un efecto para que el SSR y la hidratación coincidan.
+  useEffect(() => {
+    const query = window.matchMedia("(width < 48rem)");
+    setMobile(query.matches);
+    const onChange = () => setMobile(query.matches);
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
   }, []);
 
   useEffect(() => {
@@ -295,6 +314,118 @@ export function FeaturedApp() {
   const format = (template: string, values: Record<string, string | number>) =>
     template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ""));
 
+  const viewport = (
+    <div
+      key="slides"
+      className="touch-pan-y"
+      aria-live={autoplay && !userPaused ? "off" : "polite"}
+      onPointerDown={multiple ? onPointerDown : undefined}
+      onPointerUp={multiple ? onPointerUp : undefined}
+    >
+      <div className="relative grid">
+        {slides.map((app, slideIndex) => {
+          const active = slideIndex === index;
+          const name = localize(app.name, language);
+          return (
+            <div
+              key={app.id}
+              role={multiple ? "group" : undefined}
+              aria-roledescription={multiple ? t.slideRole : undefined}
+              aria-label={
+                multiple ? format(t.slideLabel, { current: slideIndex + 1, total, name }) : undefined
+              }
+              aria-hidden={active ? undefined : true}
+              inert={!active}
+              className={cn(
+                "col-start-1 row-start-1 transition-[opacity,visibility] duration-500",
+                active ? "visible opacity-100" : "invisible opacity-0 max-md:absolute max-md:inset-x-0 max-md:top-0",
+              )}
+            >
+              <AppShowcase
+                app={app}
+                headingAs="h3"
+                eyebrow={t.eyebrow}
+                open={multiple ? active && seen : undefined}
+                showImages={visited.has(slideIndex)}
+                onZoomChange={setZoomed}
+                className={cn(
+                  "px-5 pt-12 max-md:pt-6 sm:px-12 sm:pt-16 lg:px-16 lg:pt-20",
+                  multiple ? "pb-6 sm:pb-8" : "pb-12 sm:pb-16 lg:pb-20",
+                )}
+              />
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+
+  const controls = multiple && (
+    <div
+      key="controls"
+      role="group"
+      aria-label={t.controlsLabel}
+      onKeyDown={onControlsKeyDown}
+      className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 px-5 pb-8 max-md:pb-0 max-md:pt-6 sm:px-12 lg:px-16"
+    >
+      {autoplay && (
+        <button
+          type="button"
+          onClick={() => setUserPaused((current) => !current)}
+          aria-label={userPaused ? t.play : t.pause}
+          className={cn(controlButton, "max-md:hidden")}
+        >
+          {userPaused ? (
+            <Play className="h-4 w-4" aria-hidden="true" />
+          ) : (
+            <Pause className="h-4 w-4" aria-hidden="true" />
+          )}
+        </button>
+      )}
+      <button type="button" onClick={() => goTo(index - 1)} aria-label={t.previous} className={controlButton}>
+        <ChevronLeft className="h-5 w-5 rtl:-scale-x-100" aria-hidden="true" />
+      </button>
+      <div className="hidden items-center md:flex">
+        {slides.map((app, slideIndex) => {
+          const active = slideIndex === index;
+          return (
+            <button
+              key={app.id}
+              type="button"
+              onClick={() => goTo(slideIndex)}
+              aria-label={format(t.goTo, { name: localize(app.name, language) })}
+              aria-current={active ? "true" : undefined}
+              className="flex h-8 items-center rounded-full px-1.5"
+            >
+              <span
+                className={cn(
+                  "relative block h-2 overflow-hidden rounded-full transition-all duration-300",
+                  active ? "w-12 bg-on-dark/25" : "w-2.5 bg-on-dark/30",
+                  active && !autoplay && "bg-spark",
+                )}
+              >
+                {active && autoplay && (
+                  <span
+                    key={index}
+                    className="featured-progress absolute inset-0 rounded-full bg-spark"
+                    style={{ animationDuration: `${AUTOPLAY_MS}ms`, animationPlayState: playing ? "running" : "paused" }}
+                    onAnimationEnd={() => goTo(index + 1)}
+                  />
+                )}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      <button type="button" onClick={() => goTo(index + 1)} aria-label={t.next} className={controlButton}>
+        <ChevronRight className="h-5 w-5 rtl:-scale-x-100" aria-hidden="true" />
+      </button>
+      <span dir="ltr" className="min-w-12 text-center text-xs font-semibold tabular-nums text-on-dark-muted">
+        {format(t.counter, { current: index + 1, total })}
+      </span>
+    </div>
+  );
+
   return (
     <section
       ref={sectionRef}
@@ -314,113 +445,7 @@ export function FeaturedApp() {
       </h2>
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
         <div className="on-dark-scope overflow-hidden rounded-[32px] bg-hero text-on-dark">
-          <div
-            className="touch-pan-y"
-            aria-live={autoplay && !userPaused ? "off" : "polite"}
-            onPointerDown={multiple ? onPointerDown : undefined}
-            onPointerUp={multiple ? onPointerUp : undefined}
-          >
-            <div className="grid">
-              {slides.map((app, slideIndex) => {
-                const active = slideIndex === index;
-                const name = localize(app.name, language);
-                return (
-                  <div
-                    key={app.id}
-                    role={multiple ? "group" : undefined}
-                    aria-roledescription={multiple ? t.slideRole : undefined}
-                    aria-label={
-                      multiple ? format(t.slideLabel, { current: slideIndex + 1, total, name }) : undefined
-                    }
-                    aria-hidden={active ? undefined : true}
-                    inert={!active}
-                    className={cn(
-                      "col-start-1 row-start-1 transition-[opacity,visibility] duration-500",
-                      active ? "visible opacity-100" : "invisible opacity-0",
-                    )}
-                  >
-                    <AppShowcase
-                      app={app}
-                      headingAs="h3"
-                      eyebrow={t.eyebrow}
-                      open={multiple ? active && seen : undefined}
-                      showImages={visited.has(slideIndex)}
-                      onZoomChange={setZoomed}
-                      className={cn(
-                        "px-5 pt-12 sm:px-12 sm:pt-16 lg:px-16 lg:pt-20",
-                        multiple ? "pb-6 sm:pb-8" : "pb-12 sm:pb-16 lg:pb-20",
-                      )}
-                    />
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {multiple && (
-            <div
-              role="group"
-              aria-label={t.controlsLabel}
-              onKeyDown={onControlsKeyDown}
-              className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 px-5 pb-8 sm:px-12 lg:px-16"
-            >
-              {autoplay && (
-                <button
-                  type="button"
-                  onClick={() => setUserPaused((current) => !current)}
-                  aria-label={userPaused ? t.play : t.pause}
-                  className={controlButton}
-                >
-                  {userPaused ? (
-                    <Play className="h-4 w-4" aria-hidden="true" />
-                  ) : (
-                    <Pause className="h-4 w-4" aria-hidden="true" />
-                  )}
-                </button>
-              )}
-              <button type="button" onClick={() => goTo(index - 1)} aria-label={t.previous} className={controlButton}>
-                <ChevronLeft className="h-5 w-5 rtl:-scale-x-100" aria-hidden="true" />
-              </button>
-              <div className="flex items-center">
-                {slides.map((app, slideIndex) => {
-                  const active = slideIndex === index;
-                  return (
-                    <button
-                      key={app.id}
-                      type="button"
-                      onClick={() => goTo(slideIndex)}
-                      aria-label={format(t.goTo, { name: localize(app.name, language) })}
-                      aria-current={active ? "true" : undefined}
-                      className="flex h-8 items-center rounded-full px-1.5"
-                    >
-                      <span
-                        className={cn(
-                          "relative block h-2 overflow-hidden rounded-full transition-all duration-300",
-                          active ? "w-12 bg-on-dark/25" : "w-2.5 bg-on-dark/30",
-                          active && !autoplay && "bg-spark",
-                        )}
-                      >
-                        {active && autoplay && (
-                          <span
-                            key={index}
-                            className="featured-progress absolute inset-0 rounded-full bg-spark"
-                            style={{ animationDuration: `${AUTOPLAY_MS}ms`, animationPlayState: playing ? "running" : "paused" }}
-                            onAnimationEnd={() => goTo(index + 1)}
-                          />
-                        )}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-              <button type="button" onClick={() => goTo(index + 1)} aria-label={t.next} className={controlButton}>
-                <ChevronRight className="h-5 w-5 rtl:-scale-x-100" aria-hidden="true" />
-              </button>
-              <span dir="ltr" className="min-w-12 text-center text-xs font-semibold tabular-nums text-on-dark-muted">
-                {format(t.counter, { current: index + 1, total })}
-              </span>
-            </div>
-          )}
+          {mobile ? [controls, viewport] : [viewport, controls]}
         </div>
       </div>
     </section>
