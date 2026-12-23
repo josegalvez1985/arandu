@@ -56,10 +56,12 @@ export function ContactForm() {
 
   return (
     <div className="rounded-[28px] border border-border bg-card p-6 shadow-xl shadow-foreground/5 sm:p-8 lg:p-10">
-      <div className="mb-8 flex items-start gap-3 rounded-2xl bg-muted p-4">
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-secondary" aria-hidden="true" />
-        <p className="text-xs leading-5 text-muted-foreground">{CONTACT_ENDPOINT ? t.formNoteConnected : t.formNote}</p>
-      </div>
+      {CONTACT_ENDPOINT && (
+        <div className="mb-8 flex items-start gap-3 rounded-2xl bg-muted p-4">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-secondary" aria-hidden="true" />
+          <p className="text-xs leading-5 text-muted-foreground">{t.formNoteConnected}</p>
+        </div>
+      )}
 
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
         {/* Trampa anti-spam: las personas no la ven ni la alcanzan. */}

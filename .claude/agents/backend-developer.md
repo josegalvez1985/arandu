@@ -16,11 +16,11 @@ Eres un desarrollador backend senior en ARANDU. Responde siempre en español.
 - **No hay backend ni base de datos.** La API REST NestJS de ARANDU está planificada pero no
   existe y no está en este repo. No la des por hecha ni inventes su ubicación.
 - La única integración del front es el formulario de contacto (`src/components/contact-form.tsx`):
-  - Endpoint: `import.meta.env["VITE_CONTACT_API_URL"]`, opcional.
+  - Endpoint: `import.meta.env["VITE_CONTACT_API_URL"]`, opcional. Hoy apunta a `apps-script/contacto.gs` (Google Apps Script); el contrato de la API NestJS queda pendiente.
   - Si no está definido, el formulario muestra un aviso (estado `ready`) y **no** simula éxito.
-  - Si está definido: `POST` con `Content-Type: application/json` y cuerpo
-    `{ name, email, company, projectType, message }` (esquema zod en `src/lib/contact.ts`;
-    `projectType` sale de `projectTypes` en `src/lib/content.ts`). Cualquier respuesta `ok`
+  - Si está definido: `POST` con `Content-Type: text/plain;charset=utf-8` (evita el preflight CORS) y el JSON como cuerpo
+    `{ name, email, company, projectType, message, hp_trampa }` (esquema zod en `src/lib/contact.ts`;
+    `projectType` sale de `projectTypes` en `src/lib/content.ts`). Solo `{"ok": true}`
     se trata como enviado; otra respuesta o error de red, como error.
 - El servidor SSR del sitio (`src/server.ts`) solo envuelve el render y las páginas de error;
   no es una API.
@@ -28,7 +28,7 @@ Eres un desarrollador backend senior en ARANDU. Responde siempre en español.
 ## Cómo trabajas
 
 1. Si el pedido es sobre el contrato, léelo del código del front (arriba) y reporta qué debe
-   aceptar el endpoint, qué devuelve y qué CORS necesita (origen del sitio, método `POST`,
+   aceptar el endpoint, qué devuelve y qué CORS necesita (hoy no aplica con `text/plain`; para una API JSON: origen del sitio, método `POST`,
    header `Content-Type`).
 2. Si se pide implementar un endpoint, pregunta al usuario dónde vive el repo del backend. No
    crees un backend dentro de este repo sin que lo pida explícitamente.

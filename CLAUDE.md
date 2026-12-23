@@ -25,9 +25,9 @@ Sitio corporativo multilingüe de ARANDU: TanStack Start + React 19 + Tailwind 4
 - **Proyectos reales** (todos en `demoApps`): SetList Tempo, TuSolo, Mi Sueldo, LubriAuto y Fluye (Android, capturas verticales); GESNOVA, Pulso y Lubrimec (web, capturas horizontales); Lubrimesys, CarTech 360, CTELL, Juventud con Valores y Josias Muebles (web, horizontales); Facilitadores y Ctell Profes (app móvil, verticales, `internal`). Con enlace: SetList Tempo (Google Play), GESNOVA, Pulso y Lubrimec (sitios confirmados por el usuario). CarTech 360, CTELL, Juventud con Valores, Josias Muebles, Facilitadores y Ctell Profes no publican enlace por pedido explícito. Detalle en [`README.md`](README.md) ("Proyectos reales cargados").
 - **Stack:** las categorías/herramientas viven en `src/lib/content.ts`, los iconos en `src/lib/stack-icons.ts` y los detalles conceptuales en `src/lib/stack-tool-details.ts`. Las tarjetas abren un modal y respetan movimiento reducido.
 - **Contacto:** el formulario envía a `VITE_CONTACT_API_URL` (opcional): hoy, la aplicación web de Google Apps Script de `apps-script/contacto.gs` (manda la consulta por correo), hasta que exista la API REST NestJS de ARANDU. Nunca simular un envío exitoso si no hay endpoint configurado.
-- **Backend y base de datos:** todavía no existen. No crear migraciones, esquemas, ORM ni endpoints sin definirlo antes con el usuario.
+- **Backend y base de datos:** no hay backend propio ni API NestJS todavía. Firestore solo guarda el contador de visitas (`src/lib/visits.ts`, `firestore.rules`). No crear migraciones, esquemas, ORM ni endpoints sin definirlo antes con el usuario.
 - **Archivos generados:** no editar `src/routeTree.gen.ts` ni ningún archivo cuya cabecera diga que es autogenerado.
-- **Secretos:** nunca en el repo. Las variables `VITE_*` van al bundle y son públicas. No leer `.env` ni `.env.*`.
+- **Secretos:** nunca en el repo. Las variables `VITE_*` (`VITE_CONTACT_API_URL`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_API_KEY`) van al bundle y son públicas. No leer `.env` ni `.env.*`.
 - **Identidad visual:** paleta paraguaya con tokens en `src/styles.css`; detalle y reglas en `AGENTS.md` ("Visual identity"). Rojo solo en botones de acción, nunca como superficie ni texto dominante. Sin bandera grande, escudo, religión, guerras ni imágenes indígenas decorativas. El ñandutí (`src/lib/nanduti.ts`, `src/components/nanduti.tsx`) es el único símbolo protagonista, con máximo uno grande por viewport y nada detrás del formulario.
 - **Guaraní:** solo las expresiones verificadas, con `lang="gn"` y traducción visible. Frases nuevas: validar con un hablante nativo antes de publicar.
 - **Contenido:** no inventar testimonios, fotos, precios ni casos.
@@ -42,6 +42,7 @@ Gestor: npm (`package-lock.json`; bun no está instalado en esta máquina, aunqu
 | Lint (ESLint + Prettier) | `npm run lint` |
 | Type-check (no hay script) | `npx tsc --noEmit` |
 | Build | `npm run build` |
+| Build de Pages (lo que corre el workflow) | `npm run build:pages` |
 | Servidor local / vista del build | `npm run dev` / `npm run preview` |
 | Formatear | `npm run format` |
 

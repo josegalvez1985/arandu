@@ -156,7 +156,6 @@ export const ar: Copy = {
     pointTwo: "حل مخصّص",
     pointTwoText: "تقنية مصمَّمة وفق سياق كل مشروع وأهدافه.",
     frontendBadge: "الواجهة الأمامية جاهزة للربط بـ API",
-    formNote: "سيُفعَّل الإرسال عند ربط REST API. لا يتم حاليًا إرسال أي بيانات أو تخزينها.",
     formNoteConnected: "نستخدم بياناتك للرد على استفسارك فقط.",
     name: "الاسم",
     namePlaceholder: "اسمك",

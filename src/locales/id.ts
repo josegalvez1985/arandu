@@ -153,7 +153,6 @@ export const id: Copy = {
     pointTwo: "Solusi yang disesuaikan",
     pointTwoText: "Teknologi yang dirancang sesuai konteks dan tujuan setiap proyek.",
     frontendBadge: "FRONTEND SIAP UNTUK API",
-    formNote: "Pengiriman akan aktif setelah REST API terhubung. Saat ini tidak ada data yang dikirim atau disimpan.",
     formNoteConnected: "Kami menggunakan data Anda hanya untuk menjawab pertanyaan Anda.",
     name: "Nama",
     namePlaceholder: "Nama Anda",

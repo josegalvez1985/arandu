@@ -73,7 +73,7 @@ describe("envío del formulario de contacto", () => {
     await submit("");
 
     expect(await screen.findByText(t.readyTitle)).toBeInTheDocument();
-    expect(screen.getByText(t.formNote)).toBeInTheDocument();
+    expect(screen.queryByText(t.formNoteConnected)).not.toBeInTheDocument();
     expect(screen.getByText(t.frontendBadge)).toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalled();
   });

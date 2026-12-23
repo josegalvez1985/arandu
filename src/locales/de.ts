@@ -162,8 +162,6 @@ export const de: Copy = {
     pointTwoText:
       "Technologie, die auf den Kontext und die Ziele jedes Projekts zugeschnitten ist.",
     frontendBadge: "FRONTEND BEREIT FÜR API",
-    formNote:
-      "Der Versand wird aktiviert, sobald die REST-API angebunden ist. Derzeit werden keine Daten gesendet oder gespeichert.",
     formNoteConnected: "Wir verwenden Ihre Daten nur, um Ihre Anfrage zu beantworten.",
     name: "Name",
     namePlaceholder: "Ihr Name",

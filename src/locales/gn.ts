@@ -158,8 +158,6 @@ export const gn: Copy = {
     pointTwo: "Peteĩ ñemyatyrõ nde rembiapo rehe",
     pointTwoText: "Tecnología ojejapóva peteĩteĩ proyecto contexto ha objetivo rehe.",
     frontendBadge: "FRONTEND OĨ API GUARÃ",
-    formNote:
-      "Pe ñemondo ojemyandýta API REST ojoajúrõ. Ko'ágã ndojeguerahái ni ojeñongatu marandu.",
     formNoteConnected: "Usamos tus datos solo para responder tu consulta.",
     name: "Téra",
     namePlaceholder: "Nde téra",

@@ -162,8 +162,6 @@ export const ru: Copy = {
     pointTwo: "Решение под вас",
     pointTwoText: "Технологии, подобранные под контекст и цели каждого проекта.",
     frontendBadge: "FRONTEND ГОТОВ К API",
-    formNote:
-      "Отправка заработает после подключения REST API. Сейчас данные не отправляются и не сохраняются.",
     formNoteConnected: "Мы используем ваши данные только для ответа на ваш запрос.",
     name: "Имя",
     namePlaceholder: "Ваше имя",

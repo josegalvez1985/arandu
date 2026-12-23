@@ -154,7 +154,6 @@ export const tr: Copy = {
     pointTwo: "Size özel bir çözüm",
     pointTwoText: "Her projenin bağlamına ve hedeflerine göre tasarlanan teknoloji.",
     frontendBadge: "FRONTEND API'YE HAZIR",
-    formNote: "Gönderim, REST API bağlandığında etkinleşecek. Şu anda hiçbir veri gönderilmiyor veya saklanmıyor.",
     formNoteConnected: "Bilgilerinizi yalnızca talebinizi yanıtlamak için kullanırız.",
     name: "Ad",
     namePlaceholder: "Adınız",

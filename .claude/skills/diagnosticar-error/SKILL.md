@@ -1,6 +1,6 @@
 ---
 name: diagnosticar-error
-description: Diagnóstico sistemático de un error en el sitio de ARANDU — ubicar si es el render/SSR o la hidratación de TanStack Start, la ruta, el copy bilingüe de src/lib/content.ts, el catálogo y su filtro ?categoria=, el formulario de contacto y VITE_CONTACT_API_URL (CORS, endpoint ausente), el tipado estricto, ESLint/Prettier o el build — antes de corregir. Usar cuando el usuario diga "no funciona", "da error", "no carga", "no se ve", o pegue un error de consola, de tsc, de los tests o del build.
+description: Diagnóstico sistemático de un error en el sitio de ARANDU — ubicar si es el render/SSR o la hidratación de TanStack Start, la ruta, el copy de src/locales/ y los datos de src/lib/content.ts, el catálogo y su filtro ?categoria=, el formulario de contacto y VITE_CONTACT_API_URL (endpoint de Apps Script ausente o con error), el tipado estricto, ESLint/Prettier o el build — antes de corregir. Usar cuando el usuario diga "no funciona", "da error", "no carga", "no se ve", o pegue un error de consola, de tsc, de los tests o del build.
 ---
 
 # Diagnosticar un error
@@ -18,8 +18,9 @@ posible, reproducirlo (`npm run dev`, `npm run test`, `npx tsc --noEmit`).
 | Síntoma | Causa probable | Dónde mirar |
 | --- | --- | --- |
 | El formulario muestra un aviso y no envía | Esperado: no hay `VITE_CONTACT_API_URL` configurada. No simular éxito | `src/components/contact-form.tsx` (estado `ready`) |
-| El envío da error siempre | Endpoint caído, respuesta no `ok`, o CORS | Pestaña Network; el endpoint debe aceptar `POST` con `Content-Type: application/json` desde el origen del sitio |
-| En consola: "blocked by CORS policy" | El backend del contacto no permite el origen | Configuración del endpoint (fuera de este repo) |
+| El envío da error siempre | Respuesta distinta de `{"ok": true}` (Apps Script responde 200 también ante fallos), endpoint caído o `DESTINATARIO` sin configurar | Pestaña Network; `apps-script/contacto.gs` y README, "Contacto" |
+| Aviso "Google no verificó esta app" al autorizar | Esperado en un script propio | README, "Contacto" (paso 3) |
+| El contador no aparece | Sin `VITE_FIREBASE_PROJECT_ID` o `VITE_FIREBASE_API_KEY`, fuera del dominio de producción (solo lee) o reglas sin publicar | `src/lib/visits.ts`; README, "Contador de visitas" |
 | Un texto sale vacío o `undefined` en un idioma | Falta la clave en el idioma afectado | `src/locales/` (un archivo por idioma; `es.ts` es el tipo `Copy`) |
 | El catálogo no muestra una app | `category` distinta de las de `categories`, o filtro activo | `demoApps`, `filterDemoApps`, `?categoria=` |
 | `?categoria=x` muestra todas | Esperado: valor no soportado → "Todas" (`normalizeCategory`) | `src/lib/content.ts`, `src/routes/{-$lang}.tsx` |
@@ -43,5 +44,5 @@ posible, reproducirlo (`npm run dev`, `npm run test`, `npx tsc --noEmit`).
 ## 4. Reportar
 
 Causa (con evidencia: archivo:línea, mensaje, status), corrección propuesta, qué otras secciones
-afecta y cómo verificarlo. Si la causa no está confirmada, decirlo. Lo que dependa del endpoint
-de contacto (fuera del repo) se reporta como pendiente para el usuario.
+afecta y cómo verificarlo. Si la causa no está confirmada, decirlo. Lo que dependa de Apps Script o de Firebase
+(fuera del repo) se reporta como pendiente para el usuario.

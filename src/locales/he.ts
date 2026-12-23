@@ -151,7 +151,6 @@ export const he: Copy = {
     pointTwo: "פתרון בהתאמה אישית",
     pointTwoText: "טכנולוגיה שמתוכננת לפי ההקשר והיעדים של כל פרויקט.",
     frontendBadge: "ממשק מוכן לחיבור API",
-    formNote: "השליחה תופעל עם חיבור ה-REST API. כרגע לא נשלחים ולא נשמרים נתונים.",
     formNoteConnected: "אנו משתמשים בפרטים שלכם רק כדי להשיב לפנייתכם.",
     name: "שם",
     namePlaceholder: "השם שלכם",

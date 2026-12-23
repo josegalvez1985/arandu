@@ -162,8 +162,6 @@ export const uk: Copy = {
     pointTwo: "Рішення під вас",
     pointTwoText: "Технології, дібрані під контекст і цілі кожного проєкту.",
     frontendBadge: "FRONTEND ГОТОВИЙ ДО API",
-    formNote:
-      "Надсилання запрацює після підключення REST API. Зараз дані не надсилаються й не зберігаються.",
     formNoteConnected: "Ми використовуємо ваші дані лише для відповіді на ваш запит.",
     name: "Ім’я",
     namePlaceholder: "Ваше ім’я",

@@ -1,6 +1,6 @@
 # ARANDU frontend
 
-Estado al 22/12/2026. Cambios sin commit.
+Estado al 23/12/2026.
 
 ## Hecho
 
@@ -29,18 +29,21 @@ Estado al 22/12/2026. Cambios sin commit.
 - [x] Stack tecnológico ampliado con categorías Frontend, Mobile, Backend, Bases de datos, Cloud y DevOps, Herramientas e IA; tarjetas con iconos, hover moderno y modal de concepto/uso.
 - [x] Capturas de 4 por proyecto real en `public/proyectos/`, con marco de teléfono o de ventana, y diálogo "Ver capturas".
 - [x] Marco horizontal ajustado a capturas de escritorio típicas (~2.1:1) para conservar contenido útil.
-- [x] Vitrina `#destacada`: carrusel de apps reales con autoplay de 7 s y controles (ver [`AGENTS.md`](AGENTS.md), "Architecture").
+- [x] Vitrina `#destacada`: carrusel de apps reales con autoplay de 7 s y controles desde `md` (ver [`AGENTS.md`](AGENTS.md), "Architecture"). Bajo `md`: sin autoplay, pausa ni puntos; controles arriba y lista solo con títulos.
 - [x] Modal "Ver presentación" (`AppShowcase`) e ícono de la app en la tarjeta (`image`).
 - [x] Capturas ampliables: `ScreenshotFrame` abre un Dialog con la captura completa (cierre con X, Esc o clic afuera; respeta movimiento reducido). La vitrina pausa el autoplay mientras está abierta (ver [`AGENTS.md`](AGENTS.md), "Architecture"). Test en `src/test/screenshot-zoom.test.tsx`.
 - [x] Hover de enlaces del catálogo sin rojo (`app-catalog.tsx`).
 - [x] `package-lock.json` versionado: aparece en `.git/index`.
 - [x] Interfaz en 21 idiomas: es (fuente, en `/`), en, pt, gn, fr, it, de, nl, pl, ru, uk, tr, hi, id, vi, th, zh, ja, ko, ar y he. Rutas localizadas, detección por `navigator.languages`, selector, hreflang/canonical y sitemap generado en `build:pages`. Guía para sumar idiomas en [`AGENTS.md`](AGENTS.md), "Idiomas".
 - [x] Despliegue en GitHub Pages configurado en `.github/workflows/pages.yml`, con dominio `www.arandupy.shop` (`public/CNAME`).
+- [x] Catálogo en móvil: tarjeta compacta bajo `md`, filtros en varias filas, 4 apps iniciales (6 desde `md`) con botón para expandir (al contraer, vuelve al inicio de la sección); "pendiente" como texto; el menú cierra con Escape y con toque afuera; X de 44 px en los diálogos; "Ver aplicaciones" en el hero.
+- [x] SetList Tempo: la captura 3 ya no muestra un correo. El original sigue en el historial de Git; reescribirlo solo con pedido explícito.
+- [x] Contador de visitas en producción (verificado 23/12/2026: Firestore registró la primera visita y el sitio responde). El número es aproximado y manipulable (pasos en `README.md`).
 
 ## Pendiente de producto
 
-- [ ] Contacto por correo (código listo, inactivo): crear y desplegar `apps-script/contacto.gs`, cargar `VITE_CONTACT_API_URL` como variable del repositorio (pasos en `README.md`) y probar un envío real. El texto `formNoteConnected` en guaraní está en español.
-- [ ] Contador de visitas (código listo, inactivo): crear el proyecto de Firebase, publicar `firestore.rules` y cargar `VITE_FIREBASE_PROJECT_ID` y `VITE_FIREBASE_API_KEY` como variables del repositorio (pasos en `README.md`). Reglas y Firestore real sin probar. El número es aproximado y manipulable.
+- [ ] Contacto por correo: `probarEnvio` de `apps-script/contacto.gs` ya envió el correo de prueba (según el dueño, 23/12/2026). Falta implementar como aplicación web, cargar `VITE_CONTACT_API_URL` como variable del repositorio (pasos en `README.md`) y probar un envío real. El texto `formNoteConnected` en guaraní está en español.
+- [ ] Restringir la `apiKey` de Firebase a la API de Firestore y a los dos dominios (contador de visitas ya en producción).
 - [ ] Validar el guaraní con un hablante nativo antes de publicarlo. Hoy: Tereguahẽ porã, Aguyje, Jajotopata, Arandu, Ñandutí.
 - [ ] No agregar testimonios, fotos, precios ni casos sin datos verificados.
 - [ ] Enlace de Google Play de TuSolo (`playStoreUrl`) cuando salga a producción.
@@ -55,9 +58,9 @@ Estado al 22/12/2026. Cambios sin commit.
 
 ## Pendiente de verificación
 
-- [ ] Prueba manual en 360/768/1920 px, idiomas principales, teclado y `prefers-reduced-motion`.
-- [ ] Vitrina: hover, foco y pestaña oculta pausan; swipe; `prefers-reduced-motion` sin autoplay; Esc cierra los diálogos de capturas y presentación.
-- [ ] `npm run test` (suites de `src/test/`) falla en todas las suites con `TypeError: Cannot read properties of undefined (reading 'config')` cuando el proceso arranca con la ruta del proyecto escrita con la unidad en minúscula (`c:\...`). Desde `C:\Users\joseg\Desktop\scripts\arandu` pasan los 89 tests (dato del dueño, 22/12/2026). Pendiente: corregirlo en la configuración o correr siempre desde `C:\`.
+- [ ] Prueba manual en 360/768/1920 px, idiomas principales, teclado, `prefers-reduced-motion` y teléfono real.
+- [ ] Vitrina: hover, foco y pestaña oculta pausan; swipe; `prefers-reduced-motion` sin autoplay; Esc cierra los diálogos de capturas y presentación. En móvil (bajo `md`): controles arriba, sin puntos ni autoplay, la altura sigue a la app activa y la lista muestra solo títulos.
+- [ ] `npm run test` (suites de `src/test/`) falla en todas las suites con `TypeError: Cannot read properties of undefined (reading 'config')` cuando el proceso arranca con la ruta del proyecto escrita con la unidad en minúscula (`c:\...`). Última validación del dueño (23/12/2026): `build:pages` correcto y 98 tests. Pendiente: corregirlo en la configuración o correr siempre desde `C:\`.
 - [ ] `npm run lint` reporta miles de errores de Prettier "Delete ␍" por finales de línea CRLF (`core.autocrlf=true` en esta máquina).
 - [ ] Primera ejecución de `pages.yml` y activación de Pages en el repo: sin verificar.
 - [ ] Vitrina en navegador: el abanico de capturas superpuestas; el click en las de atrás puede abrir otra captura.

@@ -16,6 +16,7 @@ validar). Correr en primer plano y reportar el resultado real:
 | Lint | `npm run lint` (`eslint .`) | Incluye Prettier. Para lo cambiado: `npx eslint <archivos>` |
 | Tests | `npm run test` (`vitest run`) | jsdom; `src/**/*.{test,spec}.{ts,tsx}` |
 | Build | `npm run build` (`vite build`) | Si se tocó `vite.config.ts`, rutas, `src/server.ts`, `tsconfig` o dependencias |
+| Build de Pages | `npm run build:pages` | Lo que corre el workflow `pages.yml`: `vite build` y prerender de `/` |
 | Formato | `npx prettier --check <archivos>` | `npm run format` escribe; usarlo solo sobre lo cambiado |
 
 Archivos cambiados: `git diff --name-only` y `git ls-files --others --exclude-standard`.
@@ -26,9 +27,9 @@ archivos con CRLF. Si aparece, no es el bug: comparar contra los archivos no toc
 
 ## Tests
 
-- Actuales (5 archivos en `src/test/`): `arandu-rules.test.ts` (filtro del catálogo,
+- Actuales (7 archivos en `src/test/`): `arandu-rules.test.ts` (filtro del catálogo,
   `normalizeCategory`, validación del contacto con mensajes de `copy`), `app-routing.test.tsx`
-  (la ruta de la home), `i18n.test.ts`, `screenshot-zoom.test.tsx` y `stack.test.ts`.
+  (la ruta de la home), `i18n.test.ts`, `screenshot-zoom.test.tsx`, `stack.test.ts`, `visits.test.ts` (contador) y `contact-form.test.tsx` (envío del formulario).
   Setup en `src/test/setup.ts`.
 - Si el cambio tiene lógica pura (filtros, esquema, datos de `content.ts`), agregar un test en
   `src/test/` o junto al archivo.
@@ -36,13 +37,13 @@ archivos con CRLF. Si aparece, no es el bug: comparar contra los archivos no toc
   consultando por rol y nombre accesible.
 - Estado conocido: `npm run test` falla en todas las suites con `TypeError: Cannot read properties
   of undefined (reading 'config')` si el proceso arranca con la ruta en unidad minúscula (`c:\`); desde
-  `C:\` pasan los 89 tests (dato del dueño, 22/12/2026). Y `npm run lint` da errores
+  `C:\` pasan los 98 tests (validación del dueño, 23/12/2026). Y `npm run lint` da errores
   Prettier `Delete ␍` por CRLF. Pendientes en `roadmap.md`. Reportar el resultado real, no darlo por
   corregido.
 
 ## Lo que no se puede verificar desde aquí — decirlo siempre
 
-- **El endpoint de contacto**: no existe en el repo; sin `VITE_CONTACT_API_URL` solo se verifica
+- **El endpoint de contacto (Apps Script) y el contador (Firestore)**: solo se prueban con envíos y lecturas reales; sin variables solo se verifica
   que no simule éxito.
 - **Las pantallas** en 360/768/1920 px, los dos idiomas y el teclado, salvo que se use un
   navegador. Si no, dejarlo como prueba manual.
@@ -56,6 +57,8 @@ archivos con CRLF. Si aparece, no es el bug: comparar contra los archivos no toc
 - Formulario: errores de validación, envío sin endpoint (aviso) y con endpoint (enviado / error).
 - WhatsApp: sin `whatsappNumber` no aparece ningún botón; con número, el CTA principal del hero y el de contacto.
 - Con `prefers-reduced-motion` activado: el ñandutí y las animaciones quedan estáticas.
+- Contador: en el pie, solo en el dominio de producción; en otros hosts solo lee.
+- Catálogo en móvil: 4 apps y botón para expandir; al contraer vuelve al inicio de la sección.
 
 ## Formato del reporte
 

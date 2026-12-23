@@ -24,7 +24,7 @@ npm run dev
 
 El gestor es npm (`package-lock.json`). `bun.lock` y `bunfig.toml` se conservan, pero bun no se usa.
 
-Tests: 5 archivos en `src/test/` (89 tests según el dueño, 22/12/2026). En Windows, `npm run test` debe correr con la ruta en unidad mayúscula (`C:\...`): con `c:\` falla todo con `reading 'config'`. Estado en [`roadmap.md`](roadmap.md).
+Tests: 7 archivos en `src/test/`. Última validación del dueño (23/12/2026): `npm run build:pages` correcto y 98 tests. En Windows, `npm run test` debe correr con la ruta en unidad mayúscula (`C:\...`): con `c:\` falla todo con `reading 'config'`. Estado en [`roadmap.md`](roadmap.md).
 
 Estado de validación y pendientes: [`roadmap.md`](roadmap.md).
 
@@ -36,7 +36,7 @@ Estado de validación y pendientes: [`roadmap.md`](roadmap.md).
 2. Sube `.output/public` y lo publica con `actions/deploy-pages`.
 
 - En GitHub Pages no hay SSR en runtime: el HTML de `/` se genera en el build; `?categoria=` y el resto de la interacción se resuelven en el cliente.
-- `VITE_CONTACT_API_URL` sale de la variable de repositorio `vars.VITE_CONTACT_API_URL`. Es pública (va al bundle).
+- `VITE_CONTACT_API_URL`, `VITE_FIREBASE_PROJECT_ID` y `VITE_FIREBASE_API_KEY` salen de variables de repositorio (`vars.*`, no secretos). Son públicas (van al bundle).
 - Dominio: `https://www.arandupy.shop`. Lo declara `public/CNAME` (Vite copia `public/` al build). El `CNAME` de la raíz no participa del build.
 - Pendiente: confirmar que Pages está activado en el repo (fuente: GitHub Actions) y que la primera ejecución del workflow fue exitosa. No verificado.
 
@@ -52,13 +52,13 @@ No es el despliegue actual. Destino: **Node.js Web App** de Hostinger (hPanel), 
 | Archivo de entrada | `.output/server/index.mjs` |
 | Directorio de salida | `.output/` (servidor en `.output/server`, estáticos en `.output/public`) |
 
-- Variables de entorno: `VITE_CONTACT_API_URL` (opcional) se incrusta en el bundle al buildear, así que cargala en hPanel antes de ejecutar el build; si la cambiás, hay que volver a buildear. Es pública: nunca pongas secretos en `VITE_*`. `PORT` lo asigna Hostinger; el servidor lo respeta.
+- Variables de entorno: `VITE_CONTACT_API_URL`, `VITE_FIREBASE_PROJECT_ID` y `VITE_FIREBASE_API_KEY` (opcionales) se incrustan en el bundle al buildear, así que cargalas en hPanel antes de ejecutar el build; si la cambiás, hay que volver a buildear. Es pública: nunca pongas secretos en `VITE_*`. `PORT` lo asigna Hostinger; el servidor lo respeta.
 - Hostinger necesita `package-lock.json` en el repo para instalar dependencias de forma reproducible.
 - Dominio: el canónico sigue siendo `https://www.arandupy.shop`. Apuntar el dominio desde hPanel y activar SSL; la redirección entre `www` y el apex no está verificada. Los nombres de menú pueden variar en hPanel.
 
 ## Dónde editar
 
-- **Textos, aplicaciones, categorías, servicios y número de WhatsApp:** `src/lib/content.ts`. Los textos de interfaz están en `src/locales/`; los datos pueden estar localizados en `src/lib/content.ts`.
+- **Aplicaciones, categorías, servicios y número de WhatsApp:** `src/lib/content.ts`. Textos de interfaz: `src/locales/`. Los textos de datos van en los 21 idiomas dentro de `content.ts`.
 - **Vitrina `#destacada`, presentación y capturas:** `src/components/featured-app.tsx` y `src/components/screenshot-frame.tsx`. Imágenes en `public/proyectos/`. Para agregar un proyecto, ver la sección siguiente.
 - **Secciones y layout:** `src/components/home-page.tsx` y los componentes de `src/components/`.
 - **Stack tecnológico:** `src/components/stack-section.tsx`, `src/lib/content.ts` (categorías y herramientas), `src/lib/stack-icons.ts` (iconos) y `src/lib/stack-tool-details.ts` (concepto y uso). Las tarjetas abren un modal y el usuario puede filtrar por categoría, incluyendo IA.
@@ -72,7 +72,7 @@ No es el despliegue actual. Destino: **Node.js Web App** de Hostinger (hPanel), 
 
 Pedir al usuario antes de tocar el código:
 
-- Nombre; descripción corta en español e inglés; rubro (`category`); plataforma (por ejemplo "Android").
+- Nombre; descripción corta en español e inglés (los otros 19 idiomas también son obligatorios: `src/test/i18n.test.ts`); rubro (`category`); plataforma (por ejemplo "Android").
 - Tipo: app (capturas verticales, `portrait`) o web/sistema (capturas en ventana, `landscape`).
 - Enlace público de Google Play, solo si está publicada en producción. En prueba cerrada no va enlace.
 - Uso interno, sin publicación en tiendas: `internal: true` en la ficha. La tarjeta no muestra "Google Play · pendiente". Hoy lo usan Facilitadores y Ctell Profes.
@@ -118,7 +118,7 @@ Pasos:
 
 1. En [script.google.com](https://script.google.com), con la cuenta que va a enviar el correo, "Nuevo proyecto". Reemplazar `Código.gs` por el contenido de `apps-script/contacto.gs` y guardar.
 2. "Configuración del proyecto" > "Propiedades de secuencia de comandos": agregar `DESTINATARIO` con el correo que recibe las consultas. No va en el repo.
-3. En el editor, elegir la función `probarEnvio`, "Ejecutar", aceptar los permisos y comprobar que llegue el correo.
+3. En el editor, elegir la función `probarEnvio`, "Ejecutar", aceptar los permisos y comprobar que llegue el correo. Google mostrará "Google no verificó esta app": es esperable en un script propio. El único permiso que debería pedir es enviar correos.
 4. "Implementar" > "Nueva implementación" > tipo "Aplicación web". Ejecutar como: "Yo". Quién tiene acceso: "Cualquier usuario". Copiar la URL que termina en `/exec`.
 5. En GitHub, "Settings" > "Secrets and variables" > "Actions" > "Variables": crear `VITE_CONTACT_API_URL` con esa URL y volver a ejecutar el workflow de Pages. En local, definirla antes de `npm run dev` o del build.
 
@@ -132,7 +132,7 @@ Variables (públicas, van al bundle): `VITE_FIREBASE_PROJECT_ID` y `VITE_FIREBAS
 
 Pasos en Firebase:
 
-1. Crear un proyecto y una base Firestore con ID `default` (sin paréntesis) en modo producción.
+1. Crear un proyecto y una base Firestore con ID `default` (sin paréntesis) en modo producción. Con `(default)` el deploy de reglas intenta crear otra base y pide facturación.
 2. En Firestore, pestaña "Reglas", pegar [`firestore.rules`](firestore.rules) y publicar. O por terminal: `npx -y firebase-tools@latest deploy --only firestore:rules --project <projectId>`.
 3. Registrar una app web y copiar `projectId` y `apiKey`. En Google Cloud conviene restringir la clave a la API de Cloud Firestore y a los dos dominios (referente HTTP).
 4. En GitHub, Settings > Secrets and variables > Actions > Variables, cargar las dos variables y volver a ejecutar el workflow de Pages.

@@ -156,7 +156,6 @@ export const pt: Copy = {
     pointTwo: "Uma solução sob medida",
     pointTwoText: "Tecnologia pensada de acordo com o contexto e os objetivos de cada projeto.",
     frontendBadge: "FRONTEND PRONTO PARA API",
-    formNote: "O envio será ativado quando a API REST for conectada. No momento, nenhum dado é enviado nem armazenado.",
     formNoteConnected: "Usamos seus dados apenas para responder à sua consulta.",
     name: "Nome",
     namePlaceholder: "Seu nome",

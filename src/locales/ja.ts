@@ -155,8 +155,6 @@ export const ja: Copy = {
     pointTwo: "オーダーメイドのソリューション",
     pointTwoText: "プロジェクトごとの状況と目標に合わせて設計するテクノロジー。",
     frontendBadge: "フロントエンドはAPI接続準備済み",
-    formNote:
-      "送信機能はREST APIの接続後に有効になります。現在、データの送信や保存は行われません。",
     formNoteConnected: "ご入力いただいた情報は、お問い合わせへの返信にのみ使用します。",
     name: "お名前",
     namePlaceholder: "お名前",

@@ -153,7 +153,6 @@ export const vi: Copy = {
     pointTwo: "Giải pháp phù hợp",
     pointTwoText: "Công nghệ được thiết kế theo bối cảnh và mục tiêu của từng dự án.",
     frontendBadge: "FRONTEND SẴN SÀNG CHO API",
-    formNote: "Chức năng gửi sẽ được bật khi REST API được kết nối. Hiện không có dữ liệu nào được gửi hay lưu trữ.",
     formNoteConnected: "Chúng tôi chỉ dùng thông tin của bạn để trả lời yêu cầu của bạn.",
     name: "Họ tên",
     namePlaceholder: "Tên của bạn",

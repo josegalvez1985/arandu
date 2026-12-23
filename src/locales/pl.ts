@@ -162,8 +162,6 @@ export const pl: Copy = {
     pointTwo: "Rozwiązanie na miarę",
     pointTwoText: "Technologia dopasowana do kontekstu i celów każdego projektu.",
     frontendBadge: "FRONTEND GOTOWY NA API",
-    formNote:
-      "Wysyłanie zostanie włączone po podłączeniu REST API. Obecnie żadne dane nie są wysyłane ani przechowywane.",
     formNoteConnected: "Używamy Twoich danych wyłącznie po to, by odpowiedzieć na zapytanie.",
     name: "Imię i nazwisko",
     namePlaceholder: "Twoje imię",

@@ -153,8 +153,6 @@ export const ko: Copy = {
     pointTwo: "맞춤형 솔루션",
     pointTwoText: "프로젝트마다의 상황과 목표에 맞춰 설계하는 기술.",
     frontendBadge: "API 연동 준비가 된 프런트엔드",
-    formNote:
-      "REST API가 연결되면 전송이 활성화됩니다. 현재는 어떤 데이터도 전송하거나 저장하지 않습니다.",
     formNoteConnected: "입력하신 정보는 문의에 답변하는 데에만 사용합니다.",
     name: "이름",
     namePlaceholder: "이름을 입력하세요",

@@ -160,7 +160,6 @@ export const es = {
     pointTwo: "Una solución a medida",
     pointTwoText: "Tecnología pensada según el contexto y los objetivos de cada proyecto.",
     frontendBadge: "FRONTEND PREPARADO PARA API",
-    formNote: "El envío se activará al conectar la API REST. Actualmente no se envían ni almacenan datos.",
     formNoteConnected: "Usamos tus datos solo para responder tu consulta.",
     name: "Nombre",
     namePlaceholder: "Tu nombre",

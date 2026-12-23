@@ -156,8 +156,6 @@ export const nl: Copy = {
     pointTwo: "Een oplossing op maat",
     pointTwoText: "Technologie afgestemd op de context en de doelen van elk project.",
     frontendBadge: "FRONTEND KLAAR VOOR API",
-    formNote:
-      "Verzenden wordt geactiveerd zodra de REST API is gekoppeld. Er worden momenteel geen gegevens verzonden of opgeslagen.",
     formNoteConnected: "We gebruiken je gegevens alleen om je aanvraag te beantwoorden.",
     name: "Naam",
     namePlaceholder: "Je naam",

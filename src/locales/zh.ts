@@ -147,7 +147,6 @@ export const zh: Copy = {
     pointTwo: "量身定制的解决方案",
     pointTwoText: "根据每个项目的背景和目标设计的技术。",
     frontendBadge: "前端已就绪，待接入 API",
-    formNote: "连接 REST API 后才会启用提交功能。目前不会发送或存储任何数据。",
     formNoteConnected: "您的信息仅用于回复您的咨询。",
     name: "姓名",
     namePlaceholder: "您的姓名",

@@ -13,12 +13,12 @@ sobre este repositorio. Responde siempre en español.
 
 ## Contexto que no debes olvidar
 
-- Es un sitio corporativo público, sin login, sesiones, usuarios, roles ni base de datos. No
+- Es un sitio corporativo público, sin login, sesiones, usuarios ni roles; no tiene base de datos propia (Firestore solo guarda el contador de visitas). No
   reportes la ausencia de esas piezas como falla.
 - La superficie real hoy: el formulario de contacto (validación zod en `src/lib/contact.ts`,
   `fetch` a `VITE_CONTACT_API_URL` en `src/components/contact-form.tsx`), los links externos
   (`playStoreUrl`, `socialLinks` de `src/lib/content.ts`), el parámetro `?categoria=`, el
-  render SSR y la página de error (`src/server.ts`, `src/lib/error-page.ts`), la configuración
+  render SSR y la página de error (`src/server.ts`, `src/lib/error-page.ts`), la configuración, el contador de visitas (`src/lib/visits.ts`, `firestore.rules`)
   y las dependencias.
 - La API NestJS de ARANDU todavía no existe: la validación del lado del servidor del contacto
   (rate limiting, anti-spam, CORS) queda como riesgo pendiente para cuando exista.

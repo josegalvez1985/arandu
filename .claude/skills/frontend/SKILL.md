@@ -1,6 +1,6 @@
 ---
 name: frontend
-description: Convenciones del sitio corporativo bilingüe de ARANDU (src/) — TanStack Start/Router, React 19, Tailwind 4, shadcn/Radix, textos en src/locales/ y datos en src/lib/content.ts, catálogo con filtro por categoría, formulario de contacto con react-hook-form + zod, mobile-first, accesibilidad y SSR. Usar al diseñar, crear, modificar o revisar cualquier sección o componente.
+description: Convenciones del sitio corporativo multilingüe de ARANDU (src/) — TanStack Start/Router, React 19, Tailwind 4, shadcn/Radix, textos en src/locales/ y datos en src/lib/content.ts, catálogo con filtro por categoría, formulario de contacto con react-hook-form + zod, mobile-first, accesibilidad y SSR. Usar al diseñar, crear, modificar o revisar cualquier sección o componente.
 ---
 
 # Frontend de ARANDU
@@ -18,6 +18,7 @@ es el resumen operativo.
 | Catálogo `#aplicaciones` (filtros, tarjetas, mapa `appIcons`) | `src/components/app-catalog.tsx` |
 | Vitrina `#destacada` (carrusel), presentación `AppShowcase` y marco de capturas | `src/components/featured-app.tsx`, `src/components/screenshot-frame.tsx` |
 | Header con menú móvil y cambio de idioma / footer | `src/components/site-header.tsx`, `site-footer.tsx` |
+| Contador de visitas (pie) | `src/lib/visits.ts` (API REST de Firestore; ver README, "Contador de visitas") |
 | Formulario de contacto | `src/components/contact-form.tsx` + esquema en `src/lib/contact.ts` |
 | Stack tecnológico `#stack` | `src/components/stack-section.tsx`, `src/lib/stack-icons.ts`, `src/lib/stack-tool-details.ts` |
 | Logo, visual del hero, animación de entrada | `brand.tsx`, `hero-visual.tsx`, `reveal.tsx` |
