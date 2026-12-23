@@ -27,6 +27,8 @@ jobs:
       - run: npm run build:pages
         env:
           VITE_CONTACT_API_URL: ${{ vars.VITE_CONTACT_API_URL }}
+          VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .output/public

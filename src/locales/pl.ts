@@ -164,6 +164,7 @@ export const pl: Copy = {
     frontendBadge: "FRONTEND GOTOWY NA API",
     formNote:
       "Wysyłanie zostanie włączone po podłączeniu REST API. Obecnie żadne dane nie są wysyłane ani przechowywane.",
+    formNoteConnected: "Używamy Twoich danych wyłącznie po to, by odpowiedzieć na zapytanie.",
     name: "Imię i nazwisko",
     namePlaceholder: "Twoje imię",
     email: "Adres e-mail",
@@ -181,7 +182,7 @@ export const pl: Copy = {
     readyText:
       "Walidacja zadziałała. Wiadomość nie została wysłana, ponieważ API nie jest jeszcze podłączone.",
     sentTitle: "Aguyje (dziękujemy). Zapytanie wysłane.",
-    sentText: "Otrzymaliśmy pomyślne potwierdzenie z API.",
+    sentText: "Otrzymaliśmy Twoje zapytanie. Odpowiemy na podany przez Ciebie adres e-mail.",
     errorTitle: "Nie udało się wysłać.",
     errorText: "Sprawdź połączenie i spróbuj ponownie. Twoje dane nadal są w formularzu.",
     validation: {
@@ -208,6 +209,7 @@ export const pl: Copy = {
     farewell: "Jajotopata",
     farewellGloss: "Do zobaczenia",
     rights: "Wszelkie prawa zastrzeżone.",
+    visits: "Odwiedziny",
     socialPending: "Oficjalne kanały już wkrótce.",
   },
 };

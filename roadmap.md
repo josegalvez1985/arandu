@@ -39,6 +39,8 @@ Estado al 22/12/2026. Cambios sin commit.
 
 ## Pendiente de producto
 
+- [ ] Contacto por correo (código listo, inactivo): crear y desplegar `apps-script/contacto.gs`, cargar `VITE_CONTACT_API_URL` como variable del repositorio (pasos en `README.md`) y probar un envío real. El texto `formNoteConnected` en guaraní está en español.
+- [ ] Contador de visitas (código listo, inactivo): crear el proyecto de Firebase, publicar `firestore.rules` y cargar `VITE_FIREBASE_PROJECT_ID` y `VITE_FIREBASE_API_KEY` como variables del repositorio (pasos en `README.md`). Reglas y Firestore real sin probar. El número es aproximado y manipulable.
 - [ ] Validar el guaraní con un hablante nativo antes de publicarlo. Hoy: Tereguahẽ porã, Aguyje, Jajotopata, Arandu, Ñandutí.
 - [ ] No agregar testimonios, fotos, precios ni casos sin datos verificados.
 - [ ] Enlace de Google Play de TuSolo (`playStoreUrl`) cuando salga a producción.
@@ -71,5 +73,5 @@ Estado al 22/12/2026. Cambios sin commit.
 ## Fuera del alcance actual
 
 - [ ] API REST NestJS de ARANDU (no existe).
-- [ ] Base de datos (no existe).
+- [ ] Base de datos de la API (no existe; Firestore se usa solo para el contador de visitas).
 - [ ] Hosting definitivo y CI de tests/lint (no definidos; el único workflow es el de Pages).

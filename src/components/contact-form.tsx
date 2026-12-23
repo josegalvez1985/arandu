@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowUpRight, CheckCircle2, Info, LoaderCircle, Send, XCircle } from "lucide-react";
@@ -17,6 +17,7 @@ export function ContactForm() {
   const { language } = useLanguage();
   const t = copy[language].contact;
   const [status, setStatus] = useState<"idle" | "ready" | "sending" | "sent" | "error">("idle");
+  const trapRef = useRef<HTMLInputElement>(null);
   const schema = createContactSchema(t.validation);
   const {
     register,
@@ -38,11 +39,14 @@ export function ContactForm() {
     try {
       const response = await fetch(CONTACT_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        // text/plain evita el preflight CORS, que Apps Script no atiende.
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ ...values, hp_trampa: trapRef.current?.value ?? "" }),
       });
 
-      if (!response.ok) throw new Error("Contact API request failed");
+      // Apps Script responde 200 incluso si falla: solo vale { ok: true }.
+      const result = (await response.json()) as { ok?: unknown } | null;
+      if (!response.ok || result?.ok !== true) throw new Error("Contact API request failed");
       setStatus("sent");
       reset();
     } catch {
@@ -54,10 +58,14 @@ export function ContactForm() {
     <div className="rounded-[28px] border border-border bg-card p-6 shadow-xl shadow-foreground/5 sm:p-8 lg:p-10">
       <div className="mb-8 flex items-start gap-3 rounded-2xl bg-muted p-4">
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-secondary" aria-hidden="true" />
-        <p className="text-xs leading-5 text-muted-foreground">{t.formNote}</p>
+        <p className="text-xs leading-5 text-muted-foreground">{CONTACT_ENDPOINT ? t.formNoteConnected : t.formNote}</p>
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
+        {/* Trampa anti-spam: las personas no la ven ni la alcanzan. */}
+        <div className="sr-only" aria-hidden="true">
+          <input ref={trapRef} type="text" name="hp_trampa" tabIndex={-1} autoComplete="off" />
+        </div>
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
             <label htmlFor="contact-name" className="text-sm font-medium text-foreground">{t.name}</label>
@@ -139,8 +147,12 @@ export function ContactForm() {
           {errors.message && <p id="contact-message-error" role="alert" className="mt-2 text-xs text-destructive">{errors.message.message}</p>}
         </div>
 
-        <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <span className="text-[10px] font-semibold tracking-[0.14em] text-muted-foreground">{t.frontendBadge}</span>
+        <div
+          className={`mt-7 flex flex-col gap-4 sm:flex-row sm:items-center ${CONTACT_ENDPOINT ? "sm:justify-end" : "sm:justify-between"}`}
+        >
+          {!CONTACT_ENDPOINT && (
+            <span className="text-[10px] font-semibold tracking-[0.14em] text-muted-foreground">{t.frontendBadge}</span>
+          )}
           <button
             type="submit"
             disabled={status === "sending"}

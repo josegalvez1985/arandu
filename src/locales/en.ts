@@ -158,6 +158,7 @@ export const en: Copy = {
     pointTwoText: "Technology designed around each project's context and goals.",
     frontendBadge: "FRONTEND READY FOR API",
     formNote: "Submission will be enabled when the REST API is connected. No data is currently sent or stored.",
+    formNoteConnected: "We use your details only to reply to your enquiry.",
     name: "Name",
     namePlaceholder: "Your name",
     email: "Email address",
@@ -174,7 +175,7 @@ export const en: Copy = {
     readyTitle: "Your details are ready.",
     readyText: "Validation worked. The message was not sent because the API is not connected yet.",
     sentTitle: "Aguyje (thank you). Enquiry sent.",
-    sentText: "We received a successful confirmation from the API.",
+    sentText: "We received your inquiry. We'll reply to the email you gave us.",
     errorTitle: "Could not send.",
     errorText: "Check your connection and try again. Your details are still in the form.",
     validation: {
@@ -200,6 +201,7 @@ export const en: Copy = {
     farewell: "Jajotopata",
     farewellGloss: "See you soon",
     rights: "All rights reserved.",
+    visits: "Visits",
     socialPending: "Official channels coming soon.",
   },
 };

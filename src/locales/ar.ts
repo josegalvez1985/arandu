@@ -157,6 +157,7 @@ export const ar: Copy = {
     pointTwoText: "تقنية مصمَّمة وفق سياق كل مشروع وأهدافه.",
     frontendBadge: "الواجهة الأمامية جاهزة للربط بـ API",
     formNote: "سيُفعَّل الإرسال عند ربط REST API. لا يتم حاليًا إرسال أي بيانات أو تخزينها.",
+    formNoteConnected: "نستخدم بياناتك للرد على استفسارك فقط.",
     name: "الاسم",
     namePlaceholder: "اسمك",
     email: "البريد الإلكتروني",
@@ -173,7 +174,7 @@ export const ar: Copy = {
     readyTitle: "بياناتك جاهزة.",
     readyText: "نجح التحقق. لم تُرسَل الرسالة لأن الـ API غير متصلة بعد.",
     sentTitle: "Aguyje (شكرًا). تم إرسال الاستفسار.",
-    sentText: "تلقّينا تأكيدًا ناجحًا من الـ API.",
+    sentText: "تلقّينا استفسارك. سنردّ عليك على البريد الإلكتروني الذي تركته لنا.",
     errorTitle: "تعذّر الإرسال.",
     errorText: "تحقّق من اتصالك وحاول مرة أخرى. بياناتك لا تزال في النموذج.",
     validation: {
@@ -199,6 +200,7 @@ export const ar: Copy = {
     farewell: "Jajotopata",
     farewellGloss: "إلى اللقاء قريبًا",
     rights: "جميع الحقوق محفوظة.",
+    visits: "الزيارات",
     socialPending: "القنوات الرسمية قريبًا.",
   },
 };

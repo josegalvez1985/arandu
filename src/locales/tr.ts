@@ -155,6 +155,7 @@ export const tr: Copy = {
     pointTwoText: "Her projenin bağlamına ve hedeflerine göre tasarlanan teknoloji.",
     frontendBadge: "FRONTEND API'YE HAZIR",
     formNote: "Gönderim, REST API bağlandığında etkinleşecek. Şu anda hiçbir veri gönderilmiyor veya saklanmıyor.",
+    formNoteConnected: "Bilgilerinizi yalnızca talebinizi yanıtlamak için kullanırız.",
     name: "Ad",
     namePlaceholder: "Adınız",
     email: "E-posta adresi",
@@ -171,7 +172,7 @@ export const tr: Copy = {
     readyTitle: "Bilgileriniz hazır.",
     readyText: "Doğrulama başarılı. API henüz bağlı olmadığı için mesaj gönderilmedi.",
     sentTitle: "Aguyje (teşekkürler). Talebiniz gönderildi.",
-    sentText: "API'den başarılı bir onay aldık.",
+    sentText: "Talebinizi aldık. Bize bıraktığınız e-posta adresine yanıt vereceğiz.",
     errorTitle: "Gönderilemedi.",
     errorText: "Bağlantınızı kontrol edip tekrar deneyin. Bilgileriniz formda duruyor.",
     validation: {
@@ -197,6 +198,7 @@ export const tr: Copy = {
     farewell: "Jajotopata",
     farewellGloss: "Görüşmek üzere",
     rights: "Tüm hakları saklıdır.",
+    visits: "Ziyaretler",
     socialPending: "Resmî kanallar yakında.",
   },
 };

@@ -163,6 +163,7 @@ export const fr: Copy = {
     frontendBadge: "FRONTEND PRÊT POUR L'API",
     formNote:
       "L'envoi sera activé une fois l'API REST connectée. Aucune donnée n'est actuellement envoyée ni stockée.",
+    formNoteConnected: "Nous utilisons vos données uniquement pour répondre à votre demande.",
     name: "Nom",
     namePlaceholder: "Votre nom",
     email: "Adresse e-mail",
@@ -180,7 +181,8 @@ export const fr: Copy = {
     readyText:
       "La validation a fonctionné. Le message n'a pas été envoyé, car l'API n'est pas encore connectée.",
     sentTitle: "Aguyje (merci). Demande envoyée.",
-    sentText: "Nous avons bien reçu la confirmation de l'API.",
+    sentText:
+      "Nous avons bien reçu votre demande. Nous vous répondrons à l'adresse e-mail que vous nous avez laissée.",
     errorTitle: "L'envoi a échoué.",
     errorText:
       "Vérifiez votre connexion et réessayez. Vos informations sont toujours dans le formulaire.",
@@ -208,6 +210,7 @@ export const fr: Copy = {
     farewell: "Jajotopata",
     farewellGloss: "À bientôt",
     rights: "Tous droits réservés.",
+    visits: "Visites",
     socialPending: "Canaux officiels bientôt disponibles.",
   },
 };

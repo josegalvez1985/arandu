@@ -154,6 +154,7 @@ export const vi: Copy = {
     pointTwoText: "Công nghệ được thiết kế theo bối cảnh và mục tiêu của từng dự án.",
     frontendBadge: "FRONTEND SẴN SÀNG CHO API",
     formNote: "Chức năng gửi sẽ được bật khi REST API được kết nối. Hiện không có dữ liệu nào được gửi hay lưu trữ.",
+    formNoteConnected: "Chúng tôi chỉ dùng thông tin của bạn để trả lời yêu cầu của bạn.",
     name: "Họ tên",
     namePlaceholder: "Tên của bạn",
     email: "Địa chỉ email",
@@ -170,7 +171,8 @@ export const vi: Copy = {
     readyTitle: "Thông tin của bạn đã sẵn sàng.",
     readyText: "Xác thực thành công. Tin nhắn chưa được gửi vì API chưa được kết nối.",
     sentTitle: "Aguyje (cảm ơn bạn). Yêu cầu đã được gửi.",
-    sentText: "Chúng tôi đã nhận được xác nhận thành công từ API.",
+    sentText:
+      "Chúng tôi đã nhận được yêu cầu của bạn. Chúng tôi sẽ trả lời qua email bạn đã để lại.",
     errorTitle: "Không gửi được.",
     errorText: "Hãy kiểm tra kết nối và thử lại. Thông tin của bạn vẫn còn trong biểu mẫu.",
     validation: {
@@ -196,6 +198,7 @@ export const vi: Copy = {
     farewell: "Jajotopata",
     farewellGloss: "Hẹn sớm gặp lại",
     rights: "Bảo lưu mọi quyền.",
+    visits: "Lượt truy cập",
     socialPending: "Các kênh chính thức sẽ sớm ra mắt.",
   },
 };

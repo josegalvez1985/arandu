@@ -161,6 +161,7 @@ export const es = {
     pointTwoText: "Tecnología pensada según el contexto y los objetivos de cada proyecto.",
     frontendBadge: "FRONTEND PREPARADO PARA API",
     formNote: "El envío se activará al conectar la API REST. Actualmente no se envían ni almacenan datos.",
+    formNoteConnected: "Usamos tus datos solo para responder tu consulta.",
     name: "Nombre",
     namePlaceholder: "Tu nombre",
     email: "Correo electrónico",
@@ -177,7 +178,7 @@ export const es = {
     readyTitle: "Los datos están listos.",
     readyText: "La validación funcionó. El mensaje no fue enviado porque la API todavía no está conectada.",
     sentTitle: "Aguyje. Consulta enviada.",
-    sentText: "Recibimos correctamente la confirmación de la API.",
+    sentText: "Recibimos tu consulta. Te vamos a responder al correo que nos dejaste.",
     errorTitle: "No se pudo enviar.",
     errorText: "Revisá tu conexión e intentá nuevamente. Tus datos siguen en el formulario.",
     validation: {
@@ -204,6 +205,7 @@ export const es = {
     farewell: "Jajotopata",
     farewellGloss: "Hasta pronto",
     rights: "Todos los derechos reservados.",
+    visits: "Visitas",
     socialPending: "Canales oficiales próximamente.",
   },
 };

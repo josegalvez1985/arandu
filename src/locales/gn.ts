@@ -160,6 +160,7 @@ export const gn: Copy = {
     frontendBadge: "FRONTEND OĨ API GUARÃ",
     formNote:
       "Pe ñemondo ojemyandýta API REST ojoajúrõ. Ko'ágã ndojeguerahái ni ojeñongatu marandu.",
+    formNoteConnected: "Usamos tus datos solo para responder tu consulta.",
     name: "Téra",
     namePlaceholder: "Nde téra",
     email: "Correo electrónico",
@@ -176,7 +177,7 @@ export const gn: Copy = {
     readyTitle: "Pe marandu oĩma.",
     readyText: "Pe validación ojejapo porã. Pe marandu noñemondói API oñemoĩ'ỹgui gueteri.",
     sentTitle: "Aguyje. Consulta oñemondo.",
-    sentText: "Roguerekóma API marandu ojeporãva.",
+    sentText: "Recibimos tu consulta. Te vamos a responder al correo que nos dejaste.",
     errorTitle: "Ndaikatúi oñemondo.",
     errorText: "Ehecha ne conexión ha eha'ã jey. Ne marandu opyta formulario-pe.",
     validation: {
@@ -203,6 +204,7 @@ export const gn: Copy = {
     farewell: "Jajotopata",
     farewellGloss: "",
     rights: "Opaite derecho ojeñongatu.",
+    visits: "Visitas",
     socialPending: "Canal oficial oútava.",
   },
 };

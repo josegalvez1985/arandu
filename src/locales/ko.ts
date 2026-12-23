@@ -155,6 +155,7 @@ export const ko: Copy = {
     frontendBadge: "API 연동 준비가 된 프런트엔드",
     formNote:
       "REST API가 연결되면 전송이 활성화됩니다. 현재는 어떤 데이터도 전송하거나 저장하지 않습니다.",
+    formNoteConnected: "입력하신 정보는 문의에 답변하는 데에만 사용합니다.",
     name: "이름",
     namePlaceholder: "이름을 입력하세요",
     email: "이메일",
@@ -171,7 +172,7 @@ export const ko: Copy = {
     readyTitle: "입력하신 정보가 준비되었습니다.",
     readyText: "유효성 검사를 통과했습니다. API가 아직 연결되지 않아 메시지는 전송되지 않았습니다.",
     sentTitle: "Aguyje(감사합니다). 문의를 보냈습니다.",
-    sentText: "API로부터 정상 확인을 받았습니다.",
+    sentText: "문의가 접수되었습니다. 남겨 주신 이메일로 답변드리겠습니다.",
     errorTitle: "전송하지 못했습니다.",
     errorText:
       "연결 상태를 확인하고 다시 시도해 주세요. 입력하신 정보는 양식에 그대로 남아 있습니다.",
@@ -198,6 +199,7 @@ export const ko: Copy = {
     farewell: "Jajotopata",
     farewellGloss: "곧 다시 만나요",
     rights: "모든 권리 보유.",
+    visits: "방문 수",
     socialPending: "공식 채널은 곧 공개됩니다.",
   },
 };

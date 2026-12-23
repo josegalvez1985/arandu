@@ -164,6 +164,7 @@ export const de: Copy = {
     frontendBadge: "FRONTEND BEREIT FÜR API",
     formNote:
       "Der Versand wird aktiviert, sobald die REST-API angebunden ist. Derzeit werden keine Daten gesendet oder gespeichert.",
+    formNoteConnected: "Wir verwenden Ihre Daten nur, um Ihre Anfrage zu beantworten.",
     name: "Name",
     namePlaceholder: "Ihr Name",
     email: "E-Mail-Adresse",
@@ -181,7 +182,8 @@ export const de: Copy = {
     readyText:
       "Die Prüfung war erfolgreich. Die Nachricht wurde nicht gesendet, weil die API noch nicht angebunden ist.",
     sentTitle: "Aguyje (danke). Anfrage gesendet.",
-    sentText: "Wir haben die Bestätigung der API erhalten.",
+    sentText:
+      "Wir haben Ihre Anfrage erhalten. Wir antworten Ihnen an die angegebene E-Mail-Adresse.",
     errorTitle: "Senden fehlgeschlagen.",
     errorText:
       "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut. Ihre Angaben sind noch im Formular.",
@@ -209,6 +211,7 @@ export const de: Copy = {
     farewell: "Jajotopata",
     farewellGloss: "Bis bald",
     rights: "Alle Rechte vorbehalten.",
+    visits: "Besuche",
     socialPending: "Offizielle Kanäle folgen in Kürze.",
   },
 };

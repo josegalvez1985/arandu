@@ -1,14 +1,23 @@
 import { ArrowUpRight, Phone } from "lucide-react";
+import { useEffect, useState } from "react";
 
 import { BrandLogo } from "@/components/brand";
 import { NandutiDivider } from "@/components/nanduti";
 import { useLanguage } from "@/hooks/use-language";
 import { copy, phone, socialLinks } from "@/lib/content";
+import { languageCatalog } from "@/lib/languages";
+import { loadVisits } from "@/lib/visits";
 
 export function SiteFooter() {
   const { language } = useLanguage();
   const t = copy[language];
   const year = new Date().getFullYear();
+  // Arranca en null para que el HTML prerenderizado coincida con la hidratación.
+  const [visits, setVisits] = useState<number | null>(null);
+
+  useEffect(() => {
+    void loadVisits().then(setVisits);
+  }, []);
 
   const navigation = [
     { href: "#inicio", label: t.nav.home },
@@ -98,7 +107,19 @@ export function SiteFooter() {
               {t.footer.farewellGloss && ` · ${t.footer.farewellGloss}`}
             </p>
           </div>
-          <p className="shrink-0">© {year} ARANDU. {t.footer.rights}</p>
+          <div className="shrink-0 sm:text-end">
+            <p>
+              © {year} ARANDU. {t.footer.rights}
+            </p>
+            {visits !== null && (
+              <p className="mt-1">
+                {t.footer.visits}:{" "}
+                <bdi>
+                  {new Intl.NumberFormat(languageCatalog[language].htmlLang).format(visits)}
+                </bdi>
+              </p>
+            )}
+          </div>
         </div>
       </div>
     </footer>

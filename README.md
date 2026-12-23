@@ -110,7 +110,34 @@ Los sitios web no requieren enlace a Google Play. Los proyectos Android solo mue
 
 ## Contacto
 
-El formulario envía a `VITE_CONTACT_API_URL` si está definida (variable pública, va al bundle). Sin endpoint no envía nada y no simula un éxito. La API REST NestJS de ARANDU todavía no existe.
+El formulario envía a `VITE_CONTACT_API_URL` si está definida (variable pública, va al bundle). Sin endpoint no envía nada y no simula un éxito. La API REST NestJS de ARANDU todavía no existe; mientras tanto, el endpoint es una aplicación web de Google Apps Script ([`apps-script/contacto.gs`](apps-script/contacto.gs)) que manda cada consulta por correo y no guarda datos.
+
+El navegador envía el JSON como `text/plain` (evita el preflight CORS) y solo muestra "enviada" si la respuesta trae `{"ok": true}`. El script valida los campos, descarta el spam que completa el campo trampa y limita a 10 envíos cada 10 minutos en total. Ese límite no cubre la cuota diaria de correo de la cuenta.
+
+Pasos:
+
+1. En [script.google.com](https://script.google.com), con la cuenta que va a enviar el correo, "Nuevo proyecto". Reemplazar `Código.gs` por el contenido de `apps-script/contacto.gs` y guardar.
+2. "Configuración del proyecto" > "Propiedades de secuencia de comandos": agregar `DESTINATARIO` con el correo que recibe las consultas. No va en el repo.
+3. En el editor, elegir la función `probarEnvio`, "Ejecutar", aceptar los permisos y comprobar que llegue el correo.
+4. "Implementar" > "Nueva implementación" > tipo "Aplicación web". Ejecutar como: "Yo". Quién tiene acceso: "Cualquier usuario". Copiar la URL que termina en `/exec`.
+5. En GitHub, "Settings" > "Secrets and variables" > "Actions" > "Variables": crear `VITE_CONTACT_API_URL` con esa URL y volver a ejecutar el workflow de Pages. En local, definirla antes de `npm run dev` o del build.
+
+Si se edita el script: "Implementar" > "Gestionar implementaciones" > editar la misma implementación > "Versión: Nueva versión" > "Implementar". Así se conserva la URL; guardar no publica los cambios y una implementación nueva cambia la URL.
+
+## Contador de visitas
+
+El footer muestra el total guardado en Firestore (API REST, sin SDK; `src/lib/visits.ts`). Suma una vez por sesión del navegador y solo en `www.arandupy.shop` o `arandupy.shop`; en otros hosts solo lee. Guarda `visitas/total` y un documento por día UTC (`visitas/AAAAMMDD`). Sin configuración no hace solicitudes ni muestra nada. El número es aproximado y manipulable: la API es pública.
+
+Variables (públicas, van al bundle): `VITE_FIREBASE_PROJECT_ID` y `VITE_FIREBASE_API_KEY`.
+
+Pasos en Firebase:
+
+1. Crear un proyecto y una base Firestore con ID `default` (sin paréntesis) en modo producción.
+2. En Firestore, pestaña "Reglas", pegar [`firestore.rules`](firestore.rules) y publicar. O por terminal: `npx -y firebase-tools@latest deploy --only firestore:rules --project <projectId>`.
+3. Registrar una app web y copiar `projectId` y `apiKey`. En Google Cloud conviene restringir la clave a la API de Cloud Firestore y a los dos dominios (referente HTTP).
+4. En GitHub, Settings > Secrets and variables > Actions > Variables, cargar las dos variables y volver a ejecutar el workflow de Pages.
+
+Los totales por día se ven en la consola de Firebase; las reglas no permiten leerlos desde el sitio.
 
 ## Identidad
 

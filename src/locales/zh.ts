@@ -148,6 +148,7 @@ export const zh: Copy = {
     pointTwoText: "根据每个项目的背景和目标设计的技术。",
     frontendBadge: "前端已就绪，待接入 API",
     formNote: "连接 REST API 后才会启用提交功能。目前不会发送或存储任何数据。",
+    formNoteConnected: "您的信息仅用于回复您的咨询。",
     name: "姓名",
     namePlaceholder: "您的姓名",
     email: "电子邮箱",
@@ -164,7 +165,7 @@ export const zh: Copy = {
     readyTitle: "您的信息已准备就绪。",
     readyText: "验证已通过。由于 API 尚未连接，消息并未发送。",
     sentTitle: "Aguyje（谢谢）。咨询已发送。",
-    sentText: "我们已收到 API 的成功确认。",
+    sentText: "我们已收到您的咨询，将回复到您留下的邮箱。",
     errorTitle: "发送失败。",
     errorText: "请检查网络连接后重试。您的信息仍保留在表单中。",
     validation: {
@@ -190,6 +191,7 @@ export const zh: Copy = {
     farewell: "Jajotopata",
     farewellGloss: "再见",
     rights: "保留所有权利。",
+    visits: "访问量",
     socialPending: "官方渠道即将推出。",
   },
 };
