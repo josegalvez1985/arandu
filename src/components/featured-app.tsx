@@ -34,6 +34,8 @@ interface AppShowcaseProps {
   /** false = no montar las imágenes (diapositivas que aún no se van a mostrar). */
   showImages?: boolean;
   className?: string;
+  /** Avisa cuando se abre o cierra una captura en grande. */
+  onZoomChange?: (open: boolean) => void;
 }
 
 // Presentación de una app (texto, puntos, CTA y escenario de capturas). La usan la sección
@@ -47,6 +49,7 @@ export function AppShowcase({
   open,
   showImages = true,
   className,
+  onZoomChange,
 }: AppShowcaseProps) {
   const { language } = useLanguage();
   const t = copy[language].featured;
@@ -74,6 +77,7 @@ export function AppShowcase({
                 alt={alt(phone.i)}
                 shape="portrait"
                 eager={phone.i === 0}
+                onZoomChange={onZoomChange}
                 className={`fan-phone absolute origin-bottom ${phone.float}`}
                 style={
                   {
@@ -93,11 +97,11 @@ export function AppShowcase({
         </div>
       ) : (
         <div className="mx-auto grid w-full max-w-[720px] gap-3 sm:gap-4">
-          {showImages && shots[0] && <ScreenshotFrame shot={shots[0]} alt={alt(0)} shape="landscape" eager />}
+          {showImages && shots[0] && <ScreenshotFrame shot={shots[0]} alt={alt(0)} shape="landscape" eager onZoomChange={onZoomChange} />}
           <div className="grid grid-cols-3 gap-3 sm:gap-4">
             {[1, 2, 3].map((index) => {
               const shot = shots[index];
-              return showImages && shot ? <ScreenshotFrame key={index} shot={shot} alt={alt(index)} shape="landscape" /> : null;
+              return showImages && shot ? <ScreenshotFrame key={index} shot={shot} alt={alt(index)} shape="landscape" onZoomChange={onZoomChange} /> : null;
             })}
           </div>
         </div>
@@ -206,10 +210,11 @@ export function FeaturedApp() {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [zoomed, setZoomed] = useState(false);
 
   // Sin autoplay con prefers-reduced-motion: se navega a mano.
   const autoplay = multiple && !reduced;
-  const playing = autoplay && !userPaused && !hovered && !focused && !hidden && inView;
+  const playing = autoplay && !userPaused && !hovered && !focused && !hidden && !zoomed && inView;
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -267,10 +272,13 @@ export function FeaturedApp() {
     }
   };
 
+  // Los eventos de React atraviesan los portales: se ignoran los gestos sobre la captura ampliada.
   const onPointerDown = (event: PointerEvent) => {
+    if (!event.currentTarget.contains(event.target as Node)) return;
     touchStart.current = event.pointerType === "mouse" ? null : { x: event.clientX, y: event.clientY };
   };
   const onPointerUp = (event: PointerEvent) => {
+    if (!event.currentTarget.contains(event.target as Node)) return;
     const start = touchStart.current;
     touchStart.current = null;
     if (!start) return;
@@ -332,6 +340,7 @@ export function FeaturedApp() {
                       eyebrow={t.eyebrow}
                       open={multiple ? active && seen : undefined}
                       showImages={visited.has(slideIndex)}
+                      onZoomChange={setZoomed}
                       className={cn(
                         "px-5 pt-12 sm:px-12 sm:pt-16 lg:px-16 lg:pt-20",
                         multiple ? "pb-6 sm:pb-8" : "pb-12 sm:pb-16 lg:pb-20",

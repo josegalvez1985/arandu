@@ -8,7 +8,7 @@
 - Showcase `#destacada` (`FeaturedApp`): carousel of `getShowcaseSlides()`, that is real apps with screenshots, `featured` first. It advances every 7 s and pauses on mouse hover, focus inside, hidden tab, section out of view, or the user's pause button. Controls: arrows, progress dots, pause, horizontal swipe and ← →. With `prefers-reduced-motion` there is no autoplay. With 1 app there are no controls; with 0 the section does not render. Screenshots mount when their slide is reached.
 - Catalog cards: "Ver capturas" opens a dialog with the 4 screenshots; "Ver presentación" opens `AppShowcase` in a modal (same component as the showcase). Both appear only when the app has `screenshots`.
 - Stack section: categories and tools are centralized in `src/lib/content.ts`, icons in `src/lib/stack-icons.ts` and concise tool descriptions in `src/lib/stack-tool-details.ts`. Tool cards open an accessible modal with concept, use and category; hover motion and brand icon colors are implemented in `src/components/stack-section.tsx`.
-- Real web projects currently include GESNOVA, Pulso and Lubrimec with confirmed public URLs. Lubrimesys is a real ERP PWA project in Automotive and is recorded without `websiteUrl` when no public link is to be exposed.
+- Real web projects currently include GESNOVA, Pulso, Lubrimec and Lumea with confirmed public URLs. Lubrimesys is a real ERP PWA project in Automotive and is recorded without `websiteUrl` when no public link is to be exposed.
 
 ## Idiomas
 

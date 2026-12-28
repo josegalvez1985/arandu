@@ -128,6 +128,11 @@ function AppCard({ app, index }: { app: DemoApp; index: number }) {
                 </DialogTrigger>
                 <DialogContent
                   closeLabel={t.closeScreenshots}
+                  // Sin esto el foco inicial cae en una captura y el modal abre desplazado.
+                  onOpenAutoFocus={(event) => {
+                    event.preventDefault();
+                    (event.currentTarget as HTMLElement).focus();
+                  }}
                   className="on-dark-scope max-h-[90vh] max-w-[calc(100%-1.5rem)] gap-0 overflow-y-auto rounded-[24px] border-on-dark/10 bg-hero p-0 text-on-dark sm:max-w-[1100px] sm:rounded-[28px]"
                 >
                   <AppShowcase app={app} modal className="px-5 pb-10 pt-14 sm:px-10 sm:pb-12 lg:px-12" />
