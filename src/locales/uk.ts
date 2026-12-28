@@ -112,6 +112,8 @@ export const uk: Copy = {
     ctaNote: "Доступно для Android",
     newTab: "Відкриється в новій вкладці",
     screenshotsLabel: "Знімки екрана {name}",
+    zoomScreenshot: "Збільшити знімок екрана: {alt}",
+    closeZoom: "Закрити",
   },
   solutions: {
     eyebrow: "ТЕХНОЛОГІЧНІ РІШЕННЯ",
@@ -160,8 +162,7 @@ export const uk: Copy = {
     pointTwo: "Рішення під вас",
     pointTwoText: "Технології, дібрані під контекст і цілі кожного проєкту.",
     frontendBadge: "FRONTEND ГОТОВИЙ ДО API",
-    formNote:
-      "Надсилання запрацює після підключення REST API. Зараз дані не надсилаються й не зберігаються.",
+    formNoteConnected: "Ми використовуємо ваші дані лише для відповіді на ваш запит.",
     name: "Ім’я",
     namePlaceholder: "Ваше ім’я",
     email: "Електронна пошта",
@@ -178,7 +179,7 @@ export const uk: Copy = {
     readyTitle: "Дані готові.",
     readyText: "Перевірка пройшла успішно. Повідомлення не надіслано, бо API ще не підключено.",
     sentTitle: "Aguyje (дякуємо). Запит надіслано.",
-    sentText: "Ми отримали успішне підтвердження від API.",
+    sentText: "Ми отримали ваш запит. Ми відповімо на електронну пошту, яку ви вказали.",
     errorTitle: "Не вдалося надіслати.",
     errorText: "Перевірте з’єднання і спробуйте ще раз. Ваші дані залишилися у формі.",
     validation: {
@@ -205,6 +206,7 @@ export const uk: Copy = {
     farewell: "Jajotopata",
     farewellGloss: "До зустрічі",
     rights: "Усі права захищено.",
+    visits: "Відвідування",
     socialPending: "Офіційні канали з’являться незабаром.",
   },
 };

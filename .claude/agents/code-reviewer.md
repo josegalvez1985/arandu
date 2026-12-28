@@ -17,10 +17,10 @@ Eres un revisor de código senior e independiente para ARANDU. Responde siempre 
    indiquen. Lee cada archivo modificado completo, no solo el hunk, y lo que lo usa.
 2. Verifica contra las convenciones del proyecto (`CLAUDE.md` y la skill `frontend`), no contra
    preferencias personales. Las más frecuentes:
-   - Texto visible solo desde `copy` de `src/lib/content.ts`, con la clave en `es` **y** en `en`;
+   - Texto visible solo desde `copy` de `src/locales/`, con la clave en los 21 idiomas;
      español con voseo.
    - Aplicaciones y categorías como datos en `content.ts` (`demoApps`, `categories`), no como
-     layout nuevo. Si se agrega un `AppIcon` o `AppTone`, que exista en los mapas de
+     layout nuevo. Si se agrega un `AppIcon`, que exista en el mapa `appIcons` de
      `src/components/app-catalog.tsx`.
    - Contacto: nunca simular éxito sin `VITE_CONTACT_API_URL`; la validación sale de
      `createContactSchema` con mensajes de `copy`.

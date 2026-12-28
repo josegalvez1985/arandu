@@ -11,6 +11,14 @@ export function detectLanguage(preferred: readonly string[]): Language {
   return fallbackLanguage;
 }
 
+const CRAWLER_PATTERN =
+  /googlebot|google-inspectiontool|googleother|bingbot|duckduckbot|yandex(bot|images)|baiduspider|applebot|facebookexternalhit|twitterbot|linkedinbot/i;
+
+/** Rastreadores de buscadores y vistas previas: deben quedarse en la URL que pidieron. */
+export function isCrawler(userAgent: string): boolean {
+  return CRAWLER_PATTERN.test(userAgent);
+}
+
 /** Idioma elegido a mano por el visitante (localStorage), o null. Solo en el cliente. */
 export function readStoredLanguage(): Language | null {
   try {

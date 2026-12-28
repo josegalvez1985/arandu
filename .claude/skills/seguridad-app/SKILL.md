@@ -10,19 +10,24 @@ informe.
 
 ## Estado actual
 
-- Sitio público sin login, sesiones, usuarios, roles ni base de datos. No reportar esa ausencia
+- Sitio público sin login, sesiones, usuarios ni roles. No hay base de datos del sitio: Firestore solo guarda el contador de visitas (`src/lib/visits.ts`, `firestore.rules`). No reportar esa ausencia
   como falla.
 - La API REST NestJS de ARANDU no existe: lo que dependa de ella (validación del contacto en el
-  servidor, rate limiting, anti-spam, CORS) es riesgo pendiente.
+  servidor, rate limiting, anti-spam, CORS) es riesgo pendiente. Hoy el contacto lo cubre `apps-script/contacto.gs` (campo trampa, límite de envíos y validación propia).
 
 ## Formulario de contacto
 
 - [ ] Validación en el cliente con `createContactSchema` (`src/lib/contact.ts`); recordar que es
-      solo UX: el servidor debe volver a validar.
+      solo UX: el script de Apps Script vuelve a validar (`apps-script/contacto.gs`).
 - [ ] Sin `VITE_CONTACT_API_URL` no se simula éxito (`contact-form.tsx`, estado `ready`).
-- [ ] El cuerpo enviado tiene solo `name`, `email`, `company`, `projectType`, `message`; sin
+- [ ] El cuerpo enviado tiene solo `name`, `email`, `company`, `projectType`, `message` y `hp_trampa` (vacío); sin
       tokens ni datos extra.
 - [ ] El error mostrado al usuario es un texto de `copy`, no la respuesta cruda del servidor.
+
+## Contador de visitas
+
+- [ ] Solo suma 1 en `visitas/total` y en `visitas/AAAAMMDD`; las reglas (`firestore.rules`) no permiten listar, leer los diarios ni borrar.
+- [ ] La API es pública: el número es aproximado y manipulable (aceptado; ver README).
 
 ## Front
 
@@ -39,7 +44,7 @@ informe.
 
 ## Secretos y configuración
 
-- [ ] Las variables `VITE_*` van al bundle y son **públicas**. Nunca una clave privada en ellas.
+- [ ] Las variables `VITE_*` van al bundle y son **públicas**. Nunca una clave privada en ellas. La `apiKey` de Firebase es identificador público: restringirla a Firestore y a los dominios (pendiente).
 - [ ] **Hallazgo abierto:** `.gitignore` no excluye `.env` ni `.env.*`. Agregarlo es un cambio de
       configuración: pedir OK al usuario.
 - [ ] Ningún secreto en el repo ni en informes.

@@ -266,16 +266,6 @@
   animation-delay: calc(var(--i, 0) * 140ms);
 }
 
-.filters-fade {
-  -webkit-mask-image: linear-gradient(to right, black 88%, transparent);
-  mask-image: linear-gradient(to right, black 88%, transparent);
-}
-
-[dir="rtl"] .filters-fade {
-  -webkit-mask-image: linear-gradient(to left, black 88%, transparent);
-  mask-image: linear-gradient(to left, black 88%, transparent);
-}
-
 /* Desvanece el ñandutí del hero hacia el borde interior (izquierda en LTR, derecha en RTL). */
 .nanduti-fade-start {
   -webkit-mask-image: linear-gradient(to left, black, transparent);
@@ -285,14 +275,6 @@
 [dir="rtl"] .nanduti-fade-start {
   -webkit-mask-image: linear-gradient(to right, black, transparent);
   mask-image: linear-gradient(to right, black, transparent);
-}
-
-@media (min-width: 640px) {
-  .filters-fade,
-  [dir="rtl"] .filters-fade {
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
 }
 
 .nav-link {

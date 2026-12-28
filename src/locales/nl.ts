@@ -107,6 +107,8 @@ export const nl: Copy = {
     ctaNote: "Beschikbaar voor Android",
     newTab: "Opent in een nieuw tabblad",
     screenshotsLabel: "Screenshots van {name}",
+    zoomScreenshot: "Screenshot vergroten: {alt}",
+    closeZoom: "Sluiten",
   },
   solutions: {
     eyebrow: "TECHNOLOGISCHE OPLOSSINGEN",
@@ -154,8 +156,7 @@ export const nl: Copy = {
     pointTwo: "Een oplossing op maat",
     pointTwoText: "Technologie afgestemd op de context en de doelen van elk project.",
     frontendBadge: "FRONTEND KLAAR VOOR API",
-    formNote:
-      "Verzenden wordt geactiveerd zodra de REST API is gekoppeld. Er worden momenteel geen gegevens verzonden of opgeslagen.",
+    formNoteConnected: "We gebruiken je gegevens alleen om je aanvraag te beantwoorden.",
     name: "Naam",
     namePlaceholder: "Je naam",
     email: "E-mailadres",
@@ -173,7 +174,8 @@ export const nl: Copy = {
     readyText:
       "De validatie is gelukt. Het bericht is niet verzonden omdat de API nog niet is gekoppeld.",
     sentTitle: "Aguyje (bedankt). Aanvraag verzonden.",
-    sentText: "We hebben een geslaagde bevestiging van de API ontvangen.",
+    sentText:
+      "We hebben je aanvraag ontvangen. We antwoorden op het e-mailadres dat je hebt achtergelaten.",
     errorTitle: "Verzenden mislukt.",
     errorText:
       "Controleer je verbinding en probeer het opnieuw. Je gegevens staan nog in het formulier.",
@@ -201,6 +203,7 @@ export const nl: Copy = {
     farewell: "Jajotopata",
     farewellGloss: "Tot snel",
     rights: "Alle rechten voorbehouden.",
+    visits: "Bezoeken",
     socialPending: "Officiële kanalen volgen binnenkort.",
   },
 };

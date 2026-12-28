@@ -109,6 +109,8 @@ export const gn: Copy = {
     ctaNote: "Oĩ Android guarã",
     newTab: "Oñemoñepyrũ peteĩ pestaña pyahúpe",
     screenshotsLabel: "{name} captura kuéra",
+    zoomScreenshot: "Ampliar captura: {alt}",
+    closeZoom: "Cerrar",
   },
   solutions: {
     eyebrow: "ÑEMYATYRÕ TECNOLÓGICO",
@@ -156,8 +158,7 @@ export const gn: Copy = {
     pointTwo: "Peteĩ ñemyatyrõ nde rembiapo rehe",
     pointTwoText: "Tecnología ojejapóva peteĩteĩ proyecto contexto ha objetivo rehe.",
     frontendBadge: "FRONTEND OĨ API GUARÃ",
-    formNote:
-      "Pe ñemondo ojemyandýta API REST ojoajúrõ. Ko'ágã ndojeguerahái ni ojeñongatu marandu.",
+    formNoteConnected: "Usamos tus datos solo para responder tu consulta.",
     name: "Téra",
     namePlaceholder: "Nde téra",
     email: "Correo electrónico",
@@ -174,7 +175,7 @@ export const gn: Copy = {
     readyTitle: "Pe marandu oĩma.",
     readyText: "Pe validación ojejapo porã. Pe marandu noñemondói API oñemoĩ'ỹgui gueteri.",
     sentTitle: "Aguyje. Consulta oñemondo.",
-    sentText: "Roguerekóma API marandu ojeporãva.",
+    sentText: "Recibimos tu consulta. Te vamos a responder al correo que nos dejaste.",
     errorTitle: "Ndaikatúi oñemondo.",
     errorText: "Ehecha ne conexión ha eha'ã jey. Ne marandu opyta formulario-pe.",
     validation: {
@@ -201,6 +202,7 @@ export const gn: Copy = {
     farewell: "Jajotopata",
     farewellGloss: "",
     rights: "Opaite derecho ojeñongatu.",
+    visits: "Visitas",
     socialPending: "Canal oficial oútava.",
   },
 };

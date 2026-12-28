@@ -104,6 +104,8 @@ export const id: Copy = {
     ctaNote: "Tersedia untuk Android",
     newTab: "Terbuka di tab baru",
     screenshotsLabel: "Tangkapan layar {name}",
+    zoomScreenshot: "Perbesar tangkapan layar: {alt}",
+    closeZoom: "Tutup",
   },
   solutions: {
     eyebrow: "SOLUSI TEKNOLOGI",
@@ -151,7 +153,7 @@ export const id: Copy = {
     pointTwo: "Solusi yang disesuaikan",
     pointTwoText: "Teknologi yang dirancang sesuai konteks dan tujuan setiap proyek.",
     frontendBadge: "FRONTEND SIAP UNTUK API",
-    formNote: "Pengiriman akan aktif setelah REST API terhubung. Saat ini tidak ada data yang dikirim atau disimpan.",
+    formNoteConnected: "Kami menggunakan data Anda hanya untuk menjawab pertanyaan Anda.",
     name: "Nama",
     namePlaceholder: "Nama Anda",
     email: "Alamat email",
@@ -168,7 +170,7 @@ export const id: Copy = {
     readyTitle: "Data Anda sudah siap.",
     readyText: "Validasi berhasil. Pesan tidak dikirim karena API belum terhubung.",
     sentTitle: "Aguyje (terima kasih). Pertanyaan terkirim.",
-    sentText: "Kami menerima konfirmasi berhasil dari API.",
+    sentText: "Kami sudah menerima pertanyaan Anda. Kami akan membalas ke email yang Anda berikan.",
     errorTitle: "Gagal mengirim.",
     errorText: "Periksa koneksi Anda dan coba lagi. Data Anda masih ada di formulir.",
     validation: {
@@ -194,6 +196,7 @@ export const id: Copy = {
     farewell: "Jajotopata",
     farewellGloss: "Sampai jumpa",
     rights: "Hak cipta dilindungi undang-undang.",
+    visits: "Kunjungan",
     socialPending: "Kanal resmi segera hadir.",
   },
 };

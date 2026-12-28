@@ -112,6 +112,8 @@ export const ru: Copy = {
     ctaNote: "Доступно для Android",
     newTab: "Откроется в новой вкладке",
     screenshotsLabel: "Скриншоты {name}",
+    zoomScreenshot: "Увеличить скриншот: {alt}",
+    closeZoom: "Закрыть",
   },
   solutions: {
     eyebrow: "ТЕХНОЛОГИЧЕСКИЕ РЕШЕНИЯ",
@@ -160,8 +162,7 @@ export const ru: Copy = {
     pointTwo: "Решение под вас",
     pointTwoText: "Технологии, подобранные под контекст и цели каждого проекта.",
     frontendBadge: "FRONTEND ГОТОВ К API",
-    formNote:
-      "Отправка заработает после подключения REST API. Сейчас данные не отправляются и не сохраняются.",
+    formNoteConnected: "Мы используем ваши данные только для ответа на ваш запрос.",
     name: "Имя",
     namePlaceholder: "Ваше имя",
     email: "Электронная почта",
@@ -178,7 +179,7 @@ export const ru: Copy = {
     readyTitle: "Данные готовы.",
     readyText: "Проверка прошла успешно. Сообщение не отправлено, потому что API ещё не подключён.",
     sentTitle: "Aguyje (спасибо). Запрос отправлен.",
-    sentText: "Мы получили успешное подтверждение от API.",
+    sentText: "Мы получили ваш запрос. Мы ответим на электронную почту, которую вы указали.",
     errorTitle: "Не удалось отправить.",
     errorText: "Проверьте подключение и попробуйте ещё раз. Ваши данные остались в форме.",
     validation: {
@@ -205,6 +206,7 @@ export const ru: Copy = {
     farewell: "Jajotopata",
     farewellGloss: "До скорой встречи",
     rights: "Все права защищены.",
+    visits: "Посещения",
     socialPending: "Официальные каналы скоро появятся.",
   },
 };

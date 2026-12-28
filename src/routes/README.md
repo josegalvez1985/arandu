@@ -9,8 +9,7 @@ is `src/routes/__root.tsx`.
 
 | File | URL |
 | --- | --- |
-| `index.tsx` | `/` |
-| `{-$lang}.tsx` | `/` y `/pt`, `/gn`, `/en`... (idioma opcional; es en la raíz). Hoy es la única ruta: no hay `index.tsx` |
+| `{-$lang}.tsx` | `/` (es) y `/pt`, `/gn`, `/en`... (idioma opcional). Es la home y hoy la única ruta. `/es` redirige a `/`; idioma desconocido → notFound |
 | `about.tsx` | `/about` |
 | `users/index.tsx` | `/users` |
 | `users/$id.tsx` | `/users/:id` (dynamic — bare `$`, no curly braces) |

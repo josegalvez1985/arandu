@@ -105,6 +105,8 @@ export const ja: Copy = {
     ctaNote: "Android版を提供中",
     newTab: "新しいタブで開きます",
     screenshotsLabel: "{name}のスクリーンショット",
+    zoomScreenshot: "スクリーンショットを拡大: {alt}",
+    closeZoom: "閉じる",
   },
   solutions: {
     eyebrow: "テクノロジーソリューション",
@@ -153,8 +155,7 @@ export const ja: Copy = {
     pointTwo: "オーダーメイドのソリューション",
     pointTwoText: "プロジェクトごとの状況と目標に合わせて設計するテクノロジー。",
     frontendBadge: "フロントエンドはAPI接続準備済み",
-    formNote:
-      "送信機能はREST APIの接続後に有効になります。現在、データの送信や保存は行われません。",
+    formNoteConnected: "ご入力いただいた情報は、お問い合わせへの返信にのみ使用します。",
     name: "お名前",
     namePlaceholder: "お名前",
     email: "メールアドレス",
@@ -172,7 +173,7 @@ export const ja: Copy = {
     readyText:
       "入力チェックは完了しました。APIがまだ接続されていないため、メッセージは送信されていません。",
     sentTitle: "Aguyje（ありがとうございます）。お問い合わせを送信しました。",
-    sentText: "APIから正常な確認を受け取りました。",
+    sentText: "お問い合わせを受け付けました。ご入力いただいたメールアドレス宛てに返信いたします。",
     errorTitle: "送信できませんでした。",
     errorText: "接続を確認して、もう一度お試しください。入力内容はフォームに残っています。",
     validation: {
@@ -199,6 +200,7 @@ export const ja: Copy = {
     farewell: "Jajotopata",
     farewellGloss: "またお会いしましょう",
     rights: "無断転載を禁じます。",
+    visits: "訪問数",
     socialPending: "公式チャンネルは近日公開予定です。",
   },
 };

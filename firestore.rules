@@ -1,0 +1,27 @@
+rules_version = '2';
+
+// Contador de visitas (src/lib/visits.ts). Todo lo que no se permite acá queda denegado.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /visitas/{id} {
+      // "total" o el día actual en UTC como AAAAMMDD.
+      function contable() {
+        return id == 'total' || id == string(
+          request.time.year() * 10000 + request.time.month() * 100 + request.time.day()
+        );
+      }
+
+      allow get: if id == 'total';
+
+      allow create: if contable()
+        && request.resource.data.keys().hasOnly(['count'])
+        && request.resource.data.count is int
+        && request.resource.data.count == 1;
+
+      allow update: if contable()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count'])
+        && request.resource.data.count is int
+        && request.resource.data.count == resource.data.count + 1;
+    }
+  }
+}

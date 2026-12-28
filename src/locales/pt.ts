@@ -107,6 +107,8 @@ export const pt: Copy = {
     ctaNote: "Disponível para Android",
     newTab: "Abre em uma nova aba",
     screenshotsLabel: "Capturas de tela de {name}",
+    zoomScreenshot: "Ampliar captura de tela: {alt}",
+    closeZoom: "Fechar",
   },
   solutions: {
     eyebrow: "SOLUÇÕES TECNOLÓGICAS",
@@ -154,7 +156,7 @@ export const pt: Copy = {
     pointTwo: "Uma solução sob medida",
     pointTwoText: "Tecnologia pensada de acordo com o contexto e os objetivos de cada projeto.",
     frontendBadge: "FRONTEND PRONTO PARA API",
-    formNote: "O envio será ativado quando a API REST for conectada. No momento, nenhum dado é enviado nem armazenado.",
+    formNoteConnected: "Usamos seus dados apenas para responder à sua consulta.",
     name: "Nome",
     namePlaceholder: "Seu nome",
     email: "E-mail",
@@ -171,7 +173,7 @@ export const pt: Copy = {
     readyTitle: "Os dados estão prontos.",
     readyText: "A validação funcionou. A mensagem não foi enviada porque a API ainda não está conectada.",
     sentTitle: "Aguyje (obrigado). Consulta enviada.",
-    sentText: "Recebemos a confirmação da API com sucesso.",
+    sentText: "Recebemos sua consulta. Vamos responder no e-mail que você nos deixou.",
     errorTitle: "Não foi possível enviar.",
     errorText: "Verifique sua conexão e tente novamente. Seus dados continuam no formulário.",
     validation: {
@@ -198,6 +200,7 @@ export const pt: Copy = {
     farewell: "Jajotopata",
     farewellGloss: "Até breve",
     rights: "Todos os direitos reservados.",
+    visits: "Visitas",
     socialPending: "Canais oficiais em breve.",
   },
 };

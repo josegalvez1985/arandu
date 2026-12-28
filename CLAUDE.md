@@ -19,15 +19,15 @@
 
 ## Proyecto
 
-Sitio corporativo multilingüe de ARANDU: TanStack Start + React 19 + Tailwind 4 + shadcn/Radix, Vite, Vitest. Una sola página: `src/routes/index.tsx` → `src/components/home-page.tsx`. La interfaz está en 21 idiomas.
+Sitio corporativo multilingüe de ARANDU: TanStack Start + React 19 + Tailwind 4 + shadcn/Radix, Vite, Vitest. Una sola página: la ruta `src/routes/{-$lang}.tsx` (idioma opcional) → `src/components/home-page.tsx`. La interfaz está en 21 idiomas.
 
-- **Copy y datos:** los textos de interfaz viven en `src/locales/` y los registros de aplicaciones (reales y demo) en `src/lib/content.ts`, para que nuevas aplicaciones o categorías no requieran cambios de layout. No escribir texto visible directamente en los componentes. La interfaz en español usa voseo.
-- **Proyectos reales:** GESNOVA y Lumea (Empresas), Pulso (Música) y Lubrimec (Automotores) usan fichas reales con capturas horizontales, presentación localizada y enlaces públicos confirmados por el usuario.
+- **Copy y datos:** los textos de interfaz viven en `src/locales/` y los registros de aplicaciones (`demoApps`) en `src/lib/content.ts`, para que nuevas aplicaciones o categorías no requieran cambios de layout. No escribir texto visible directamente en los componentes. La interfaz en español usa voseo.
+- **Proyectos reales** (todos en `demoApps`): SetList Tempo, TuSolo, Mi Sueldo, LubriAuto, Fluye y Turno Wash (Android, capturas verticales); GESNOVA, Pulso, Lubrimec y Lumea (web, capturas horizontales; Lumea, web PWA, Android e iOS en Empresas); Lubrimesys, CarTech 360, CTELL, Juventud con Valores y Josias Muebles (web, horizontales); Facilitadores y Ctell Profes (app móvil, verticales, `internal`). Con enlace: SetList Tempo y TuSolo (Google Play), GESNOVA, Pulso, Lubrimec y Lumea (sitios confirmados por el usuario). CarTech 360, CTELL, Juventud con Valores, Josias Muebles, Facilitadores y Ctell Profes no publican enlace por pedido explícito. Detalle en [`README.md`](README.md) ("Proyectos reales cargados").
 - **Stack:** las categorías/herramientas viven en `src/lib/content.ts`, los iconos en `src/lib/stack-icons.ts` y los detalles conceptuales en `src/lib/stack-tool-details.ts`. Las tarjetas abren un modal y respetan movimiento reducido.
-- **Contacto:** el formulario envía a `VITE_CONTACT_API_URL` (opcional) hasta que exista la API REST NestJS de ARANDU. Nunca simular un envío exitoso si no hay endpoint configurado.
-- **Backend y base de datos:** todavía no existen. No crear migraciones, esquemas, ORM ni endpoints sin definirlo antes con el usuario.
+- **Contacto:** el formulario envía a `VITE_CONTACT_API_URL` (opcional): hoy, la aplicación web de Google Apps Script de `apps-script/contacto.gs` (manda la consulta por correo), hasta que exista la API REST NestJS de ARANDU. Nunca simular un envío exitoso si no hay endpoint configurado.
+- **Backend y base de datos:** no hay backend propio ni API NestJS todavía. Firestore solo guarda el contador de visitas (`src/lib/visits.ts`, `firestore.rules`). No crear migraciones, esquemas, ORM ni endpoints sin definirlo antes con el usuario.
 - **Archivos generados:** no editar `src/routeTree.gen.ts` ni ningún archivo cuya cabecera diga que es autogenerado.
-- **Secretos:** nunca en el repo. Las variables `VITE_*` van al bundle y son públicas. No leer `.env` ni `.env.*`.
+- **Secretos:** nunca en el repo. Las variables `VITE_*` (`VITE_CONTACT_API_URL`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_API_KEY`) van al bundle y son públicas. No leer `.env` ni `.env.*`.
 - **Identidad visual:** paleta paraguaya con tokens en `src/styles.css`; detalle y reglas en `AGENTS.md` ("Visual identity"). Rojo solo en botones de acción, nunca como superficie ni texto dominante. Sin bandera grande, escudo, religión, guerras ni imágenes indígenas decorativas. El ñandutí (`src/lib/nanduti.ts`, `src/components/nanduti.tsx`) es el único símbolo protagonista, con máximo uno grande por viewport y nada detrás del formulario.
 - **Guaraní:** solo las expresiones verificadas, con `lang="gn"` y traducción visible. Frases nuevas: validar con un hablante nativo antes de publicar.
 - **Contenido:** no inventar testimonios, fotos, precios ni casos.
@@ -42,5 +42,8 @@ Gestor: npm (`package-lock.json`; bun no está instalado en esta máquina, aunqu
 | Lint (ESLint + Prettier) | `npm run lint` |
 | Type-check (no hay script) | `npx tsc --noEmit` |
 | Build | `npm run build` |
+| Build de Pages (lo que corre el workflow) | `npm run build:pages` |
 | Servidor local / vista del build | `npm run dev` / `npm run preview` |
 | Formatear | `npm run format` |
+
+En Windows, `npm run test` debe correr con la ruta en unidad mayúscula (`C:\...`); con `c:\` falla todo con `reading 'config'`. Estado en `roadmap.md`.

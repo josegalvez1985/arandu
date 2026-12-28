@@ -104,6 +104,8 @@ export const hi: Copy = {
     ctaNote: "Android के लिए उपलब्ध",
     newTab: "नए टैब में खुलता है",
     screenshotsLabel: "{name} के स्क्रीनशॉट",
+    zoomScreenshot: "स्क्रीनशॉट बड़ा करें: {alt}",
+    closeZoom: "बंद करें",
   },
   solutions: {
     eyebrow: "तकनीकी समाधान",
@@ -151,7 +153,7 @@ export const hi: Copy = {
     pointTwo: "आपके अनुरूप समाधान",
     pointTwoText: "हर प्रोजेक्ट के संदर्भ और लक्ष्यों के अनुसार डिज़ाइन की गई तकनीक।",
     frontendBadge: "फ्रंटएंड API के लिए तैयार",
-    formNote: "REST API जुड़ने पर भेजने की सुविधा सक्रिय होगी। अभी कोई डेटा न भेजा जाता है, न सहेजा जाता है।",
+    formNoteConnected: "हम आपकी जानकारी का उपयोग केवल आपकी पूछताछ का जवाब देने के लिए करते हैं।",
     name: "नाम",
     namePlaceholder: "आपका नाम",
     email: "ईमेल पता",
@@ -168,7 +170,7 @@ export const hi: Copy = {
     readyTitle: "आपकी जानकारी तैयार है।",
     readyText: "सत्यापन सफल रहा। संदेश नहीं भेजा गया, क्योंकि API अभी जुड़ा नहीं है।",
     sentTitle: "Aguyje (धन्यवाद)। पूछताछ भेज दी गई।",
-    sentText: "हमें API से सफल पुष्टि मिली है।",
+    sentText: "हमें आपकी पूछताछ मिल गई है। हम आपके दिए गए ईमेल पर जवाब देंगे।",
     errorTitle: "भेजा नहीं जा सका।",
     errorText: "अपना कनेक्शन जाँचें और फिर से कोशिश करें। आपकी जानकारी फ़ॉर्म में सुरक्षित है।",
     validation: {
@@ -194,6 +196,7 @@ export const hi: Copy = {
     farewell: "Jajotopata",
     farewellGloss: "फिर मिलेंगे",
     rights: "सर्वाधिकार सुरक्षित।",
+    visits: "विज़िट",
     socialPending: "आधिकारिक चैनल जल्द आ रहे हैं।",
   },
 };

@@ -17,7 +17,7 @@ Eres el QA de ARANDU. Responde siempre en español.
    `npm run test`, y `npm run build` si se tocó configuración, rutas o dependencias. Ver
    `validar-cambios`.
 2. **Tests**: los actuales están en `src/test/` (`arandu-rules.test.ts`: filtro del catálogo y
-   validación del contacto; `app-routing.test.tsx`: la ruta `/` existe; `setup.ts`). Si el
+   validación del contacto; `app-routing.test.tsx`: la ruta `/` existe; `i18n.test.ts`, `screenshot-zoom.test.tsx`, `stack.test.ts`, `visits.test.ts`, `contact-form.test.tsx`; `setup.ts`). Si el
    cambio tiene lógica (filtros, `normalizeCategory`, esquema de contacto, claves de `copy`),
    agrega tests ahí o junto al archivo (`*.test.ts(x)`), con Testing Library consultando por rol
    y nombre accesible. Mockea `fetch` con `vi.stubGlobal` para el envío del contacto.

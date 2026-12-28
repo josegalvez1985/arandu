@@ -25,6 +25,14 @@ describe("ARANDU application catalog", () => {
     expect(result.every((app) => app.category === "music")).toBe(true);
   });
 
+  it("returns only education applications, including Juventud con Valores", () => {
+    const result = filterDemoApps("education");
+
+    expect(result.length).toBeGreaterThan(0);
+    expect(result.every((app) => app.category === "education")).toBe(true);
+    expect(result.some((app) => app.id === "juventud-con-valores")).toBe(true);
+  });
+
   it("includes at least one real application with a Google Play link", () => {
     expect(demoApps.some((app) => app.playStoreUrl)).toBe(true);
   });

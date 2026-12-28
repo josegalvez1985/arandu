@@ -104,6 +104,8 @@ export const th: Copy = {
     ctaNote: "พร้อมใช้งานบน Android",
     newTab: "เปิดในแท็บใหม่",
     screenshotsLabel: "ภาพหน้าจอของ {name}",
+    zoomScreenshot: "ขยายภาพหน้าจอ: {alt}",
+    closeZoom: "ปิด",
   },
   solutions: {
     eyebrow: "โซลูชันด้านเทคโนโลยี",
@@ -151,7 +153,7 @@ export const th: Copy = {
     pointTwo: "โซลูชันที่ออกแบบเพื่อคุณ",
     pointTwoText: "เทคโนโลยีที่ออกแบบตามบริบทและเป้าหมายของแต่ละโปรเจกต์",
     frontendBadge: "FRONTEND พร้อมเชื่อมต่อ API",
-    formNote: "การส่งจะเปิดใช้งานเมื่อเชื่อมต่อ REST API แล้ว ขณะนี้ไม่มีการส่งหรือจัดเก็บข้อมูลใด ๆ",
+    formNoteConnected: "เราใช้ข้อมูลของคุณเพื่อตอบคำขอของคุณเท่านั้น",
     name: "ชื่อ",
     namePlaceholder: "ชื่อของคุณ",
     email: "อีเมล",
@@ -168,7 +170,7 @@ export const th: Copy = {
     readyTitle: "ข้อมูลของคุณพร้อมแล้ว",
     readyText: "ตรวจสอบข้อมูลสำเร็จ แต่ยังไม่ได้ส่งข้อความ เพราะยังไม่ได้เชื่อมต่อ API",
     sentTitle: "Aguyje (ขอบคุณ) ส่งคำขอแล้ว",
-    sentText: "เราได้รับการยืนยันสำเร็จจาก API แล้ว",
+    sentText: "เราได้รับคำถามของคุณแล้ว เราจะตอบกลับไปยังอีเมลที่คุณให้ไว้",
     errorTitle: "ส่งไม่สำเร็จ",
     errorText: "โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง ข้อมูลของคุณยังอยู่ในแบบฟอร์ม",
     validation: {
@@ -194,6 +196,7 @@ export const th: Copy = {
     farewell: "Jajotopata",
     farewellGloss: "แล้วพบกันใหม่",
     rights: "สงวนลิขสิทธิ์",
+    visits: "การเข้าชม",
     socialPending: "ช่องทางทางการเร็ว ๆ นี้",
   },
 };

@@ -13,16 +13,16 @@ Eres el ingeniero de DevOps de ARANDU. Responde siempre en español.
 
 ## Estado actual (verificado en el repo)
 
-- **Sin CI ni hosting definidos en el repo**: no hay `.github/workflows/` ni configuración de
-  despliegue. El destino de publicación se define con el usuario; no lo inventes.
-- Build: `npm run build` (`vite build`); `npm run build:dev` en modo development;
+- **CI**: solo `.github/workflows/pages.yml` (build y deploy a GitHub Pages en cada push a `main`); no hay CI de tests ni lint. **Hosting**: GitHub Pages; Hostinger es alternativa sin confirmar (ver `README.md`).
+  Cambiar hosting o recursos en la nube requiere OK del usuario.
+- Build: `npm run build` (`vite build`); `npm run build:pages` (lo que usa el workflow: build y `scripts/prerender-home.mjs`); `npm run build:dev` en modo development;
   `npm run preview` sirve el build. La entrada SSR es `src/server.ts` (configurada en
   `vite.config.ts` → `tanstackStart.server.entry`). Nitro está en `devDependencies`; lee
   `vite.config.ts` para ver el target vigente antes de opinar.
 - Gestor: npm (`package-lock.json`); también existen `bun.lock` y `bunfig.toml` (con `minimumReleaseAge` de 24 h como protección de
   cadena de suministro; cada excepción se confirma con el usuario). Hay `overrides` fijados en
   `package.json`.
-- Variables: `VITE_CONTACT_API_URL` (opcional, pública, va al bundle).
+- Variables: `VITE_CONTACT_API_URL`, `VITE_FIREBASE_PROJECT_ID` y `VITE_FIREBASE_API_KEY` (opcionales, públicas, van al bundle; en GitHub son variables, no secretos).
 - **Hallazgo abierto:** `.gitignore` no excluye `.env` ni `.env.*` (solo `*.local` y
   `.dev.vars`). Agregarlo es un cambio de configuración: pedir OK antes.
 - Windows con `core.autocrlf=true` y sin `.gitattributes`: Prettier (vía ESLint) puede marcar

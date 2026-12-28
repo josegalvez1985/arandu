@@ -105,6 +105,8 @@ export const he: Copy = {
     ctaNote: "זמין ל-Android",
     newTab: "נפתח בכרטיסייה חדשה",
     screenshotsLabel: "צילומי מסך של {name}",
+    zoomScreenshot: "הגדלת צילום המסך: {alt}",
+    closeZoom: "סגירה",
   },
   solutions: {
     eyebrow: "פתרונות טכנולוגיים",
@@ -149,7 +151,7 @@ export const he: Copy = {
     pointTwo: "פתרון בהתאמה אישית",
     pointTwoText: "טכנולוגיה שמתוכננת לפי ההקשר והיעדים של כל פרויקט.",
     frontendBadge: "ממשק מוכן לחיבור API",
-    formNote: "השליחה תופעל עם חיבור ה-REST API. כרגע לא נשלחים ולא נשמרים נתונים.",
+    formNoteConnected: "אנו משתמשים בפרטים שלכם רק כדי להשיב לפנייתכם.",
     name: "שם",
     namePlaceholder: "השם שלכם",
     email: "כתובת אימייל",
@@ -166,7 +168,7 @@ export const he: Copy = {
     readyTitle: "הפרטים מוכנים.",
     readyText: "האימות עבד. ההודעה לא נשלחה כי ה-API עדיין לא מחובר.",
     sentTitle: "Aguyje (תודה). הפנייה נשלחה.",
-    sentText: "קיבלנו אישור תקין מה-API.",
+    sentText: "קיבלנו את הפנייה שלכם. נחזור אליכם למייל שהשארתם.",
     errorTitle: "השליחה נכשלה.",
     errorText: "בדקו את החיבור ונסו שוב. הפרטים שלכם עדיין בטופס.",
     validation: {
@@ -192,6 +194,7 @@ export const he: Copy = {
     farewell: "Jajotopata",
     farewellGloss: "להתראות בקרוב",
     rights: "כל הזכויות שמורות.",
+    visits: "ביקורים",
     socialPending: "ערוצים רשמיים בקרוב.",
   },
 };

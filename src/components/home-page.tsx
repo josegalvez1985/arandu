@@ -148,7 +148,7 @@ export function HomePage() {
                   {t.hero.description}
                 </p>
 
-                <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                   {whatsappUrl ? (
                     <>
                       <a
@@ -177,15 +177,15 @@ export function HomePage() {
                         {t.hero.primaryCta}
                         <ArrowRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
                       </a>
-                      <a
-                        href="#aplicaciones"
-                        className="inline-flex h-13 items-center justify-center gap-2 rounded-full border border-on-dark/40 bg-on-dark/5 px-6 text-sm font-semibold text-on-dark transition-all hover:-translate-y-0.5 hover:bg-on-dark/10"
-                      >
-                        {t.hero.secondaryCta}
-                        <ArrowDown className="h-4 w-4" aria-hidden="true" />
-                      </a>
                     </>
                   )}
+                  <a
+                    href="#aplicaciones"
+                    className="inline-flex h-13 items-center justify-center gap-2 rounded-full border border-on-dark/40 bg-on-dark/5 px-6 text-sm font-semibold text-on-dark transition-all hover:-translate-y-0.5 hover:bg-on-dark/10"
+                  >
+                    {t.hero.secondaryCta}
+                    <ArrowDown className="h-4 w-4" aria-hidden="true" />
+                  </a>
                 </div>
 
                 <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3">

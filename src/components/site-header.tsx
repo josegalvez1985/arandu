@@ -1,4 +1,4 @@
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowUpRight, Languages, Menu, X } from "lucide-react";
 
 import { BrandLogo } from "@/components/brand";
@@ -24,6 +24,27 @@ export function SiteHeader() {
   );
   const { language, setLanguage } = useLanguage();
   const t = copy[language];
+  const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      // defaultPrevented: Escape ya lo usó otra capa (selector de idioma).
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      setMenuOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [menuOpen]);
 
   const navigation = [
     { href: "#inicio", label: t.nav.home },
@@ -36,6 +57,7 @@ export function SiteHeader() {
 
   return (
     <header
+      ref={headerRef}
       data-testid="site-header"
       data-hydrated={hydrated ? "true" : "false"}
       className="on-dark-scope fixed inset-x-0 top-0 z-50 border-b border-on-dark/10 bg-nav/90 text-on-dark backdrop-blur-xl"
@@ -102,6 +124,7 @@ export function SiteHeader() {
           </a>
 
           <button
+            ref={menuButtonRef}
             type="button"
             aria-label={menuOpen ? t.menuClose : t.menuOpen}
             aria-expanded={menuOpen}
@@ -115,7 +138,7 @@ export function SiteHeader() {
       </div>
 
       {menuOpen && (
-        <div id="mobile-navigation" className="border-t border-on-dark/10 bg-nav px-5 py-6 lg:hidden">
+        <div id="mobile-navigation" className="max-h-[calc(100dvh-77px)] overflow-y-auto overscroll-contain border-t border-on-dark/10 bg-nav px-5 py-6 lg:hidden">
           <nav className="mx-auto flex max-w-[1280px] flex-col" aria-label={t.nav.home}>
             {navigation.map((item, index) => (
               <a
