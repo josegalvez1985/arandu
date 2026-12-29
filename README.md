@@ -93,14 +93,14 @@ Proyectos reales cargados:
 - CTELL: sistema administrativo web (PWA) del mismo código que CarTech 360 (repo `ctell-admin-hub`), presentado por su uso en CTELL, empresa del área educativa: profesores, instituciones, asistencias y marcaciones, reportes de actividades con evidencias, justificaciones de ausencia, manuales por grado y asistente IA. En categoría Educación, capturas horizontales (1600×762), ícono y sin enlace público por pedido del dueño (`websiteUrl` y `playStoreUrl` en `null`). Captura 2 con foto, nombre, cédula, usuario y teléfono de profesores pixelados.
 - Ctell Profes: app móvil (Expo / React Native) de los profesores de CTELL, en categoría Educación, capturas verticales (720×1351), ícono (logo CTELL) y uso interno sin publicación pública (`internal: true`; `websiteUrl` y `playStoreUrl` en `null`). Repo aparte `ctell-prof-track`, para Android e iOS. Las capturas usan datos ficticios generados por `assets/generar-capturas.mjs`, por eso no se pixelaron; las de 1080×2160 llevan margen lateral en vez de recorte.
 - Lubrimesys: ERP administrativo web PWA en categoría Automotores, capturas horizontales y sin enlace público configurable en la ficha.
-- Turno Wash: app Android de gestión de lavaderos en categoría Empresas, capturas verticales (720×1351) e ícono; Google Play pendiente (`playStoreUrl` y `websiteUrl` en `null`). Captura 4 con el correo del dueño tapado.
+- Turno Wash: app Android de gestión de lavaderos en categoría Empresas, capturas verticales (720×1351) e ícono; sitio `https://turnowash.arandupy.workers.dev/`; Google Play pendiente (`playStoreUrl: null`). Captura 4 con el correo del dueño tapado.
 - LubriAuto: app Android de mantenimiento de vehículos en categoría Automotores, capturas verticales y sin enlace (todavía no publicada en Google Play).
 - Lumea: sistema web (PWA), Android e iOS para centros de estética en categoría Empresas, capturas horizontales y sitio `https://lumea-app.arandupy.workers.dev/ingresar`.
 - SetList Tempo (Música, Android, capturas verticales, enlace a Google Play, `featured`) y TuSolo (Música, Android, capturas verticales, enlace a Google Play).
 - Mi Sueldo: app Android de finanzas personales (ingresos y gastos del mes) en categoría Finanzas, capturas verticales y sin enlace en la ficha (`playStoreUrl` y `websiteUrl` en `null`).
 - Fluye: agenda personal Android (tareas por día con calendario, avisos y notas; datos en el teléfono) en categoría Productividad, capturas verticales y sin enlace en la ficha (`playStoreUrl` y `websiteUrl` en `null`).
 
-Los sitios web no requieren enlace a Google Play. Los proyectos Android solo muestran enlace a la tienda cuando `playStoreUrl` es una URL publicada.
+Los sitios web no requieren enlace a Google Play. Los proyectos Android solo muestran enlace a la tienda cuando `playStoreUrl` es una URL publicada. La etiqueta "Google Play · pendiente" aparece solo en fichas verticales sin enlace de tienda, sin `websiteUrl` y sin `internal` (`src/components/app-catalog.tsx`); por eso Turno Wash, que ya tiene sitio, no la muestra.
 
 ## WhatsApp
 

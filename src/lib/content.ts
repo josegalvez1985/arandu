@@ -1926,7 +1926,7 @@ export const demoApps: DemoApp[] = [
       he: "Android",
     },
     playStoreUrl: null,
-    websiteUrl: null,
+    websiteUrl: "https://turnowash.arandupy.workers.dev/",
     image: "/proyectos/turno-wash.png",
     screenshotShape: "portrait",
     showcase: {
