@@ -5171,7 +5171,7 @@ export const demoApps: DemoApp[] = [
       he: "Web (PWA), Android, iOS",
     },
     playStoreUrl: null,
-    websiteUrl: "https://lumea-app.jose-jgalvez.workers.dev/ingresar",
+    websiteUrl: "https://lumea-app.arandupy.workers.dev/ingresar",
     image: "/proyectos/lumea.png",
     screenshots: [
       {

@@ -95,7 +95,7 @@ Proyectos reales cargados:
 - Lubrimesys: ERP administrativo web PWA en categoría Automotores, capturas horizontales y sin enlace público configurable en la ficha.
 - Turno Wash: app Android de gestión de lavaderos en categoría Empresas, capturas verticales (720×1351) e ícono; Google Play pendiente (`playStoreUrl` y `websiteUrl` en `null`). Captura 4 con el correo del dueño tapado.
 - LubriAuto: app Android de mantenimiento de vehículos en categoría Automotores, capturas verticales y sin enlace (todavía no publicada en Google Play).
-- Lumea: sistema web (PWA), Android e iOS para centros de estética en categoría Empresas, capturas horizontales y sitio `https://lumea-app.jose-jgalvez.workers.dev/ingresar`.
+- Lumea: sistema web (PWA), Android e iOS para centros de estética en categoría Empresas, capturas horizontales y sitio `https://lumea-app.arandupy.workers.dev/ingresar`.
 - SetList Tempo (Música, Android, capturas verticales, enlace a Google Play, `featured`) y TuSolo (Música, Android, capturas verticales, enlace a Google Play).
 - Mi Sueldo: app Android de finanzas personales (ingresos y gastos del mes) en categoría Finanzas, capturas verticales y sin enlace en la ficha (`playStoreUrl` y `websiteUrl` en `null`).
 - Fluye: agenda personal Android (tareas por día con calendario, avisos y notas; datos en el teléfono) en categoría Productividad, capturas verticales y sin enlace en la ficha (`playStoreUrl` y `websiteUrl` en `null`).
