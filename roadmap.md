@@ -10,14 +10,14 @@ Estado al 23/12/2026.
 - [x] Rediseño con identidad paraguaya: paleta con tokens, ñandutí como símbolo principal, header/hero/footer en azul noche (ver [`AGENTS.md`](AGENTS.md), "Visual identity").
 - [x] Sistema ñandutí reutilizable: `src/lib/nanduti.ts` y `src/components/nanduti.tsx`.
 - [x] CTA de WhatsApp condicionado a `whatsappNumber` (sin número, no se muestra).
-- [x] Catálogo con apps reales: SetList Tempo (Google Play, destacada), TuSolo (Google Play), GESNOVA (sitio web), Pulso (sitio web), Lubrimec (sitio web), Lubrimesys (ERP sin enlace público), LubriAuto (Android, sin enlace) y Lumea (sitio web).
+- [x] Catálogo con apps reales: SetList Tempo (Google Play, destacada), TuSolo (Google Play), GESNOVA (sitio web), Pulso (sitio web), Lubrimec (sitio web), Lubrimesys (ERP, sitio web), LubriAuto (Android, sin enlace) y Lumea (sitio web).
 - [x] Eliminadas las 8 aplicaciones demo y el campo `isDemo` (commit `6ba1495`).
 - [x] Fichas reales Mi Sueldo (Finanzas) y Fluye (Productividad): Android, capturas verticales, `showcase` y sin enlace en la ficha.
 - [x] Número de WhatsApp cargado en `whatsappNumber` (`src/lib/content.ts`); test en `src/test/arandu-rules.test.ts`.
 - [x] GESNOVA: sistema web en Empresas con 4 capturas horizontales, presentación y enlace confirmado a `https://www.gesnova.online/login`.
 - [x] Pulso: plataforma web de música con 4 capturas horizontales, presentación basada en el README del repositorio y enlace confirmado a `https://www.pypulso.online/`.
 - [x] Lubrimec: catálogo/e-commerce web en Automotores con 4 capturas horizontales, presentación basada en el README del repositorio y enlace confirmado a `https://www.lubrimec.shop/`.
-- [x] Lubrimesys: ERP administrativo web PWA en Automotores con 4 capturas horizontales y presentación basada en el README del repositorio; no tiene enlace público en la ficha.
+- [x] Lubrimesys: ERP administrativo web PWA, Android e iOS en Automotores con 4 capturas horizontales, presentación basada en el README del repositorio y enlace confirmado a `https://lubrimec-sys.arandupy.workers.dev/`.
 - [x] CarTech 360: sistema web de venta de repuestos en Automotores con 4 capturas horizontales (1600×762), ícono y presentación en 21 idiomas; sin enlace público por pedido del dueño. El guaraní de la ficha está en español, cubierto por el pendiente de guaraní de abajo.
 - [x] Categoría Educación en `categories` (21 idiomas, ícono `GraduationCap`) y ficha real Juventud con Valores: sistema de gestión de un programa educativo, 4 capturas horizontales (1600×762), ícono del repo y presentación en 21 idiomas; sin enlace público por pedido del dueño. Test de `filterDemoApps("education")` en `src/test/arandu-rules.test.ts`. El guaraní de la categoría está en español, cubierto por el pendiente de guaraní de abajo.
 - [x] Regla de datos personales en capturas: se pixelan antes de exportar el WebP (ver [`AGENTS.md`](AGENTS.md), "Contenido honesto"). Aplicado a Juventud con Valores: datos de facilitadores (captura 3) y correo del usuario (capturas 2, 3 y 4).
@@ -57,6 +57,7 @@ Estado al 23/12/2026.
 
 - [ ] Guaraní del sitio (`src/locales/gn.ts` y los `gn:` de `content.ts`): traducción de buena fe sin revisar. Validarla con un hablante nativo antes de darla por definitiva.
 - [ ] Enlaces de Google Play y App Store de Lumea cuando se publique.
+- [ ] Enlaces de Google Play y App Store de Lubrimesys cuando se publique.
 - [ ] Guaraní de la ficha Lumea (`content.ts`): validar con un hablante nativo.
 - [ ] RTL (ar, he): hay `dir` por idioma, pero falta revisar el layout. Puntos: `Nanduti` del hero (`right-0` en `home-page.tsx`), `NandutiTile` con `fadeLeft`, flechas `ArrowUpRight`/`ChevronRight` y carrusel (← →) en `featured-app.tsx`, `left-2` del indicador en `ui/dropdown-menu.tsx`, `ml-auto`/`text-left` en componentes, header (`inset-x`, nav) y `translate-x` de ornamentos. Preferir utilidades lógicas (`ms-`, `me-`, `ps-`, `pe-`, `start-`, `end-`).
 - [ ] Hoy en "/" se redirige al idioma del navegador después de hidratar (breve parpadeo en español); si molesta, mover la detección a un script en línea del `<head>`.
