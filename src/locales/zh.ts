@@ -73,6 +73,7 @@ export const zh: Copy = {
     visitStore: "前往 Google Play",
     visitWebsite: "访问网站",
     pendingStore: "Google Play · 即将上线",
+    pendingStores: "Google Play 和 App Store · 即将上线",
     pendingHint: "上架真实应用后，此链接将启用。",
     showAll: "查看全部应用",
     showLess: "查看精选",

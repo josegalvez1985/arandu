@@ -81,6 +81,7 @@ export const gn: Copy = {
     visitStore: "Eho Google Play-pe",
     visitWebsite: "Eho sitio-pe",
     pendingStore: "Google Play · oha'arõ",
+    pendingStores: "Google Play ha App Store · oha'arõ",
     pendingHint: "Pe enlace ojemyandýta aplicación añetegua ojeguerahárõ.",
     showAll: "Ehecha opa aplicación",
     showLess: "Ehecha selección",

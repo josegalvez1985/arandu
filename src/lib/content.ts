@@ -242,6 +242,8 @@ export interface DemoApp {
   websiteUrl: string | null;
   /** App de uso interno, no se publica en tiendas: la tarjeta no muestra "Google Play · pendiente". */
   internal?: boolean;
+  /** Con sitio publicado pero tiendas pendientes: la tarjeta muestra "Google Play y App Store · pendiente". */
+  storesPending?: boolean;
   image?: string;
   /** Exactamente 4 capturas; la [0] es la portada. Archivos en public/proyectos/<id>/1..4.webp. */
   screenshots?: readonly [Screenshot, Screenshot, Screenshot, Screenshot];
@@ -2415,6 +2417,7 @@ export const demoApps: DemoApp[] = [
     platform: { es: "Web (PWA), Android, iOS", en: "Web (PWA), Android, iOS", pt: "Web (PWA), Android, iOS", gn: "Web (PWA), Android, iOS", fr: "Web (PWA), Android, iOS", it: "Web (PWA), Android, iOS", de: "Web (PWA), Android, iOS", nl: "Web (PWA), Android, iOS", pl: "Web (PWA), Android, iOS", ru: "Web (PWA), Android, iOS", uk: "Web (PWA), Android, iOS", tr: "Web (PWA), Android, iOS", hi: "Web (PWA), Android, iOS", id: "Web (PWA), Android, iOS", vi: "Web (PWA), Android, iOS", th: "Web (PWA), Android, iOS", zh: "Web (PWA)、Android、iOS", ja: "Web (PWA)、Android、iOS", ko: "Web (PWA), Android, iOS", ar: "Web (PWA)، Android، iOS", he: "Web (PWA), Android, iOS" },
     playStoreUrl: null,
     websiteUrl: "https://lubrimec-sys.arandupy.workers.dev/",
+    storesPending: true,
     image: "/proyectos/lubrimesys.png",
     screenshots: [
       { src: "/proyectos/lubrimesys/1.webp", alt: { es: "Acceso a Lubrimesys y presentación del ERP administrativo.", en: "Lubrimesys sign-in and ERP introduction.", pt: "Acesso ao Lubrimesys e apresentação do ERP administrativo.", gn: "Lubrimesys acceso ha ERP administrativo presentación.", fr: "Connexion Lubrimesys et présentation de l'ERP administratif.", it: "Accesso Lubrimesys e presentazione dell'ERP amministrativo.", de: "Lubrimesys-Anmeldung und Vorstellung des Verwaltungs-ERP.", nl: "Lubrimesys-aanmelding en introductie van het beheer-ERP.", pl: "Logowanie Lubrimesys i prezentacja ERP administracyjnego.", ru: "Вход в Lubrimesys и представление административной ERP.", uk: "Вхід у Lubrimesys і представлення адміністративної ERP.", tr: "Lubrimesys giriş ve yönetim ERP tanıtımı.", hi: "Lubrimesys साइन-इन और प्रशासनिक ERP परिचय।", id: "Masuk Lubrimesys dan pengenalan ERP administratif.", vi: "Đăng nhập Lubrimesys và giới thiệu ERP quản trị.", th: "เข้าสู่ Lubrimesys และบทนำ ERP สำหรับการบริหาร", zh: "Lubrimesys 登录及管理 ERP 介绍。", ja: "Lubrimesysログインと管理ERPの紹介。", ko: "Lubrimesys 로그인 및 관리 ERP 소개.", ar: "دخول Lubrimesys ومقدمة نظام ERP الإداري.", he: "כניסה ל-Lubrimesys ומבוא ל-ERP ניהולי." } },

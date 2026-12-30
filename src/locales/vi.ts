@@ -76,6 +76,7 @@ export const vi: Copy = {
     visitStore: "Truy cập Google Play",
     visitWebsite: "Truy cập website",
     pendingStore: "Google Play · đang chờ",
+    pendingStores: "Google Play và App Store · đang chờ",
     pendingHint: "Liên kết sẽ được kích hoạt khi ứng dụng thật được thêm vào.",
     showAll: "Xem tất cả ứng dụng",
     showLess: "Xem bản chọn lọc",

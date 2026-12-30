@@ -77,6 +77,7 @@ export const tr: Copy = {
     visitStore: "Google Play'de görüntüle",
     visitWebsite: "Web sitesini ziyaret et",
     pendingStore: "Google Play · beklemede",
+    pendingStores: "Google Play ve App Store · beklemede",
     pendingHint: "Bağlantı, gerçek uygulama eklendiğinde etkinleşecek.",
     showAll: "Tüm uygulamaları gör",
     showLess: "Seçkiyi gör",

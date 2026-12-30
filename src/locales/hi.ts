@@ -76,6 +76,7 @@ export const hi: Copy = {
     visitStore: "Google Play पर देखें",
     visitWebsite: "वेबसाइट पर जाएँ",
     pendingStore: "Google Play · लंबित",
+    pendingStores: "Google Play और App Store · लंबित",
     pendingHint: "वास्तविक ऐप्लिकेशन जोड़े जाने पर लिंक सक्रिय हो जाएगा।",
     showAll: "सभी ऐप्लिकेशन देखें",
     showLess: "चयन देखें",

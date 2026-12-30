@@ -80,6 +80,7 @@ export const es = {
     visitStore: "Visitar Google Play",
     visitWebsite: "Visitar sitio",
     pendingStore: "Google Play · pendiente",
+    pendingStores: "Google Play y App Store · pendiente",
     pendingHint: "El enlace se habilitará al cargar la aplicación real.",
     showAll: "Ver todas las aplicaciones",
     showLess: "Ver selección",

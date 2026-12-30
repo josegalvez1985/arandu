@@ -76,6 +76,7 @@ export const th: Copy = {
     visitStore: "ไปที่ Google Play",
     visitWebsite: "ไปที่เว็บไซต์",
     pendingStore: "Google Play · รอดำเนินการ",
+    pendingStores: "Google Play และ App Store · รอดำเนินการ",
     pendingHint: "ลิงก์จะใช้งานได้เมื่อเพิ่มแอปพลิเคชันจริงแล้ว",
     showAll: "ดูแอปพลิเคชันทั้งหมด",
     showLess: "ดูรายการคัดสรร",

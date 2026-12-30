@@ -52,6 +52,11 @@ function AppCard({ app, index, className }: { app: DemoApp; index: number; class
   const t = copy[language].apps;
   const Icon = appIcons[app.icon];
   const category = categories.find((item) => item.id === app.category);
+  const pendingLabel = app.storesPending
+    ? t.pendingStores
+    : app.websiteUrl || app.internal || app.screenshotShape === "landscape"
+      ? null
+      : t.pendingStore;
 
   return (
     <Reveal delay={(index % 3) * 80} className={cn("h-full", className)}>
@@ -109,12 +114,12 @@ function AppCard({ app, index, className }: { app: DemoApp; index: number; class
                 {t.visitStore}
                 <ExternalLink className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
               </a>
-            ) : app.websiteUrl || app.internal ? null : app.screenshotShape !== "landscape" ? (
+            ) : pendingLabel ? (
               <span
-                title={t.pendingHint}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground opacity-70 max-md:col-span-2 max-md:justify-center max-md:text-xs"
+                title={app.storesPending ? undefined : t.pendingHint}
+                className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground opacity-70 max-md:col-span-2 max-md:justify-center max-md:text-center max-md:text-xs"
               >
-                {t.pendingStore}
+                {pendingLabel}
                 <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100 max-md:hidden" aria-hidden="true" />
               </span>
             ) : null}

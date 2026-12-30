@@ -76,6 +76,7 @@ export const id: Copy = {
     visitStore: "Kunjungi Google Play",
     visitWebsite: "Kunjungi situs web",
     pendingStore: "Google Play · menunggu",
+    pendingStores: "Google Play dan App Store · menunggu",
     pendingHint: "Tautan akan aktif saat aplikasi aslinya ditambahkan.",
     showAll: "Lihat semua aplikasi",
     showLess: "Lihat pilihan",

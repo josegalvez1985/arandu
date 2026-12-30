@@ -81,6 +81,7 @@ export const ru: Copy = {
     visitStore: "Открыть в Google Play",
     visitWebsite: "Перейти на сайт",
     pendingStore: "Google Play · скоро",
+    pendingStores: "Google Play и App Store · скоро",
     pendingHint: "Ссылка появится, когда будет добавлено настоящее приложение.",
     showAll: "Все приложения",
     showLess: "Только избранные",

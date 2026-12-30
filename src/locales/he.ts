@@ -76,6 +76,7 @@ export const he: Copy = {
     visitStore: "מעבר ל-Google Play",
     visitWebsite: "מעבר לאתר",
     pendingStore: "Google Play · בהמתנה",
+    pendingStores: "Google Play ו-App Store · בהמתנה",
     pendingHint: "הקישור יופעל כשהאפליקציה האמיתית תעלה.",
     showAll: "הצגת כל האפליקציות",
     showLess: "הצגת מבחר",

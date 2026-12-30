@@ -77,6 +77,7 @@ export const en: Copy = {
     visitStore: "Visit Google Play",
     visitWebsite: "Visit website",
     pendingStore: "Google Play · pending",
+    pendingStores: "Google Play and App Store · pending",
     pendingHint: "The link will be enabled when the real application is added.",
     showAll: "View all applications",
     showLess: "View selection",

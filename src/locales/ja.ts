@@ -77,6 +77,7 @@ export const ja: Copy = {
     visitStore: "Google Playで見る",
     visitWebsite: "サイトを見る",
     pendingStore: "Google Play · 準備中",
+    pendingStores: "Google Play と App Store · 準備中",
     pendingHint: "実際のアプリが公開されるとリンクが有効になります。",
     showAll: "すべてのアプリを見る",
     showLess: "おすすめのみ表示",

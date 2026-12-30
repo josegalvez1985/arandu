@@ -78,6 +78,7 @@ export const nl: Copy = {
     visitStore: "Bekijk op Google Play",
     visitWebsite: "Website bezoeken",
     pendingStore: "Google Play · binnenkort",
+    pendingStores: "Google Play en App Store · binnenkort",
     pendingHint: "De link wordt actief zodra de echte applicatie is toegevoegd.",
     showAll: "Alle applicaties bekijken",
     showLess: "Selectie bekijken",

@@ -76,6 +76,7 @@ export const ko: Copy = {
     visitStore: "Google Play 방문",
     visitWebsite: "사이트 방문",
     pendingStore: "Google Play · 준비 중",
+    pendingStores: "Google Play 및 App Store · 준비 중",
     pendingHint: "실제 애플리케이션이 등록되면 링크가 활성화됩니다.",
     showAll: "모든 애플리케이션 보기",
     showLess: "추천 항목만 보기",

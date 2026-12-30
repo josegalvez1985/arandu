@@ -76,6 +76,7 @@ export const ar: Copy = {
     visitStore: "زيارة Google Play",
     visitWebsite: "زيارة الموقع",
     pendingStore: "Google Play · قيد الانتظار",
+    pendingStores: "Google Play وApp Store · قيد الانتظار",
     pendingHint: "سيُفعَّل الرابط عند إضافة التطبيق الفعلي.",
     showAll: "عرض جميع التطبيقات",
     showLess: "عرض المختارات",

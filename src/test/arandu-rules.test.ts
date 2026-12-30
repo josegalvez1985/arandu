@@ -1,5 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { cleanup, render, screen, within } from "@testing-library/react";
+import { createElement } from "react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { AppCatalog } from "@/components/app-catalog";
+import { LanguageContext } from "@/hooks/use-language";
 import { createContactSchema, type ContactFormValues } from "@/lib/contact";
 import { buildWhatsappUrl, copy, demoApps, filterDemoApps, getShowcaseSlides, normalizeCategory, whatsappNumber } from "@/lib/content";
 
@@ -12,6 +16,44 @@ const validContact: ContactFormValues = {
 };
 
 const schema = createContactSchema(copy.es.contact.validation);
+
+const router = vi.hoisted(() => ({ categoria: "all" }));
+vi.mock("@tanstack/react-router", () => ({
+  useSearch: () => router,
+  useNavigate: () => () => {},
+}));
+
+describe("ARANDU catalog cards", () => {
+  afterEach(cleanup);
+
+  const renderCard = (categoria: string, name: string) => {
+    router.categoria = categoria;
+    render(
+      createElement(
+        LanguageContext.Provider,
+        { value: { language: "es", setLanguage: () => {} } },
+        createElement(AppCatalog),
+      ),
+    );
+    return within(screen.getByRole("heading", { name }).closest("article")!);
+  };
+
+  it("shows the pending stores label next to the Lubrimesys website link", () => {
+    const card = renderCard("automotive", "Lubrimesys");
+
+    expect(card.getByText(copy.es.apps.pendingStores)).toBeInTheDocument();
+    expect(card.getByRole("link", { name: copy.es.apps.visitWebsite })).toHaveAttribute(
+      "href",
+      "https://lubrimec-sys.arandupy.workers.dev/",
+    );
+  });
+
+  it("does not show it on Lumea", () => {
+    const card = renderCard("business", "Lumea");
+
+    expect(card.queryByText(copy.es.apps.pendingStores)).not.toBeInTheDocument();
+  });
+});
 
 describe("ARANDU application catalog", () => {
   it("keeps every application visible under Todas", () => {

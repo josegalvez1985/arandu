@@ -81,6 +81,7 @@ export const uk: Copy = {
     visitStore: "Відкрити в Google Play",
     visitWebsite: "Перейти на сайт",
     pendingStore: "Google Play · незабаром",
+    pendingStores: "Google Play і App Store · незабаром",
     pendingHint: "Посилання з’явиться, коли буде додано справжній застосунок.",
     showAll: "Усі застосунки",
     showLess: "Лише вибрані",
